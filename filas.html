@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de Filas MODEST</title>
+<meta name="description" content="Simulação de eventos discretos: estações em série com servidores em paralelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Páginas">
+    <a class="brand" href="index.html">MODEST</a>
+    <a href="index.html">Início</a>
+    <a href="monte-carlo.html">Monte Carlo</a>
+    <a href="filas.html" aria-current="page">Filas e eventos discretos</a>
+  </nav>
+  <header class="top">
+    <div>
+      <div class="eyebrow">MODEST · Teoria das filas</div>
+      <h1>Simulador de Filas</h1>
+      <p class="lede">Simulação de eventos discretos com estações em série e servidores em paralelo. Monte o modelo à esquerda; os resultados se atualizam a cada mudança.</p>
+    </div>
+    <div class="kendall" id="kendall"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="model" id="model" aria-label="Modelo"></aside>
+    <section class="results" aria-label="Resultados">
+      <div class="flow" id="flow"></div>
+      <div class="status" id="status"></div>
+      <div id="alerts"></div>
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+      <div id="panels"></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/nucleo.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   MOTOR DE SIMULAÇÃO DE EVENTOS DISCRETOS (FILAS)
+   ===================================================================== */
+/* ---------- Fila de prioridade (calendário de eventos futuros) ---------- */
+class Heap {
+  constructor(cmp) { this.a = []; this.cmp = cmp; }
+  get size() { return this.a.length; }
+  push(x) {
+    const a = this.a; a.push(x); let i = a.length - 1;
+    while (i > 0) { const p = (i - 1) >> 1; if (this.cmp(a[i], a[p]) < 0) { [a[i], a[p]] = [a[p], a[i]]; i = p; } else break; }
+  }
+  pop() {
+    const a = this.a, top = a[0], last = a.pop();
+    if (a.length) {
+      a[0] = last; let i = 0;
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1; let m = i;
+        if (l < a.length && this.cmp(a[l], a[m]) < 0) m = l;
+        if (r < a.length && this.cmp(a[r], a[m]) < 0) m = r;
+        if (m === i) break; [a[i], a[m]] = [a[m], a[i]]; i = m;
+      }
+    }
+    return top;
+  }
+}
+// ordem dos eventos simultâneos: fim de atendimento antes de chegada; depois ordem de criação
+const evCmp = (x, y) => x.t - y.t || x.pr - y.pr || x.seq - y.seq;
+const MAX_ARRIVALS = 20000;
+
+/* ---------- Motor de simulação de eventos discretos ----------
+   Eventos: 'A' = chegada ao sistema; 'D' = fim de atendimento numa estação.
+   Cada estação: c servidores idênticos, fila única FIFO, capacidade de fila opcional. */
+function simulate(model, streams, record = true, logLimit = 3000) {
+  const K = model.stations.length, U = model.unit;
+  const S = model.stations.map(s => ({
+    c: s.c, cap: s.cap, q: [], busy: new Array(s.c).fill(0), nb: 0, busyT: new Array(s.c).fill(0), nSrv: new Array(s.c).fill(0),
+    areaQ: 0, areaB: 0, maxQ: 0, nArr: 0, nLost: 0, nServed: 0, sumW: 0, maxW: 0, nWait: 0, sumS: 0, sumIn: 0, nDone: 0,
+  }));
+  const fel = new Heap(evCmp);
+  let seq = 0, t = 0, lastT = 0, nExt = 0, inSys = 0, areaSys = 0, capped = false;
+  const custs = [], log = [], tl = record ? [[0, ...S.map(() => 0), 0]] : null;
+  let lines = null;
+  const say = s => { if (lines) lines.push(s); };
+  const A = model.arrival;
+  const drawArr = () => { const u = A.needsU ? streams[0].next() : null; return { u, x: A.f(u) }; };
+  const canDraw = () => {
+    if (model.stop.mode === 'n') return nExt < model.stop.n;
+    if (nExt >= MAX_ARRIVALS) { capped = true; return false; }
+    return true;
+  };
+  const withinT = tt => model.stop.mode === 'n' || tt <= model.stop.T;
+
+  function startSvc(k, i, C) {
+    const s = S[k], st = model.stations[k], rec = C.st[k];
+    const u = st.svc.needsU ? streams[k + 1].next() : null;
+    const x = st.svc.f(u);
+    rec.srv = i; rec.start = t; rec.u = u; rec.d = x; rec.end = t + x; rec.w = t - rec.arr;
+    s.busy[i] = C.id; s.nb++; s.nServed++; s.sumW += rec.w; if (rec.w > s.maxW) s.maxW = rec.w;
+    if (rec.w > 1e-12) s.nWait++; s.sumS += x; s.busyT[i] += x; s.nSrv[i]++;
+    fel.push({ t: rec.end, pr: 0, seq: seq++, kind: 'D', k, i, C });
+    return rec;
+  }
+  function arriveAt(k, C) {
+    const s = S[k], st = model.stations[k];
+    s.nArr++;
+    C.st[k] = { arr: t, srv: -1, start: null, u: null, d: null, end: null, w: null, lost: false };
+    const free = s.busy.indexOf(0);
+    if (free >= 0) {
+      const r = startSvc(k, free, C);
+      say(`${st.server} ${free + 1} (${st.name}) está livre → começa o atendimento agora; duração ${fmt(r.d)} ${U}, término em t = ${fmt(r.end)}.`);
+    } else if (s.q.length < s.cap) {
+      s.q.push(C); if (s.q.length > s.maxQ) s.maxQ = s.q.length;
+      say(`Sem ${st.server.toLowerCase()} livre em ${st.name} → entra na fila (posição ${s.q.length}).`);
+    } else {
+      C.st[k].lost = true; C.lostAt = k; s.nLost++; inSys--;
+      say(`Fila de ${st.name} cheia (${s.cap === 0 ? 'não há lugar de espera' : s.cap + ' lugares'}) → cliente perdido.`);
+    }
+  }
+  function snapshot(ev) {
+    if (!record || log.length >= logLimit) return;
+    log.push({
+      t, kind: ev.kind, id: ev.C ? ev.C.id : null, k: ev.kind === 'D' ? ev.k : (ev.kind === 'A' ? 0 : null), i: ev.i ?? null, lines,
+      st: S.map(s => ({ q: s.q.map(c => c.id), b: s.busy.slice() })), nSys: inSys,
+      fel: fel.a.slice().sort(evCmp).map(e => ({ t: e.t, kind: e.kind, k: e.k ?? 0, id: e.kind === 'A' ? nExt + 1 : e.C.id })),
+    });
+  }
+
+  // agenda a primeira chegada
+  if (model.stop.mode === 'n' ? model.stop.n > 0 : true) {
+    if (model.firstAtZero) fel.push({ t: 0, pr: 1, seq: seq++, kind: 'A', u: null, ia: 0 });
+    else { const a = drawArr(); if (withinT(a.x)) fel.push({ t: a.x, pr: 1, seq: seq++, kind: 'A', u: a.u, ia: a.x }); }
+  }
+  if (record) {
+    lines = ['Início: relógio em 0, sistema vazio, todos os servidores livres.'];
+    if (fel.size) lines.push(`Primeira chegada agendada para t = ${fmt(fel.a[0].t)}.`);
+    snapshot({ kind: 'I' });
+  }
+
+  while (fel.size) {
+    const ev = fel.pop();
+    const dt = ev.t - lastT;
+    if (dt > 0) {
+      for (const s of S) { s.areaQ += s.q.length * dt; s.areaB += s.nb * dt; }
+      areaSys += inSys * dt;
+    }
+    t = lastT = ev.t;
+    lines = record && log.length < logLimit ? [] : null;
+
+    if (ev.kind === 'A') {
+      nExt++;
+      const C = { id: nExt, ua: ev.u, ia: ev.ia, t0: t, st: new Array(K).fill(null), out: null, lostAt: -1 };
+      custs.push(C); inSys++;
+      say(`Cliente ${C.id} chega ao sistema.`);
+      arriveAt(0, C);
+      const nx = canDraw() ? drawArr() : null;
+      if (nx && withinT(t + nx.x)) {
+        fel.push({ t: t + nx.x, pr: 1, seq: seq++, kind: 'A', u: nx.u, ia: nx.x });
+        say(`Próxima chegada (cliente ${nExt + 1}) agendada: intervalo ${fmt(nx.x)} → t = ${fmt(t + nx.x)}.`);
+      } else say('Não há mais chegadas (critério de parada atingido).');
+    } else {
+      const { k, i, C } = ev, s = S[k], st = model.stations[k], rec = C.st[k];
+      s.busy[i] = 0; s.nb--; s.sumIn += rec.end - rec.arr; s.nDone++;
+      say(`Cliente ${C.id} termina em ${st.name} (${st.server} ${i + 1}).`);
+      if (s.q.length) {
+        const N = s.q.shift(), r = startSvc(k, i, N);
+        say(`Cliente ${N.id} sai da fila (esperou ${fmt(r.w)} ${U}) e começa com ${st.server} ${i + 1}; término em t = ${fmt(r.end)}.`);
+      } else say(`${st.server} ${i + 1} fica livre.`);
+      if (k < K - 1) { say(`Cliente ${C.id} segue para ${model.stations[k + 1].name}.`); arriveAt(k + 1, C); }
+      else { C.out = t; inSys--; say(`Cliente ${C.id} sai do sistema após ${fmt(t - C.t0)} ${U}.`); }
+    }
+    snapshot(ev);
+    if (record) tl.push([t, ...S.map(s => s.q.length), inSys]);
+  }
+  return { model, custs, S, T: lastT, areaSys, log, tl, capped, streams, logFull: log.length >= logLimit };
+}
+
+/* ---------- Medidas de desempenho ---------- */
+function summarize(res) {
+  const T = res.T > 0 ? res.T : NaN;
+  const st = res.S.map((s, k) => ({
+    name: res.model.stations[k].name, c: s.c, nArr: s.nArr, nServed: s.nServed, nLost: s.nLost,
+    pLost: s.nArr ? s.nLost / s.nArr : 0, Wq: s.nServed ? s.sumW / s.nServed : NaN, Wmax: s.maxW,
+    pWait: s.nServed ? s.nWait / s.nServed : NaN, Smean: s.nServed ? s.sumS / s.nServed : NaN,
+    Wst: s.nDone ? s.sumIn / s.nDone : NaN, Lq: s.areaQ / T, Lqmax: s.maxQ, Ls: (s.areaQ + s.areaB) / T,
+    util: s.areaB / (s.c * T), utilSrv: s.busyT.map(b => b / T), nSrv: s.nSrv, lam: s.nDone / T,
+  }));
+  const done = res.custs.filter(c => c.out != null);
+  const W = done.length ? done.reduce((a, c) => a + (c.out - c.t0), 0) / done.length : NaN;
+  const Wq = done.length ? done.reduce((a, c) => a + c.st.reduce((b, r) => b + (r ? r.w || 0 : 0), 0), 0) / done.length : NaN;
+  const lost = res.custs.filter(c => c.lostAt >= 0).length;
+  return { st, n: res.custs.length, done: done.length, lost, pLost: res.custs.length ? lost / res.custs.length : 0, W, Wq, L: res.areaSys / T, T: res.T, thr: done.length / T };
+}
+
+/* ---------- Teoria das filas (para comparar) ---------- */
+function mmck(lam, mu, c, K) {
+  const a = lam / mu, rho = a / c;
+  if (K === Infinity) {
+    if (rho >= 1) return { stable: false, rho, util: rho };
+    let sum = 0, term = 1;
+    for (let n = 0; n < c; n++) { if (n > 0) term *= a / n; sum += term; }
+    const tc = c === 1 ? a : term * a / c;
+    const P0 = 1 / (sum + tc / (1 - rho)), Pw = tc / (1 - rho) * P0;
+    const Lq = Pw * rho / (1 - rho), Wq = Lq / lam, W = Wq + 1 / mu;
+    return { stable: true, rho, util: rho, P0, Pw, Lq, Wq, W, L: lam * W, pLoss: 0, lamEff: lam };
+  }
+  const p = [1];
+  for (let n = 1; n <= K; n++) {
+    p[n] = p[n - 1] * a / Math.min(n, c);
+    if (p[n] > 1e250) for (let j = 0; j <= n; j++) p[j] /= 1e250;
+  }
+  const tot = p.reduce((x, y) => x + y, 0);
+  for (let n = 0; n <= K; n++) p[n] /= tot;
+  const pK = p[K], lamEff = lam * (1 - pK);
+  let Lq = 0, L = 0, Pw = 0;
+  for (let n = 0; n <= K; n++) { L += n * p[n]; if (n > c) Lq += (n - c) * p[n]; if (n >= c && n < K) Pw += p[n]; }
+  Pw = pK < 1 ? Pw / (1 - pK) : 0;
+  return { stable: true, rho, util: lamEff / (c * mu), P0: p[0], Pw, Lq, Wq: Lq / lamEff, W: L / lamEff, L, pLoss: pK, lamEff };
+}
+function pk(lam, ES, VS) {
+  const rho = lam * ES;
+  if (rho >= 1) return { stable: false, rho, util: rho };
+  const Lq = (lam * lam * VS + rho * rho) / (2 * (1 - rho)), Wq = Lq / lam, W = Wq + ES;
+  return { stable: true, rho, util: rho, Pw: rho, Lq, Wq, W, L: lam * W, pLoss: 0, lamEff: lam };
+}
+function theoryFor(model, k) {
+  const A = model.arrival, s = model.stations[k];
+  if (A.type !== 'exp') return { none: 'As chegadas não são exponenciais (processo de Poisson), então não existe fórmula fechada simples para comparar.' };
+  for (let j = 0; j < k; j++) {
+    const p = model.stations[j];
+    if (p.svc.type !== 'exp' || p.cap !== Infinity) return { none: `A estação anterior (${p.name}) não é M/M/c com fila ilimitada, então o fluxo que chega aqui não é Poisson. Sem fórmula fechada simples.` };
+  }
+  if (!(s.svc.mean > 0)) return { none: 'Tempo médio de atendimento igual a zero.' };
+  const lam = 1 / A.mean, mu = 1 / s.svc.mean;
+  const burke = k > 0 ? ' Pelo teorema de Burke, a saída de uma M/M/c estável é Poisson com a mesma taxa λ, por isso a fórmula vale aqui.' : '';
+  if (s.svc.type === 'exp') {
+    const name = s.cap === Infinity ? `M/M/${s.c}` : `M/M/${s.c}/${s.c + s.cap}`;
+    return { name, lam, mu, note: burke, ...mmck(lam, mu, s.c, s.c + s.cap) };
+  }
+  if (s.cap === 0) return { name: `M/G/${s.c}/${s.c} (Erlang B)`, lam, mu, note: 'Sem lugar de espera, a probabilidade de perda só depende da média do atendimento (vale para qualquer distribuição).' + burke, ...mmck(lam, mu, s.c, s.c) };
+  if (s.c === 1 && s.cap === Infinity) return { name: 'M/G/1 (Pollaczek-Khinchine)', lam, mu, note: 'Usa a média e a variância do tempo de atendimento.' + (s.svc.type === 'norm' ? ' A normal foi truncada em zero; a variância usada é σ².' : '') + burke, ...pk(lam, s.svc.mean, s.svc.var) };
+  return { none: 'Atendimento não exponencial com mais de um servidor (ou fila limitada): não há fórmula fechada simples. É justamente para isso que se simula.' };
+}
+
+/* ---------- Monta o modelo a partir da configuração ---------- */
+function compileModel(cfg) {
+  const errs = [];
+  const arrival = compileDist(cfg.arrival, 'Chegadas', errs);
+  if (arrival.mean === 0) errs.push('Chegadas: o intervalo médio entre chegadas não pode ser zero.');
+  if (!cfg.stations.length) errs.push('Inclua pelo menos uma estação.');
+  const stations = cfg.stations.map((s, k) => {
+    const name = String(s.name || '').trim() || `Estação ${k + 1}`;
+    const c = Math.round(parseNum(s.c));
+    if (!(c >= 1 && c <= 50)) errs.push(`${name}: o número de servidores precisa ficar entre 1 e 50.`);
+    let cap = Infinity; const qs = String(s.qcap ?? '').trim();
+    if (qs !== '') { cap = Math.round(parseNum(qs)); if (!(cap >= 0)) errs.push(`${name}: lugares na fila precisa ser 0 ou mais (deixe vazio para fila ilimitada).`); }
+    return { name, server: String(s.server || '').trim() || 'Servidor', c: c >= 1 ? c : 1, cap, svc: compileDist(s.svc, `Atendimento em ${name}`, errs) };
+  });
+  const stop = { mode: cfg.stop.mode, n: Math.round(parseNum(cfg.stop.n)), T: parseNum(cfg.stop.T) };
+  if (stop.mode === 'n' && !(stop.n >= 1 && stop.n <= MAX_ARRIVALS)) errs.push(`Número de clientes: use um valor entre 1 e ${MAX_ARRIVALS.toLocaleString('pt-BR')}.`);
+  if (stop.mode === 'T' && !(stop.T > 0)) errs.push('Tempo de simulação precisa ser maior que zero.');
+  const rng = validateRng(cfg.rng, errs);
+  return { errs, model: { arrival, stations, stop, firstAtZero: !!cfg.firstAtZero, unit: String(cfg.unit || '').trim() || 'min', rng } };
+}
+// fluxo 0 = chegadas; fluxo k = atendimento da estação k
+function makeStreams(cfg, model, rep, manual) {
+  const { a, c, m, seed } = model.rng, K = model.stations.length, out = [];
+  for (let j = 0; j <= K; j++) {
+    const g = new LCG(a, c, m, streamSeed(seed, rep, j, m));
+    out.push(manual ? new ListStream(parseUList(cfg.rng.lists[j] || '').list, g) : new GenStream(g));
+  }
+  return out;
+}
+
+/* =====================================================================
+   INTERFACE
+   ===================================================================== */
+/* ---------- Exemplos prontos ---------- */
+const ST = (name, server, c, svc, qcap = '') => ({ name, server, c: String(c), qcap, svc });
+const OL = items => `<ol type="a">${items.map(x => `<li>${x}</li>`).join('')}</ol>`;
+const U_CHEG = '23 71 05 88 42 17 64 93 30 56 09 77 48 81 12 65 39 94 02 58';
+const U_SERV = '45 12 78 33 91 06 57 24 69 85 18 40 73 29 62 97 51 14 36 80';
+
+/* Cada exemplo: enunciado, explicações (notas) e resolução (gabarito).
+   O gabarito recebe c com: sum (resumo geral), st(nome da estação), teo(nome), U (unidade), cenario(muda) */
+const PRESETS = {
+  loja: {
+    label: 'Loja: vendedores e depois caixas', titulo: 'Loja de eletrônicos',
+    enunciado: `<p>Numa loja de eletrônicos, os clientes chegam em média a cada <b>3 minutos</b> (intervalos exponenciais). Cada cliente é atendido primeiro por um dos <b>3 vendedores</b>, com tempo exponencial de média <b>7 minutos</b>, e depois paga num dos <b>2 caixas</b>, com tempo uniforme entre <b>2 e 5 minutos</b>. Em cada etapa há uma fila única. Simule a chegada de 100 clientes.</p>
+      ${OL(['Quanto tempo, em média, um cliente passa na loja?', 'Qual é a espera média na fila dos vendedores? E na dos caixas?', 'Qual é a ocupação dos vendedores e dos caixas?', 'O que acontece se um vendedor faltar?'])}`,
+    notas: {
+      chegadas: 'Intervalo entre chegadas exponencial com média 3 min: em média chegam λ = 1/3 cliente por minuto (20 por hora).',
+      estacoes: { Atendimento: '3 vendedores em paralelo com uma fila única. Atendimento exponencial de média 7 min. Carga: ρ = λ × 7 / 3 = 0,78 (cada vendedor ocupado 78% do tempo, em média).', Caixa: '2 caixas. Pagamento uniforme entre 2 e 5 min (média 3,5). Carga: ρ = λ × 3,5 / 2 = 0,58.' },
+      simulacao: 'O enunciado pede 100 clientes, então o critério de parada é o número de clientes.',
+    },
+    gabarito: c => {
+      const a = c.st('Atendimento'), x = c.st('Caixa'), t = c.teo('Atendimento'), menos = c.cenario(k => setServers(k, 'Atendimento', 2));
+      return OL([
+        `Tempo médio na loja ≈ <b>${fmt(c.sum.W)} ${c.U}</b> (espera nas filas + atendimento + pagamento).`,
+        `Espera média para os vendedores ≈ <b>${fmt(a.Wq)} ${c.U}</b>; para os caixas ≈ <b>${fmt(x.Wq)} ${c.U}</b>.${t.stable ? ` Pela teoria M/M/3, a espera de longo prazo pelos vendedores seria ${fmt(t.Wq)} ${c.U}. Com só 100 clientes a simulação ainda oscila bastante; aumente o número de clientes ou use a aba Replicações para ver a média se aproximar.` : ''}`,
+        `Vendedores ocupados ≈ <b>${fmtP(a.util)}</b> do tempo; caixas ≈ <b>${fmtP(x.util)}</b>. Os vendedores são o gargalo da loja.`,
+        `Com 2 vendedores, ρ = 7 / (2 × 3) ≈ 1,17 &gt; 1: chegam mais clientes do que eles conseguem atender e a fila só cresce. Simulando os mesmos 100 clientes, o tempo médio na loja passa de ${fmt(c.sum.W)} para <b>${fmt(menos.sum.W)} ${c.U}</b> e a maior fila chega a ${menos.st('Atendimento').Lqmax} pessoas.`,
+      ]);
+    },
+    make: () => ({ unit: 'min', n: '100',
+      arrival: D('exp', { mean: '3' }), stations: [ST('Atendimento', 'Vendedor', 3, D('exp', { mean: '7' })), ST('Caixa', 'Caixa', 2, D('unif', { a: '2', b: '5' }))] }),
+  },
+
+  barbearia: {
+    label: 'Barbearia com 2 barbeiros', titulo: 'Barbearia',
+    enunciado: `<p>Uma barbearia tem <b>2 barbeiros</b>. Os clientes chegam em média a cada <b>12 minutos</b> (exponencial) e cada corte leva entre <b>15 e 25 minutos</b> (uniforme). Quem chega com os dois ocupados espera na fila. Simule 50 clientes.</p>
+      ${OL(['Qual é a espera média na fila?', 'Que porcentagem dos clientes precisa esperar?', 'Quanto tempo cada barbeiro fica ocupado?', 'Quanto a espera cairia com um terceiro barbeiro?'])}`,
+    notas: {
+      chegadas: 'Exponencial com média 12 min: cerca de 5 clientes por hora.',
+      estacoes: { Barbearia: '2 barbeiros com fila única. O corte é uniforme entre 15 e 25 min (média 20). Carga: ρ = 20 / (2 × 12) = 0,83, bem alta.' },
+      simulacao: '50 clientes, como pede o enunciado.',
+    },
+    gabarito: c => {
+      const b = c.st('Barbearia'), tres = c.cenario(k => setServers(k, 'Barbearia', 3)).st('Barbearia');
+      return OL([
+        `Espera média ≈ <b>${fmt(b.Wq)} ${c.U}</b> (a maior foi ${fmt(b.Wmax)} ${c.U}).`,
+        `<b>${fmtP(b.pWait)}</b> dos clientes encontraram os dois barbeiros ocupados.`,
+        `Barbeiro 1 ≈ <b>${fmtP(b.utilSrv[0])}</b> e barbeiro 2 ≈ <b>${fmtP(b.utilSrv[1])}</b> do tempo. O 1 trabalha mais porque, quando os dois estão livres, o cliente vai para ele.`,
+        `Com 3 barbeiros e os mesmos clientes, a espera média cai para <b>${fmt(tres.Wq)} ${c.U}</b> e só ${fmtP(tres.pWait)} esperam. Em troca, cada barbeiro fica ocupado ${fmtP(tres.util)} do tempo.`,
+      ]);
+    },
+    make: () => ({ unit: 'min', n: '50', arrival: D('exp', { mean: '12' }), stations: [ST('Barbearia', 'Barbeiro', 2, D('unif', { a: '15', b: '25' }))] }),
+  },
+
+  banco: {
+    label: 'Banco com 1 caixa (comparar com M/M/1)', titulo: 'Agência bancária com um caixa',
+    enunciado: `<p>Uma agência pequena tem <b>1 caixa</b>. Os clientes chegam em média a cada <b>5 minutos</b> e o atendimento leva em média <b>4 minutos</b>, ambos exponenciais.</p>
+      ${OL(['Pela teoria (M/M/1), calcule a utilização ρ, o tamanho médio da fila Lq e a espera média Wq.', 'Simule 2.000 clientes e compare com a teoria.', 'Por que a simulação não dá exatamente o valor teórico?'])}`,
+    notas: {
+      chegadas: 'Exponencial com média 5 min → λ = 0,2 cliente por minuto.',
+      estacoes: { Caixa: '1 caixa, atendimento exponencial com média 4 min → μ = 0,25 por minuto. É o modelo M/M/1.' },
+      simulacao: 'Muitos clientes (2.000) para a média simulada se aproximar do regime permanente da teoria.',
+    },
+    gabarito: c => {
+      const s = c.st('Caixa'), t = c.teo('Caixa');
+      return OL([
+        `ρ = λ/μ = 0,2/0,25 = <b>${fmt(t.rho)}</b>; Lq = ρ²/(1 − ρ) = <b>${fmt(t.Lq)}</b> clientes; Wq = Lq/λ = <b>${fmt(t.Wq)} ${c.U}</b>; W = Wq + 1/μ = ${fmt(t.W)} ${c.U}.`,
+        `Simulado: utilização ${fmtP(s.util)}, Lq ≈ <b>${fmt(s.Lq)}</b>, Wq ≈ <b>${fmt(s.Wq)} ${c.U}</b>, W ≈ ${fmt(s.Wst)} ${c.U}. A tabela "Comparação com a teoria" mostra as diferenças.`,
+        'A simulação é uma amostra: começa com o sistema vazio (período de aquecimento) e tem variação aleatória. Com mais clientes ou mais replicações (aba Replicações e IC), a média se aproxima da teoria.',
+      ]);
+    },
+    make: () => ({ unit: 'min', n: '2000', arrival: D('exp', { mean: '5' }), stations: [ST('Caixa', 'Caixa', 1, D('exp', { mean: '4' }))] }),
+  },
+
+  estacionamento: {
+    label: 'Estacionamento com 10 vagas', titulo: 'Estacionamento de um shopping pequeno',
+    enunciado: `<p>Um estacionamento tem <b>10 vagas</b>. Os carros chegam em média a cada <b>6 minutos</b> (exponencial) e ficam estacionados entre <b>30 e 90 minutos</b> (uniforme). Se não há vaga, o motorista vai embora; ninguém espera. Simule 400 carros.</p>
+      ${OL(['Que porcentagem dos carros não encontra vaga?', 'Quantas vagas ficam ocupadas, em média?', 'Quantas vagas seriam necessárias para perder menos de 5% dos carros?'])}`,
+    notas: {
+      chegadas: 'Exponencial com média 6 min: 10 carros por hora.',
+      estacoes: { Estacionamento: 'Cada vaga funciona como um "servidor" e o tempo estacionado é o "atendimento". Lugares na fila = 0, porque ninguém espera: sem vaga, o carro é perdido.' },
+      simulacao: '400 carros, como pede o enunciado.',
+    },
+    gabarito: c => {
+      const s = c.st('Estacionamento'), t = c.teo('Estacionamento');
+      let n = s.c; while (n < 200 && mmck(t.lam, t.mu, n, n).pLoss >= 0.05) n++;
+      const sim = c.cenario(k => setServers(k, 'Estacionamento', n)).st('Estacionamento');
+      return OL([
+        `Perdidos ≈ <b>${fmtP(s.pLost)}</b> dos carros. Pela fórmula de Erlang B (sistema sem espera), o valor teórico é ${fmtP(t.pLoss)}.`,
+        `Vagas ocupadas em média ≈ <b>${fmt(s.Ls)}</b> de ${s.c} (ocupação de ${fmtP(s.util)}). Teoria: ${fmt(t.L)}.`,
+        `Testando a fórmula de Erlang B com cada vez mais vagas, a perda fica abaixo de 5% com <b>${n} vagas</b> (perda teórica de ${fmtP(mmck(t.lam, t.mu, n, n).pLoss)}). Simulando com ${n} vagas: ${fmtP(sim.pLost)} perdidos.`,
+      ]);
+    },
+    make: () => ({ unit: 'min', n: '400', arrival: D('exp', { mean: '6' }), stations: [ST('Estacionamento', 'Vaga', 10, D('unif', { a: '30', b: '90' }), '0')] }),
+  },
+
+  emergencia: {
+    label: 'Pronto-socorro: triagem e depois médicos', titulo: 'Pronto-socorro',
+    enunciado: `<p>Num pronto-socorro, os pacientes chegam em média a cada <b>8 minutos</b> (exponencial). Primeiro passam pela <b>triagem</b>, feita por <b>1 enfermeira</b>, que leva no mínimo 3, mais provavelmente 5 e no máximo 8 minutos (triangular). Depois esperam por um dos <b>3 médicos</b>, e a consulta dura em média <b>20 minutos</b> (exponencial). Simule 200 pacientes.</p>
+      ${OL(['Quanto tempo, em média, o paciente fica no pronto-socorro?', 'Qual é a espera média na triagem? E para o médico?', 'Onde está o gargalo?', 'Quanto ajudaria um quarto médico?'])}`,
+    notas: {
+      chegadas: 'Exponencial com média 8 min: 7,5 pacientes por hora.',
+      estacoes: { Triagem: '1 enfermeira; triangular (3; 5; 8), média 5,33 min. Carga: ρ = 5,33 / 8 = 0,67.', Consulta: '3 médicos com fila única; consulta exponencial de média 20 min. Carga: ρ = 20 / (3 × 8) = 0,83.' },
+      simulacao: '200 pacientes, como pede o enunciado.',
+    },
+    gabarito: c => {
+      const tr = c.st('Triagem'), co = c.st('Consulta'), mais = c.cenario(k => setServers(k, 'Consulta', 4));
+      const gargalo = co.util > tr.util ? 'a consulta' : 'a triagem';
+      return OL([
+        `Tempo médio no pronto-socorro ≈ <b>${fmt(c.sum.W)} ${c.U}</b>.`,
+        `Espera na triagem ≈ <b>${fmt(tr.Wq)} ${c.U}</b>; espera pelo médico ≈ <b>${fmt(co.Wq)} ${c.U}</b>.`,
+        `Ocupação: enfermeira ${fmtP(tr.util)}, médicos ${fmtP(co.util)}. O gargalo é <b>${gargalo}</b>: é onde a ocupação e a espera são maiores.`,
+        `Com 4 médicos, a espera pelo médico cai para <b>${fmt(mais.st('Consulta').Wq)} ${c.U}</b> e o tempo total para ${fmt(mais.sum.W)} ${c.U}.`,
+      ]);
+    },
+    make: () => ({ unit: 'min', n: '200', arrival: D('exp', { mean: '8' }),
+      stations: [ST('Triagem', 'Enfermeira', 1, D('tri', { a: '3', m: '5', b: '8' })), ST('Consulta', 'Médico', 3, D('exp', { mean: '20' }))] }),
+  },
+
+  taxi: {
+    label: 'Ponto de táxi com 5 carros', titulo: 'Ponto de táxi do aeroporto',
+    enunciado: `<p>No ponto de táxi de um aeroporto trabalham <b>5 táxis</b>. Os passageiros chegam em média a cada <b>5 minutos</b> (exponencial). Cada corrida, contando a volta até o ponto, leva entre <b>15 e 30 minutos</b> (uniforme). Se não há táxi no ponto, o passageiro espera na fila. Simule 200 passageiros.</p>
+      ${OL(['Qual é a espera média do passageiro?', 'Que porcentagem dos passageiros precisa esperar?', 'Quanto tempo os táxis passam rodando?', 'O que acontece com só 4 táxis?'])}`,
+    notas: {
+      chegadas: 'Passageiros chegando, em média, a cada 5 min.',
+      estacoes: { 'Ponto de táxi': 'Cada táxi é um "servidor": ele fica ocupado do momento em que pega o passageiro até voltar ao ponto (uniforme de 15 a 30 min, média 22,5). Carga: ρ = 22,5 / (5 × 5) = 0,9.' },
+      simulacao: '200 passageiros, como pede o enunciado.',
+    },
+    gabarito: c => {
+      const s = c.st('Ponto de táxi'), q = c.cenario(k => setServers(k, 'Ponto de táxi', 4)).st('Ponto de táxi');
+      return OL([
+        `Espera média ≈ <b>${fmt(s.Wq)} ${c.U}</b> (a maior foi ${fmt(s.Wmax)} ${c.U}).`,
+        `<b>${fmtP(s.pWait)}</b> dos passageiros encontraram o ponto vazio.`,
+        `Cada táxi fica ocupado ≈ <b>${fmtP(s.util)}</b> do tempo.`,
+        `Com 4 táxis, ρ = 22,5 / (4 × 5) = 1,125 &gt; 1: a fila cresce sem parar. Nos mesmos 200 passageiros, a espera média sobe para <b>${fmt(q.Wq)} ${c.U}</b>.`,
+      ]);
+    },
+    make: () => ({ unit: 'min', n: '200', arrival: D('exp', { mean: '5' }), stations: [ST('Ponto de táxi', 'Táxi', 5, D('unif', { a: '15', b: '30' }))] }),
+  },
+
+  tabela: {
+    label: 'Caixa eletrônico com tabelas e números dados', titulo: 'Caixa eletrônico (resolução à mão)',
+    enunciado: `<p>Num caixa eletrônico, o intervalo entre chegadas e o tempo de uso seguem as tabelas abaixo (em minutos):</p>
+      ${miniTable(['Intervalo entre chegadas', '1', '2', '3', '4', '5'], [['Probabilidade', '0,10', '0,25', '0,30', '0,20', '0,15']])}
+      ${miniTable(['Tempo de uso', '1', '2', '3', '4'], [['Probabilidade', '0,20', '0,40', '0,30', '0,10']])}
+      <p>Simule 20 clientes usando os números aleatórios abaixo, na ordem:</p>
+      <p><b>Chegadas:</b> <span style="font-family:var(--f-mono)">${U_CHEG}</span><br><b>Uso do caixa:</b> <span style="font-family:var(--f-mono)">${U_SERV}</span></p>
+      ${OL(['Qual é a espera média na fila?', 'Que porcentagem dos clientes esperou?', 'Qual foi a ocupação do caixa eletrônico?'])}`,
+    notas: {
+      chegadas: 'A tabela de intervalos vira uma distribuição discreta. Abra "Ver faixas de números aleatórios": U de 0,00 a 0,10 dá 1 min, de 0,10 a 0,35 dá 2 min, e assim por diante. O 1º número (23 → 0,23) dá o intervalo até o 1º cliente: 2 min.',
+      estacoes: { Atendimento: 'A tabela de tempo de uso também vira distribuição discreta. O 1º número da lista (45 → 0,45) dá o tempo do 1º cliente: 2 min.' },
+      simulacao: '20 clientes, um para cada número aleatório da lista.',
+      numeros: 'Os números do enunciado já estão colados em "Lista do enunciado". Compare a aba "Tabela por cliente" com a sua resolução à mão, linha por linha.',
+    },
+    gabarito: c => {
+      const s = c.st('Atendimento');
+      return OL([
+        `Espera média ≈ <b>${fmt(s.Wq)} ${c.U}</b> (média da coluna Espera na Tabela por cliente).`,
+        `<b>${fmtP(s.pWait)}</b> dos clientes esperaram (${Math.round(s.pWait * s.nServed)} de ${s.nServed}).`,
+        `Ocupação do caixa ≈ <b>${fmtP(s.util)}</b>: tempo total de uso dividido pelo tempo até o último cliente sair (${fmt(c.sum.T)} ${c.U}).`,
+      ]);
+    },
+    rng: { mode: 'manual', lists: [U_CHEG, U_SERV] },
+    make: () => ({ unit: 'min', n: '20',
+      arrival: D('disc', {}, { rows: [{ v: '1', p: '0,10' }, { v: '2', p: '0,25' }, { v: '3', p: '0,30' }, { v: '4', p: '0,20' }, { v: '5', p: '0,15' }] }),
+      stations: [ST('Atendimento', 'Caixa', 1, D('disc', {}, { rows: [{ v: '1', p: '0,20' }, { v: '2', p: '0,40' }, { v: '3', p: '0,30' }, { v: '4', p: '0,10' }] }))] }),
+  },
+
+  livre: {
+    label: 'Modelo em branco (montar do zero)',
+    make: () => ({ unit: 'min', n: '100', arrival: D('exp', { mean: '5' }), stations: [ST('Estação 1', 'Servidor', 1, D('exp', { mean: '4' }))] }),
+  },
+};
+const setServers = (c, name, n) => { const s = c.stations.find(s => s.name.toLowerCase() === name.toLowerCase()); if (s) s.c = String(n); };
+function newCfg(key) {
+  const p = PRESETS[key].make();
+  return { v: 2, preset: key, unit: p.unit, firstAtZero: false, dec: 2,
+    arrival: p.arrival, stations: p.stations, stop: { mode: 'n', n: p.n, T: '480' },
+    rng: Object.assign({ mode: 'lcg', a: '16807', c: '0', m: '2147483647', seed: '12345', lists: [] }, JSON.parse(JSON.stringify(PRESETS[key].rng || {}))),
+    reps: { R: '30', conf: '0.95', metric: 'W', h: '' } };
+}
+// contexto usado pelo gabarito
+function filasCtx(R, cfgUsed) {
+  const { sum, model } = R;
+  const k = name => { const i = model.stations.findIndex(s => s.name.toLowerCase() === name.toLowerCase()); if (i < 0) throw new Error('estação ausente: ' + name); return i; };
+  return {
+    sum, model, U: model.unit, st: n => sum.st[k(n)], teo: n => theoryFor(model, k(n)),
+    cenario: mutate => {
+      const c = JSON.parse(JSON.stringify(cfgUsed)); mutate(c);
+      const { errs, model: m } = compileModel(c); if (errs.length) throw new Error(errs[0]);
+      return filasCtx({ sum: summarize(simulate(m, makeStreams(c, m, 0, c.rng.mode === 'manual'), false)), model: m }, c);
+    },
+  };
+}
+const LS_KEY = 'modest-filas-v1';
+function loadCfg() {
+  try {
+    const s = localStorage.getItem(LS_KEY); if (!s) return null;
+    const c = JSON.parse(s);
+    if (c && c.v === 1 && c.rng) { c.rng.lists = [c.rng.arr || '', ...(c.rng.lists || [])]; delete c.rng.arr; delete c.comma; c.v = 2; }
+    if (c && c.v === 2 && PRESETS[c.preset] && Array.isArray(c.stations) && c.arrival && c.rng) return c;
+  } catch (e) { /* sem armazenamento */ }
+  return null;
+}
+function saveCfg() { try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch (e) { /* ignora */ } }
+
+let cfg = loadCfg() || newCfg('livre');
+DEC = cfg.dec || 2;
+let RES = null, REPS = null, stepIdx = 0, playTimer = null;
+
+function changed(rerenderModel = false) {
+  saveCfg();
+  if (rerenderModel) renderModel();
+  scheduleRun();
+}
+let runTimer = null;
+function scheduleRun() { clearTimeout(runTimer); runTimer = setTimeout(run, 250); }
+
+
+/* ---------- Painel do modelo ---------- */
+function renderModel() {
+  const M = $('#model'); M.replaceChildren();
+  const PR = PRESETS[cfg.preset] || {}, NT = PR.notas || {};
+  M.append(...modelHeader(PRESETS, cfg.preset, key => { cfg = Object.assign(newCfg(key), { dec: cfg.dec, reps: cfg.reps }); changed(true); }, () => { renderModel(); TABS_API.invalidate(['resumo']); }).filter(Boolean));
+
+  // Chegadas
+  M.append(h('div', { class: 'panel' },
+    h('h2', null, 'Chegadas', h('span', { class: 'pill' }, 'intervalo entre chegadas')),
+    guide(NT.chegadas),
+    distEditor(cfg.arrival, 'arr', () => changed()),
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'first0', checked: cfg.firstAtZero, onchange: e => { cfg.firstAtZero = e.target.checked; changed(); } }), 'O 1º cliente chega no instante 0')));
+
+  // Estações
+  const stBox = h('div', { class: 'panel' }, h('h2', null, 'Estações em série', h('span', { class: 'pill' }, `${cfg.stations.length} de 6`)));
+  cfg.stations.forEach((s, k) => {
+    const card = h('div', { class: 'station', style: `--sc:${SC(k)}` },
+      h('div', { class: 'st-head' }, h('span', { class: 'st-num' }, k + 1),
+        h('input', { type: 'text', id: `st${k}-name`, value: s.name, 'aria-label': 'Nome da estação', oninput: e => { s.name = e.target.value; changed(); }, onchange: () => renderModel() }),
+        h('button', { class: 'btn icon small', type: 'button', title: 'Mover para cima', 'aria-label': 'Mover para cima', disabled: k === 0, onclick: () => { cfg.stations.splice(k - 1, 0, cfg.stations.splice(k, 1)[0]); swapLists(k, k + 1); changed(true); } }, '↑'),
+        h('button', { class: 'btn icon small', type: 'button', title: 'Mover para baixo', 'aria-label': 'Mover para baixo', disabled: k === cfg.stations.length - 1, onclick: () => { cfg.stations.splice(k + 1, 0, cfg.stations.splice(k, 1)[0]); swapLists(k + 1, k + 2); changed(true); } }, '↓'),
+        h('button', { class: 'btn icon small', type: 'button', title: 'Remover estação', 'aria-label': 'Remover estação', disabled: cfg.stations.length === 1, onclick: () => { cfg.stations.splice(k, 1); cfg.rng.lists.splice(k + 1, 1); changed(true); } }, '×')),
+      guide(noteFor(NT.estacoes, s.name)),
+      h('div', { class: 'grid3' },
+        txt(`st${k}-server`, 'Nome do servidor', s.server, v => { s.server = v; changed(); }),
+        txt(`st${k}-c`, 'Nº de servidores', s.c, v => { s.c = v; changed(); }, { num: true }),
+        txt(`st${k}-q`, 'Lugares na fila', s.qcap, v => { s.qcap = v; changed(); }, { num: true, ph: 'ilimitada' })),
+      h('div', { class: 'field' }, h('span', null, 'Tempo de atendimento'), distEditor(s.svc, `st${k}`, () => changed())));
+    stBox.append(card);
+  });
+  stBox.append(h('div', { class: 'row' },
+    h('button', { class: 'btn', type: 'button', disabled: cfg.stations.length >= 6, onclick: () => {
+      const n = cfg.stations.length + 1; cfg.stations.push(ST(`Estação ${n}`, 'Servidor', 1, D('exp', { mean: '2' }))); changed(true);
+    } }, '+ Adicionar estação')),
+    h('p', { class: 'hint' }, 'Cada cliente passa por todas as estações, na ordem. Em cada estação há uma fila única (o primeiro que chega é o primeiro atendido) e servidores idênticos em paralelo. Deixe "Lugares na fila" vazio para fila ilimitada; use 0 quando não há espera (ex.: vagas de estacionamento).'));
+  M.append(stBox);
+
+  // Simulação
+  const stopSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Critério de parada' },
+    h('button', { type: 'button', 'aria-pressed': cfg.stop.mode === 'n', onclick: () => { cfg.stop.mode = 'n'; changed(true); } }, 'Nº de clientes'),
+    h('button', { type: 'button', 'aria-pressed': cfg.stop.mode === 'T', onclick: () => { cfg.stop.mode = 'T'; changed(true); } }, 'Tempo'));
+  M.append(h('div', { class: 'panel' }, h('h2', null, 'Simulação'),
+    h('div', { class: 'row', style: 'align-items:center' }, h('span', { class: 'hint' }, 'Parar por'), stopSeg),
+    h('div', { class: 'grid3' },
+      cfg.stop.mode === 'n'
+        ? txt('stop-n', 'Clientes que chegam', cfg.stop.n, v => { cfg.stop.n = v; changed(); }, { num: true })
+        : txt('stop-T', 'Chegadas até t =', cfg.stop.T, v => { cfg.stop.T = v; changed(); }, { num: true }),
+      txt('unit', 'Unidade de tempo', cfg.unit, v => { cfg.unit = v; changed(); }),
+      h('label', { class: 'field', for: 'dec' }, h('span', null, 'Casas decimais'),
+        h('select', { id: 'dec', onchange: e => { cfg.dec = +e.target.value; DEC = cfg.dec; changed(true); } }, [1, 2, 3, 4].map(d => h('option', { value: d, selected: cfg.dec === d }, d))))),
+    cfg.stop.mode === 'T' ? h('p', { class: 'hint' }, 'Clientes chegam até o instante informado; quem já está no sistema termina o atendimento.') : null,
+    guide(NT.simulacao)));
+
+  // Números aleatórios
+  const rp = rngPanel(cfg.rng,
+    ['U das chegadas', ...cfg.stations.map((s, k) => `U do atendimento em ${s.name || 'Estação ' + (k + 1)}`)],
+    () => changed(), () => changed(true),
+    'Chegadas e cada estação usam fluxos separados de números aleatórios. Assim, ao mudar o número de servidores, os mesmos clientes chegam nos mesmos instantes e a comparação fica justa.');
+  const gn = guide(NT.numeros); if (gn) rp.insertBefore(gn, rp.children[1]);
+  M.append(rp);
+}
+function swapLists(i, j) { const L = cfg.rng.lists; [L[i], L[j]] = [L[j] ?? '', L[i] ?? '']; }
+
+/* ---------- Execução ---------- */
+function run() {
+  clearTimeout(runTimer);
+  const { errs, model } = compileModel(cfg);
+  const st = $('#status');
+  if (errs.length) {
+    $('#alerts').replaceChildren(h('div', { class: 'alert err' }, h('b', null, 'Corrija o modelo para simular:'), h('ul', null, errs.map(e => h('li', null, e)))));
+    st.classList.add('stale'); st.replaceChildren(h('span', null, h('i', { class: 'dot' }), 'Resultados abaixo são da última simulação válida.'));
+    renderFlow(model);
+    return;
+  }
+  const t0 = performance.now();
+  const streams = makeStreams(cfg, model, 0, cfg.rng.mode === 'manual');
+  const res = simulate(model, streams, true);
+  const sum = summarize(res);
+  RES = { model, res, sum, ms: performance.now() - t0 };
+  REPS = null;
+  stepIdx = 0; stopPlay();
+  renderFlow(model);
+  renderStatus(); renderWarnings();
+  TABS_API.invalidate(['resumo', 'clientes', 'eventos', 'passo', 'graficos', 'replicacoes']);
+}
+function renderStatus() {
+  const { res, sum, ms, model } = RES;
+  const st = $('#status'); st.classList.remove('stale');
+  st.replaceChildren(
+    h('span', null, h('i', { class: 'dot' }), 'Simulação atualizada'),
+    h('span', null, `${sum.n.toLocaleString('pt-BR')} clientes`),
+    h('span', null, `${countEvents(res).toLocaleString('pt-BR')} eventos`),
+    h('span', null, `relógio final ${fmt(sum.T)} ${model.unit}`),
+    h('span', null, `${fmt(ms, 0)} ms`),
+    h('button', { class: 'btn small', type: 'button', onclick: () => { cfg.rng.seed = randomSeed(cfg.rng); saveCfg(); renderModel(); run(); } }, 'Rodar de novo com outra semente'));
+}
+function countEvents(res) { let n = res.custs.length; for (const c of res.custs) for (const r of c.st) if (r && !r.lost && r.end != null) n++; return n; }
+function renderWarnings() {
+  const { res, model } = RES; const w = [];
+  if (cfg.rng.mode === 'manual') {
+    res.streams.forEach((s, j) => {
+      const name = j === 0 ? 'Chegadas' : model.stations[j - 1].name;
+      if (s.fallback) w.push(`${name}: a lista tinha ${s.listLen} número(s), mas foram necessários ${s.count}. Os ${s.fallback} últimos vieram do gerador.`);
+    });
+    const bad = res.streams.flatMap((_, j) => parseUList(cfg.rng.lists[j]).bad);
+    if (bad.length) w.push(`Valores ignorados na lista (precisam ficar entre 0 e 1): ${bad.slice(0, 8).join(', ')}${bad.length > 8 ? '…' : ''}`);
+  }
+  if (res.capped) w.push(`O critério de tempo geraria mais de ${MAX_ARRIVALS.toLocaleString('pt-BR')} chegadas; a simulação parou nesse limite.`);
+  const seqs = [model.arrival, ...model.stations.map(s => s.svc)].filter(d => d.type === 'seq' && d.used > d.vals.length);
+  if (seqs.length) w.push('Uma lista de valores informados acabou e recomeçou do início.');
+  model.stations.forEach((s, k) => {
+    const rho = s.svc.mean / (model.arrival.mean * s.c);
+    if (s.cap === Infinity && rho >= 1) w.push(`${s.name}: a carga ρ = ${fmt(rho)} é ≥ 1. A fila tende a crescer sem parar; quanto mais clientes, pior fica.`);
+  });
+  $('#alerts').replaceChildren(...(w.length ? [h('div', { class: 'alert warn' }, h('b', null, 'Atenção'), h('ul', null, w.map(x => h('li', null, x))))] : []));
+}
+function renderFlow(model) {
+  const F = $('#flow'); F.replaceChildren();
+  F.append(h('div', { class: 'fnode' }, h('span', { class: 't' }, 'Chegadas'), h('span', { class: 'd' }, model.arrival.short)));
+  model.stations.forEach((s, k) => {
+    F.append(h('span', { class: 'farrow', 'aria-hidden': 'true' }, '→'));
+    const sq = h('div', { class: 'srvs' });
+    for (let i = 0; i < Math.min(s.c, 12); i++) sq.append(h('i'));
+    if (s.c > 12) sq.append(h('em', null, `+${s.c - 12}`));
+    F.append(h('div', { class: 'fnode st', style: `--sc:${SC(k)}` }, h('span', { class: 't' }, s.name),
+      sq, h('span', { class: 'd' }, `${s.c} × ${s.server.toLowerCase()} · fila ${s.cap === Infinity ? 'ilimitada' : s.cap === 0 ? 'sem espera' : 'até ' + s.cap}`),
+      h('span', { class: 'd' }, s.svc.short)));
+  });
+  F.append(h('span', { class: 'farrow', 'aria-hidden': 'true' }, '→'), h('div', { class: 'fnode' }, h('span', { class: 't' }, 'Saída')));
+  // notação de Kendall
+  const L = d => (d.type === 'exp' ? 'M' : d.type === 'const' ? 'D' : 'G');
+  const kd = model.stations.map((s, k) => `${k === 0 ? L(model.arrival) : '·'}/${L(s.svc)}/${s.c}${s.cap === Infinity ? '' : '/' + (s.c + s.cap)}`);
+  $('#kendall').replaceChildren(h('span', null, 'Notação de Kendall'), h('b', null, kd.join('  →  ')));
+}
+
+/* ---------- Abas ---------- */
+const TABS = [['resumo', 'Resumo'], ['clientes', 'Tabela por cliente'], ['eventos', 'Lista de eventos'], ['passo', 'Passo a passo'], ['graficos', 'Gráficos'], ['replicacoes', 'Replicações e IC'], ['ajuda', 'Como funciona']];
+function renderTab(id, P) {
+  if (id !== 'passo') stopPlay();
+  if (id === 'ajuda') { renderHelp(P); return; }
+  if (!RES) return false;
+  ({ resumo: renderSummary, clientes: renderCustomers, eventos: renderEvents, passo: renderStepper, graficos: renderCharts, replicacoes: renderReps })[id](P);
+}
+
+/* ---------- Resumo ---------- */
+function renderSummary(P) {
+  const { sum, model, res } = RES, U = model.unit;
+  const kpi = (k, v, s, cls) => h('div', { class: 'kpi ' + (cls || '') }, h('span', { class: 'k' }, k), h('span', { class: 'v' }, v), s ? h('span', { class: 's' }, s) : null);
+  P.replaceChildren(gabaritoCard(PRESETS[cfg.preset], () => filasCtx({ sum, model }, cfg)) || "",
+    h('div', { class: 'kpis' },
+      kpi('Tempo médio no sistema (W)', fmt(sum.W), `${U}, entre os ${sum.done} que saíram`),
+      kpi('Espera média total em fila (Wq)', fmt(sum.Wq), `${U}, somando todas as estações`),
+      kpi('Nº médio de clientes no sistema (L)', fmt(sum.L), 'média ao longo do tempo'),
+      kpi('Clientes perdidos', `${sum.lost}`, `${fmtP(sum.pLost)} dos ${sum.n} que chegaram`, sum.lost ? 'bad' : ''),
+      kpi('Duração simulada', fmt(sum.T), `${U} · vazão ${fmt(sum.thr, 3)} clientes/${U}`)));
+
+  // tabela por estação (linhas = medidas)
+  const rows = [
+    ['Servidores', s => s.c, 0],
+    ['Clientes que chegaram', s => s.nArr, 0],
+    ['Clientes atendidos', s => s.nServed, 0],
+    ['Clientes perdidos (fila cheia)', s => s.nLost ? `${s.nLost} (${fmtP(s.pLost)})` : '0', -1],
+    ['% que precisou esperar', s => fmtP(s.pWait), -1],
+    ['Espera média na fila (Wq)', s => s.Wq, 1],
+    ['Espera máxima', s => s.Wmax, 1],
+    ['Tempo médio de atendimento', s => s.Smean, 1],
+    ['Tempo médio na estação (W)', s => s.Wst, 1],
+    ['Fila média ao longo do tempo (Lq)', s => s.Lq, 1],
+    ['Maior fila observada', s => s.Lqmax, 0],
+    ['Nº médio na estação (L)', s => s.Ls, 1],
+    ['Lei de Little: λ̂ · W', s => s.lam * s.Wst, 1],
+    ['Utilização média dos servidores', s => fmtP(s.util), -1],
+  ];
+  const head = h('tr', null, h('th', { class: 'l' }, 'Medida'), sum.st.map((s, k) => h('th', { class: 'grp', style: `--sc:${SC(k)}` }, s.name)));
+  const body = rows.map(([lab, f, d]) => h('tr', null, h('td', null, lab), sum.st.map(s => { const v = f(s); return h('td', null, typeof v === 'number' ? (d === 0 ? v.toLocaleString('pt-BR') : fmt(v)) : v); })));
+  P.append(h('h3', null, 'Por estação'),
+    h('div', { class: 'tbl-wrap' }, h('table', { class: 'data metrics' }, h('thead', null, head), h('tbody', null, body))),
+    h('p', { class: 'note' }, `Tempos em ${U}. Lq e L são médias ponderadas pelo tempo, de 0 até o fim da simulação. A linha da Lei de Little (L = λ·W) deve coincidir com L.`));
+
+  // utilização por servidor
+  const cards = h('div', { class: 'cards' });
+  sum.st.forEach((s, k) => {
+    const st = model.stations[k];
+    cards.append(h('div', { class: 'card', style: `--sc:${SC(k)}` }, h('h4', null, `Ocupação: ${s.name}`, h('span', { class: 'pill' }, `média ${fmtP(s.util)}`)),
+      h('div', { class: 'ubars' }, s.utilSrv.map((u, i) => h('div', { class: 'ubar' }, h('span', null, `${st.server} ${i + 1}`),
+        h('div', { class: 'track' }, h('div', { class: 'fill', style: `width:${Math.min(100, 100 * u)}%` })),
+        h('span', { class: 'val' }, fmtP(u))))),
+      h('p', { class: 'note' }, s.nSrv.map((n, i) => `${st.server} ${i + 1}: ${n} atendimentos`).join(' · '))));
+  });
+  P.append(h('h3', null, 'Ocupação de cada servidor'), cards,
+    h('p', { class: 'note' }, 'Quando há mais de um servidor livre, o cliente vai para o de menor número. Por isso o servidor 1 costuma ficar mais ocupado.'));
+
+  // teoria
+  const tcards = h('div', { class: 'cards' });
+  model.stations.forEach((s, k) => {
+    const th = theoryFor(model, k), sm = sum.st[k];
+    const card = h('div', { class: 'card', style: `border-top:3px solid ${SC(k)}` });
+    if (th.none) { card.append(h('h4', null, s.name, h('span', { class: 'pill' }, 'sem fórmula')), h('p', { class: 'note' }, th.none)); tcards.append(card); return; }
+    if (!th.stable) { card.append(h('h4', null, s.name, h('span', { class: 'pill bad' }, th.name)), h('p', { class: 'note' }, `ρ = λ/(c·μ) = ${fmt(th.rho, 3)} ≥ 1: no longo prazo a fila cresce sem limite. A simulação mostra só o que acontece no período simulado.`)); tcards.append(card); return; }
+    const line = (lab, sim, teo, isP) => h('tr', null, h('td', null, lab), h('td', null, isP ? fmtP(sim) : fmt(sim)), h('td', null, isP ? fmtP(teo) : fmt(teo)),
+      h('td', { class: 'sub' }, Number.isFinite(sim) && Number.isFinite(teo) && Math.abs(teo) > 1e-9 ? `${sim >= teo ? '+' : ''}${fmt(100 * (sim - teo) / teo, 0)}%` : '—'));
+    card.append(h('h4', null, s.name, h('span', { class: 'pill ok' }, th.name)),
+      h('div', { class: 'formula' }, `λ = 1/${fmt(model.arrival.mean)} = ${fmt(th.lam, 4)}   μ = 1/${fmt(s.svc.mean)} = ${fmt(th.mu, 4)}   ρ = λ/(c·μ) = ${fmt(th.rho, 3)}`),
+      h('div', { class: 'tbl-wrap' }, h('table', { class: 'data metrics' },
+        h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Medida'), h('th', null, 'Simulado'), h('th', null, 'Teórico'), h('th', null, 'Diferença'))),
+        h('tbody', null,
+          line('Utilização', sm.util, th.util, true),
+          line('Fila média Lq', sm.Lq, th.Lq),
+          line('Espera média Wq', sm.Wq, th.Wq),
+          line('Nº médio na estação L', sm.Ls, th.L),
+          line('Tempo médio na estação W', sm.Wst, th.W),
+          th.Pw != null ? line('P(precisar esperar)', sm.pWait, th.Pw, true) : null,
+          s.cap !== Infinity ? line('P(perda)', sm.pLost, th.pLoss, true) : null))),
+      th.note ? h('p', { class: 'note' }, th.note) : null);
+    tcards.append(card);
+  });
+  P.append(h('h3', null, 'Comparação com a teoria das filas'),
+    h('p', { class: 'note' }, 'A teoria descreve o regime permanente (média de longo prazo). Com poucos clientes a simulação começa com o sistema vazio e oscila bastante: aumente o número de clientes ou use a aba Replicações para ver o resultado convergir.'),
+    tcards);
+}
+
+/* ---------- Tabela por cliente ---------- */
+const ROW_LIMIT = 1000;
+function customerData() {
+  const { res, model } = RES, K = model.stations.length;
+  const head = ['Cliente', 'U chegada', 'Intervalo', 'Chegada'];
+  model.stations.forEach((s, k) => {
+    const p = s.name + ' · ';
+    if (k > 0) head.push(p + 'Chegada');
+    head.push(p + 'Servidor', p + 'Início', p + 'Espera', p + 'U atend.', p + 'Atendimento', p + 'Fim');
+  });
+  head.push('Tempo no sistema', 'Situação');
+  const rows = res.custs.map(c => {
+    const r = [c.id, c.ua, c.ia, c.t0];
+    for (let k = 0; k < K; k++) {
+      const x = c.st[k];
+      if (k > 0) r.push(x ? x.arr : null);
+      if (!x || x.lost) r.push(x && x.lost ? 'perdido' : null, null, null, null, null, null);
+      else r.push(x.srv + 1, x.start, x.w, x.u, x.d, x.end);
+    }
+    r.push(c.out != null ? c.out - c.t0 : null, c.lostAt >= 0 ? `perdido em ${model.stations[c.lostAt].name}` : 'atendido');
+    return r;
+  });
+  return { head, rows };
+}
+function renderCustomers(P) {
+  const { res, model, sum } = RES, K = model.stations.length, U = model.unit;
+  const n = Math.min(res.custs.length, ROW_LIMIT);
+  let th1 = `<tr><th colspan="4" class="grp l" style="--sc:var(--line)">Chegada ao sistema</th>`;
+  let th2 = '<tr><th class="l">Cliente</th><th>U</th><th>Intervalo</th><th>Chegada</th>';
+  model.stations.forEach((s, k) => {
+    th1 += `<th colspan="${k > 0 ? 7 : 6}" class="grp sep" style="--sc:${SC(k)}">${esc(s.name)}</th>`;
+    th2 += `${k > 0 ? '<th class="sep">Chegada</th>' : ''}<th class="${k > 0 ? '' : 'sep'}">${esc(s.server)}</th><th>Início</th><th>Espera</th><th>U</th><th>Atendim.</th><th>Fim</th>`;
+  });
+  th1 += '<th colspan="2" class="grp sep" style="--sc:var(--line)">Resultado</th></tr>';
+  th2 += '<th class="sep">No sistema</th><th class="l">Situação</th></tr>';
+  let body = '';
+  for (let i = 0; i < n; i++) {
+    const c = res.custs[i];
+    let tr = `<tr class="${c.lostAt >= 0 ? 'lost' : ''}"><td class="l">${c.id}</td><td class="u">${fmtU(c.ua)}</td><td>${fmt(c.ia)}</td><td>${fmt(c.t0)}</td>`;
+    for (let k = 0; k < K; k++) {
+      const x = c.st[k];
+      if (k > 0) tr += `<td class="sep">${x ? fmt(x.arr) : ''}</td>`;
+      const cls = k > 0 ? '' : ' class="sep"';
+      if (!x) tr += `<td${cls}></td><td></td><td></td><td></td><td></td><td></td>`;
+      else if (x.lost) tr += `<td${cls}><span class="lostc">perdido</span></td><td></td><td></td><td></td><td></td><td></td>`;
+      else tr += `<td${cls}>${x.srv + 1}</td><td>${fmt(x.start)}</td><td class="${x.w > 1e-9 ? 'w' : ''}">${fmt(x.w)}</td><td class="u">${fmtU(x.u)}</td><td>${fmt(x.d)}</td><td>${fmt(x.end)}</td>`;
+    }
+    tr += `<td class="sep">${c.out != null ? fmt(c.out - c.t0) : ''}</td><td class="l">${c.lostAt >= 0 ? '<span class="lostc">perdido</span>' : 'atendido'}</td></tr>`;
+    body += tr;
+  }
+  // rodapé: médias
+  let ft = `<tr><td class="l">Média</td><td></td><td>${fmt(avg(res.custs.map(c => c.ia)))}</td><td></td>`;
+  sum.st.forEach((s, k) => { ft += `${k > 0 ? '<td class="sep"></td>' : ''}<td${k > 0 ? '' : ' class="sep"'}></td><td></td><td>${fmt(s.Wq)}</td><td></td><td>${fmt(s.Smean)}</td><td></td>`; });
+  ft += `<td class="sep">${fmt(sum.W)}</td><td class="l">${sum.done} atendidos</td></tr>`;
+  P.innerHTML = '';
+  P.append(h('div', { class: 'toolbar' },
+    h('p', null, `Uma linha por cliente, como na planilha. Tempos em ${U}. A coluna U mostra o número aleatório usado em cada sorteio; esperas maiores que zero aparecem em destaque.`),
+    exportBar(customerData, 'clientes.xlsx')));
+  const wrap = h('div', { class: 'tbl-wrap tall' }); wrap.innerHTML = `<table class="data"><thead>${th1}${th2}</thead><tbody>${body}</tbody><tfoot>${ft}</tfoot></table>`;
+  P.append(wrap);
+  if (res.custs.length > n) P.append(h('p', { class: 'note' }, `Mostrando os ${n} primeiros de ${res.custs.length.toLocaleString('pt-BR')} clientes. "Exportar para o Excel" leva a tabela completa.`));
+}
+const avg = a => { const v = a.filter(x => x != null && !Number.isNaN(x)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : NaN; };
+
+/* ---------- Lista de eventos ---------- */
+const kindLabel = e => (e.kind === 'I' ? 'Início' : e.kind === 'A' ? 'Chegada' : 'Fim de atendimento');
+function felText(fel, model) {
+  return fel.map(e => e.kind === 'A' ? `Chegada C${e.id} → ${fmt(e.t)}` : `Fim C${e.id} (${model.stations[e.k].name}) → ${fmt(e.t)}`).join(' · ');
+}
+function eventData() {
+  const { res, model } = RES;
+  const head = ['#', 'Relógio', 'Evento', 'Cliente', 'Estação', 'O que acontece'];
+  model.stations.forEach(s => head.push(`${s.name} · fila`, `${s.name} · ocupados`));
+  head.push('No sistema', 'Calendário de eventos futuros');
+  const rows = res.log.map((e, i) => [i, e.t, kindLabel(e), e.id ?? '', e.k != null ? model.stations[e.k].name : '', e.lines.join(' '),
+    ...e.st.flatMap(s => [s.q.length, s.b.filter(Boolean).length]), e.nSys, felText(e.fel, model)]);
+  return { head, rows };
+}
+function renderEvents(P) {
+  const { res, model } = RES;
+  const n = Math.min(res.log.length, ROW_LIMIT);
+  let th = '<tr><th class="l">#</th><th>Relógio</th><th class="l">Evento</th><th>Cliente</th><th class="l">O que acontece</th>';
+  model.stations.forEach((s, k) => { th += `<th class="grp sep" style="--sc:${SC(k)}">${esc(s.name)}<br><small>fila · ocup.</small></th>`; });
+  th += '<th class="sep">No sist.</th><th class="l">Calendário de eventos futuros</th></tr>';
+  let body = '';
+  for (let i = 0; i < n; i++) {
+    const e = res.log[i];
+    body += `<tr><td class="l">${i}</td><td>${fmt(e.t)}</td><td class="l">${kindLabel(e)}${e.kind === 'D' ? ` <span class="pill">${esc(model.stations[e.k].name)}</span>` : ''}</td><td>${e.id ?? ''}</td><td class="wrap">${e.lines.map(esc).join('<br>')}</td>`;
+    e.st.forEach((s, k) => { body += `<td class="sep">${s.q.length} · ${s.b.filter(Boolean).length}/${model.stations[k].c}</td>`; });
+    body += `<td class="sep">${e.nSys}</td><td class="wrap" style="min-width:220px">${esc(felText(e.fel, model))}</td></tr>`;
+  }
+  P.innerHTML = '';
+  P.append(h('div', { class: 'toolbar' },
+    h('p', null, 'A visão de eventos discretos: o relógio pula de um evento para o próximo. Só existem dois tipos de evento: a chegada de um cliente e o fim de um atendimento. Em cada um, o estado do sistema muda e novos eventos entram no calendário.'),
+    exportBar(eventData, 'eventos.xlsx')));
+  const wrap = h('div', { class: 'tbl-wrap tall' }); wrap.innerHTML = `<table class="data"><thead>${th}</thead><tbody>${body}</tbody></table>`;
+  P.append(wrap);
+  if (res.logFull || res.log.length > n) P.append(h('p', { class: 'note' }, `Mostrando os ${n} primeiros eventos. Para ver tudo, reduza o número de clientes.`));
+}
+
+/* ---------- Passo a passo ---------- */
+function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; const b = $('#play'); if (b) b.textContent = '▶ Reproduzir'; } }
+function renderStepper(P) {
+  const { res } = RES, N = res.log.length;
+  P.replaceChildren();
+  const slider = h('input', { type: 'range', id: 'step-range', min: 0, max: N - 1, value: stepIdx, 'aria-label': 'Evento' });
+  const view = h('div', { class: 'stepper' });
+  const go = i => { stepIdx = Math.max(0, Math.min(N - 1, i)); slider.value = stepIdx; drawStep(view); };
+  slider.addEventListener('input', () => go(+slider.value));
+  const speed = h('select', { id: 'speed', 'aria-label': 'Velocidade' }, [['1500', 'devagar'], ['700', 'normal'], ['250', 'rápido']].map(([v, l]) => h('option', { value: v, selected: v === '700' }, l)));
+  const play = h('button', { class: 'btn primary', id: 'play', type: 'button', onclick: () => {
+    if (playTimer) { stopPlay(); return; }
+    if (stepIdx >= N - 1) go(0);
+    play.textContent = '❚❚ Pausar';
+    playTimer = setInterval(() => { if (stepIdx >= N - 1 || TABS_API.active !== 'passo') stopPlay(); else go(stepIdx + 1); }, +speed.value);
+  } }, '▶ Reproduzir');
+  speed.addEventListener('change', () => { if (playTimer) { stopPlay(); play.click(); } });
+  P.append(
+    h('p', null, 'Acompanhe a simulação evento por evento: o relógio, o que aconteceu, quem está em cada fila e em cada servidor, e quais eventos estão agendados. Use as setas do teclado depois de clicar no controle.'),
+    h('div', { class: 'controls' },
+      h('button', { class: 'btn icon', type: 'button', title: 'Primeiro evento', 'aria-label': 'Primeiro evento', onclick: () => go(0) }, '⏮'),
+      h('button', { class: 'btn', type: 'button', onclick: () => go(stepIdx - 1) }, '◀ Anterior'),
+      h('button', { class: 'btn', type: 'button', onclick: () => go(stepIdx + 1) }, 'Próximo ▶'),
+      h('button', { class: 'btn icon', type: 'button', title: 'Último evento', 'aria-label': 'Último evento', onclick: () => go(N - 1) }, '⏭'),
+      play, speed, slider),
+    view);
+  if (res.logFull) P.append(h('p', { class: 'note' }, `O passo a passo cobre os ${N} primeiros eventos.`));
+  drawStep(view);
+}
+function drawStep(view) {
+  const { res, model } = RES, e = res.log[stepIdx], U = model.unit;
+  const prev = stepIdx > 0 ? res.log[stepIdx - 1] : null;
+  view.replaceChildren(
+    h('div', { class: 'clock' },
+      h('div', null, h('div', { class: 'lbl' }, 'Relógio'), h('div', { class: 'big' }, `${fmt(e.t)} ${U}`)),
+      h('div', null, h('div', { class: 'lbl' }, 'Evento'), h('div', { class: 'big', style: 'font-size:20px' }, `${stepIdx} de ${res.log.length - 1}`)),
+      h('div', null, h('div', { class: 'lbl' }, 'Clientes no sistema'), h('div', { class: 'big', style: 'font-size:20px' }, e.nSys)),
+      prev ? h('div', null, h('div', { class: 'lbl' }, 'Avanço do relógio'), h('div', { class: 'big', style: 'font-size:20px' }, `+${fmt(e.t - prev.t)}`)) : null),
+    h('div', { class: 'evbox' }, h('div', { class: 'ttl' }, e.kind === 'I' ? 'Início da simulação' : `${kindLabel(e)} · cliente ${e.id}${e.kind === 'D' ? ' · ' + model.stations[e.k].name : ''}`),
+      h('ol', null, e.lines.map(l => h('li', null, l)))),
+    h('div', { class: 'sv' }, model.stations.map((s, k) => {
+      const st = e.st[k];
+      const lane = h('div', { class: 'lane', 'aria-label': `Fila de ${s.name}` });
+      if (!st.q.length) lane.append(h('span', { class: 'empty' }, 'fila vazia'));
+      st.q.forEach(id => lane.append(h('span', { class: 'cust' + (id === e.id ? ' hl' : '') }, `C${id}`)));
+      return h('div', { class: 'sv-st', style: `--sc:${SC(k)}` },
+        h('div', { class: 'sv-name' }, h('span', null, s.name), h('span', { class: 'pill' }, `fila ${st.q.length}${s.cap === Infinity ? '' : ' / ' + s.cap} · ocupados ${st.b.filter(Boolean).length}/${s.c}`)),
+        lane,
+        h('div', { class: 'servers' }, st.b.map((id, i) => h('div', { class: 'srv' + (id ? ' busy' : '') + (id && id === e.id ? ' hl' : '') },
+          h('span', null, `${s.server.slice(0, 7)} ${i + 1}`), h('b', null, id ? `C${id}` : 'livre')))));
+    })),
+    h('div', { class: 'card' }, h('h4', null, 'Calendário de eventos futuros'),
+      e.fel.length ? h('div', { class: 'tbl-wrap' }, h('table', { class: 'data' },
+        h('thead', null, h('tr', null, h('th', null, 'Quando'), h('th', { class: 'l' }, 'Evento'), h('th', null, 'Cliente'), h('th', { class: 'l' }, 'Estação'))),
+        h('tbody', null, e.fel.map(f => h('tr', null, h('td', null, fmt(f.t)), h('td', { class: 'l' }, f.kind === 'A' ? 'Chegada' : 'Fim de atendimento'), h('td', null, f.id), h('td', { class: 'l' }, f.kind === 'A' ? '—' : model.stations[f.k].name))))))
+        : h('p', { class: 'note' }, 'Nenhum evento agendado: a simulação terminou.')));
+}
+
+/* ---------- Gráficos ---------- */
+function niceStep(max, n = 5) { const raw = max / n, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function axes(W, H, m, xmax, ymax, xs, ys, xlab, ylab, intY) {
+  let g = '<g class="axis">';
+  let sy = niceStep(ymax || 1, 4); if (intY) sy = Math.max(1, Math.round(sy));
+  const ytop = Math.ceil((ymax || 1) / sy) * sy;
+  for (let v = 0; v <= ytop + 1e-9; v += sy) { const y = ys(v, ytop); g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}"/><text x="${m.l - 6}" y="${y + 4}" text-anchor="end">${fmt(v, sy % 1 ? 1 : 0)}</text>`; }
+  const sx = niceStep(xmax || 1, 6);
+  for (let v = 0; v <= xmax + 1e-9; v += sx) { const x = xs(v); g += `<text x="${x}" y="${H - m.b + 16}" text-anchor="middle">${fmt(v, sx % 1 ? 1 : 0)}</text>`; }
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">${esc(xlab)}</text>`;
+  g += `<text x="12" y="${m.t + (H - m.t - m.b) / 2}" text-anchor="middle" transform="rotate(-90 12 ${m.t + (H - m.t - m.b) / 2})">${esc(ylab)}</text></g>`;
+  return { g, ytop };
+}
+function stepChart(series, xmax, xlab, ylab) {
+  const W = 760, H = 250, m = { l: 48, r: 14, t: 10, b: 40 };
+  let ymax = 1;
+  for (const s of series) for (const p of s.pts) if (p[1] > ymax) ymax = p[1];
+  const xs = v => m.l + (v / (xmax || 1)) * (W - m.l - m.r);
+  let ytop = 0; const ys = (v, top) => m.t + (1 - v / top) * (H - m.t - m.b);
+  const ax = axes(W, H, m, xmax, ymax, xs, ys, xlab, ylab, true); ytop = ax.ytop;
+  let paths = '';
+  for (const s of series) {
+    let d = `M${xs(0).toFixed(1)},${ys(0, ytop).toFixed(1)}`;
+    for (const [t, y] of s.pts) d += `H${xs(t).toFixed(1)}V${ys(y, ytop).toFixed(1)}`;
+    paths += `<path d="${d}" style="fill:none;stroke:${s.color};stroke-width:1.6;stroke-linejoin:round"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ylab)} ao longo do tempo">${ax.g}${paths}</svg>`;
+}
+function histChart(vals, xlab, color) {
+  const W = 760, H = 240, m = { l: 48, r: 14, t: 10, b: 40 };
+  if (!vals.length) return '<p class="note">Sem dados.</p>';
+  let max = 0; for (const v of vals) if (v > max) max = v;
+  const k = Math.min(30, Math.max(5, Math.ceil(Math.log2(vals.length) + 1)));
+  const w = (max || 1) / k, bins = new Array(k).fill(0);
+  for (const v of vals) bins[Math.min(k - 1, Math.floor(v / w))]++;
+  const xmax = w * k, ymax = Math.max(...bins);
+  const xs = v => m.l + (v / xmax) * (W - m.l - m.r), ys = (v, top) => m.t + (1 - v / top) * (H - m.t - m.b);
+  const ax = axes(W, H, m, xmax, ymax, xs, ys, xlab, 'clientes', true);
+  let bars = '';
+  bins.forEach((c, i) => { const x0 = xs(i * w) + 1, x1 = xs((i + 1) * w) - 1, y = ys(c, ax.ytop); bars += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, x1 - x0).toFixed(1)}" height="${(ys(0, ax.ytop) - y).toFixed(1)}" style="fill:${color}" rx="2"><title>${fmt(i * w)} a ${fmt((i + 1) * w)}: ${c}</title></rect>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histograma de ${esc(xlab)}">${ax.g}${bars}</svg>`;
+}
+function renderCharts(P) {
+  const { res, model, sum } = RES, U = model.unit, K = model.stations.length;
+  const tl = res.tl;
+  const series = model.stations.map((s, k) => ({ name: s.name, color: SC(k), pts: tl.map(r => [r[0], r[1 + k]]) }));
+  const legend = h('div', { class: 'legend' }, series.map((s, k) => h('span', { style: `--sc:${SC(k)}` }, h('i'), s.name)));
+  const c1 = h('div', { class: 'chart' }, h('h4', null, 'Tamanho da fila ao longo do tempo'), legend); c1.insertAdjacentHTML('beforeend', stepChart(series, sum.T, `tempo (${U})`, 'clientes na fila'));
+  const c2 = h('div', { class: 'chart' }, h('h4', null, 'Clientes no sistema ao longo do tempo')); c2.insertAdjacentHTML('beforeend', stepChart([{ color: 'var(--c3)', pts: tl.map(r => [r[0], r[1 + K]]) }], sum.T, `tempo (${U})`, 'clientes no sistema'));
+  const tsys = res.custs.filter(c => c.out != null).map(c => c.out - c.t0);
+  const c3 = h('div', { class: 'chart' }, h('h4', null, 'Distribuição do tempo no sistema')); c3.insertAdjacentHTML('beforeend', histChart(tsys, `tempo no sistema (${U})`, 'var(--c1)'));
+  const waits = res.custs.filter(c => c.out != null).map(c => c.st.reduce((a, r) => a + (r ? r.w || 0 : 0), 0));
+  const c4 = h('div', { class: 'chart' }, h('h4', null, 'Distribuição da espera total em fila')); c4.insertAdjacentHTML('beforeend', histChart(waits, `espera total (${U})`, 'var(--c2)'));
+  P.replaceChildren(c1, c2, h('div', { class: 'cards' }, c3, c4),
+    h('p', { class: 'note' }, 'Repare no início: o sistema começa vazio, então as primeiras esperas tendem a ser menores. Esse trecho é o "período de aquecimento" (transiente).'));
+}
+
+/* ---------- Replicações e intervalo de confiança ---------- */
+function repMetrics(model) {
+  const m = [['W', 'Tempo médio no sistema (W)', s => s.W], ['Wq', 'Espera total em fila (Wq)', s => s.Wq], ['L', 'Nº médio no sistema (L)', s => s.L], ['pLost', '% de clientes perdidos', s => 100 * s.pLost]];
+  model.stations.forEach((st, k) => {
+    m.push([`Wq${k}`, `${st.name}: espera média`, s => s.st[k].Wq], [`Lq${k}`, `${st.name}: fila média`, s => s.st[k].Lq], [`u${k}`, `${st.name}: utilização (%)`, s => 100 * s.st[k].util]);
+  });
+  return m;
+}
+function renderReps(P) {
+  const { model } = RES, U = model.unit, R = cfg.reps;
+  const metrics = repMetrics(model);
+  if (!metrics.find(m => m[0] === R.metric)) R.metric = 'W';
+  const out = h('div', { style: 'display:flex;flex-direction:column;gap:12px' });
+  const bar = h('div', { class: 'progress', hidden: true }, h('div'));
+  const btn = h('button', { class: 'btn primary', type: 'button', onclick: () => runReps(out, bar, btn) }, 'Rodar replicações');
+  P.replaceChildren(
+    h('p', null, 'Uma rodada só é uma amostra. Para estimar a média de verdade, repetimos a simulação n vezes com números aleatórios diferentes (cada replicação usa sementes próprias) e montamos um intervalo de confiança com a t de Student.'),
+    h('div', { class: 'card' },
+      h('div', { class: 'grid4' },
+        txt('rep-n', 'Replicações (n)', R.R, v => { R.R = v; saveCfg(); }, { num: true }),
+        h('label', { class: 'field', for: 'rep-conf' }, h('span', null, 'Confiança'), h('select', { id: 'rep-conf', onchange: e => { R.conf = e.target.value; saveCfg(); if (REPS) showReps(out); } },
+          [['0.90', '90%'], ['0.95', '95%'], ['0.99', '99%']].map(([v, l]) => h('option', { value: v, selected: R.conf === v }, l)))),
+        h('label', { class: 'field', for: 'rep-metric', style: 'grid-column:span 2' }, h('span', null, 'Medida de interesse'), h('select', { id: 'rep-metric', onchange: e => { R.metric = e.target.value; saveCfg(); if (REPS) showReps(out); } },
+          metrics.map(([k, l]) => h('option', { value: k, selected: R.metric === k }, l))))),
+      h('div', { class: 'grid2' },
+        txt('rep-h', `Precisão desejada h* (± na unidade da medida)`, R.h, v => { R.h = v; saveCfg(); if (REPS) showReps(out); }, { num: true, ph: '10% da média' }),
+        h('div', { class: 'field', style: 'justify-content:flex-end' }, btn)),
+      bar,
+      cfg.rng.mode === 'manual' ? h('p', { class: 'note' }, 'As replicações usam o gerador congruencial; a lista do enunciado vale só para a rodada principal.') : null),
+    out);
+  if (REPS) showReps(out);
+  else out.append(h('p', { class: 'note' }, 'Clique em "Rodar replicações". A replicação 1 usa a mesma semente da rodada principal.'));
+}
+async function runReps(out, bar, btn) {
+  const n = Math.round(parseNum(cfg.reps.R));
+  if (!(n >= 2 && n <= 1000)) { out.replaceChildren(h('div', { class: 'alert err' }, 'Use entre 2 e 1000 replicações.')); return; }
+  const { errs, model: m0 } = compileModel(cfg);
+  if (errs.length) return;
+  btn.disabled = true; bar.hidden = false;
+  const sums = [];
+  for (let r = 0; r < n; r++) {
+    const { model } = compileModel(cfg);
+    const res = simulate(model, makeStreams(cfg, model, r, false), false);
+    sums.push(summarize(res));
+    if (r % 5 === 4) { bar.firstChild.style.width = `${100 * (r + 1) / n}%`; await new Promise(x => setTimeout(x, 0)); }
+  }
+  bar.hidden = true; btn.disabled = false;
+  REPS = { sums, model: m0 };
+  showReps(out);
+}
+function showReps(out) {
+  const { sums, model } = REPS, metrics = repMetrics(model), R = cfg.reps, U = model.unit;
+  const conf = parseNum(R.conf), n = sums.length;
+  const stat = f => {
+    const v = sums.map(f).filter(Number.isFinite), k = v.length;
+    const mean = v.reduce((a, b) => a + b, 0) / k, sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (k - 1));
+    const t = tinv(1 - (1 - conf) / 2, k - 1), hw = t * sd / Math.sqrt(k);
+    return { mean, sd, t, hw, k, lo: mean - hw, hi: mean + hw };
+  };
+  const met = metrics.find(m => m[0] === R.metric) || metrics[0], S = stat(met[2]);
+  const hs = parseNum(R.h) > 0 ? parseNum(R.h) : 0.1 * Math.abs(S.mean);
+  const nStar = S.hw > 0 && hs > 0 ? Math.ceil(S.k * (S.hw / hs) ** 2) : NaN;
+  const pc = fmt(100 * conf, 0);
+  const box = (k, v, s) => h('div', { class: 'kpi' }, h('span', { class: 'k' }, k), h('span', { class: 'v' }, v), s ? h('span', { class: 's' }, s) : null);
+  const head = ['Replicação', ...metrics.map(m => m[1])];
+  const rows = sums.map((s, i) => [i + 1, ...metrics.map(m => m[2](s))]);
+  const getData = () => ({ head, rows });
+  const stats = metrics.map(m => stat(m[2]));
+  let tb = `<thead><tr><th class="l">Replicação</th>${metrics.map(m => `<th>${esc(m[1])}</th>`).join('')}</tr></thead><tbody>`;
+  for (const r of rows.slice(0, ROW_LIMIT)) tb += `<tr><td class="l">${r[0]}</td>${r.slice(1).map(v => `<td>${fmt(v)}</td>`).join('')}</tr>`;
+  tb += `</tbody><tfoot>
+    <tr><td class="l">Média x̄</td>${stats.map(s => `<td>${fmt(s.mean)}</td>`).join('')}</tr>
+    <tr><td class="l">Desvio-padrão s</td>${stats.map(s => `<td>${fmt(s.sd)}</td>`).join('')}</tr>
+    <tr><td class="l">Semiamplitude h</td>${stats.map(s => `<td>${fmt(s.hw)}</td>`).join('')}</tr>
+    <tr><td class="l">IC ${pc}%</td>${stats.map(s => `<td>[${fmt(s.lo)}; ${fmt(s.hi)}]</td>`).join('')}</tr></tfoot>`;
+  const wrap = h('div', { class: 'tbl-wrap tall' }); wrap.innerHTML = `<table class="data">${tb}</table>`;
+  out.replaceChildren(
+    h('h3', null, met[1]),
+    h('div', { class: 'ci' },
+      box('Média das replicações x̄', fmt(S.mean), `${n} replicações`),
+      box('Desvio-padrão s', fmt(S.sd)),
+      box(`IC de ${pc}%`, `[${fmt(S.lo)}; ${fmt(S.hi)}]`, `x̄ ± ${fmt(S.hw)}`),
+      box('Replicações necessárias n*', Number.isFinite(nStar) ? nStar.toLocaleString('pt-BR') : '—', `para h* = ±${fmt(hs)}`)),
+    h('div', { class: 'formula' },
+      h('div', null, `h = t(${fmt(1 - (1 - conf) / 2, 3)}; ${S.k - 1}) · s / √n = ${fmt(S.t, 3)} · ${fmt(S.sd)} / √${S.k} = ${fmt(S.hw)}`),
+      h('div', null, `n* = ⌈ n · (h / h*)² ⌉ = ⌈ ${S.k} · (${fmt(S.hw)} / ${fmt(hs)})² ⌉ = ${Number.isFinite(nStar) ? nStar : '—'}`)),
+    h('p', { class: 'note' }, Number.isFinite(nStar) ? (nStar <= S.k ? `Com ${S.k} replicações a precisão desejada já foi atingida.` : `Para chegar a ±${fmt(hs)} seriam necessárias cerca de ${nStar} replicações. Altere n e rode de novo para conferir.`) : ''),
+    h('div', { class: 'toolbar' }, h('h3', null, 'Todas as replicações'), exportBar(getData, 'replicacoes.xlsx')),
+    wrap);
+}
+
+/* ---------- Como funciona ---------- */
+function renderHelp(P) {
+  P.replaceChildren(); const d = h('div', { class: 'doc' });
+  d.innerHTML = `
+  <h3>O que este simulador representa</h3>
+  <p>Clientes chegam de fora e passam por uma sequência de <b>estações em série</b> (por exemplo: atendimento → caixa). Cada estação tem <b>c servidores idênticos em paralelo</b> e uma <b>fila única</b>, onde o primeiro que chega é o primeiro atendido. A fila pode ser ilimitada, limitada (quem chega com a fila cheia vai embora) ou não existir (0 lugares, como vagas de estacionamento).</p>
+  <p>O enunciado não fica embutido no programa. Qualquer exercício com essa estrutura é montado trocando as distribuições, o número de estações e o número de servidores.</p>
+
+  <h3>Simulação de eventos discretos</h3>
+  <ol>
+    <li>O estado do sistema só muda em instantes isolados, os <b>eventos</b>. Aqui há dois: <b>chegada</b> de um cliente e <b>fim de atendimento</b> numa estação.</li>
+    <li>O <b>calendário de eventos futuros</b> guarda os eventos já agendados. O relógio pula direto para o mais próximo.</li>
+    <li><b>Chegada:</b> se há servidor livre, o atendimento começa e o fim é agendado; senão o cliente entra na fila (ou é perdido, se a fila estiver cheia). Em seguida a próxima chegada é sorteada e agendada.</li>
+    <li><b>Fim de atendimento:</b> o servidor pega o primeiro da fila (e agenda o fim dele) ou fica livre. O cliente segue para a próxima estação ou sai do sistema.</li>
+    <li>Eventos no mesmo instante: primeiro os fins de atendimento, depois as chegadas. Se vários servidores estão livres, vai para o de menor número.</li>
+  </ol>
+  <p>A aba <b>Tabela por cliente</b> mostra o mesmo resultado no formato de planilha (uma linha por cliente). A aba <b>Lista de eventos</b> e o <b>Passo a passo</b> mostram a lógica do relógio.</p>
+
+  <h3>Números pseudoaleatórios</h3>
+  <p>Usamos o gerador congruencial linear <code>Xₙ₊₁ = (a·Xₙ + c) mod m</code>, com <code>U = Xₙ₊₁ / m</code>. As chegadas e cada estação têm seu próprio fluxo de números (sementes derivadas da semente principal), o que permite comparar cenários com os mesmos clientes. Em "Lista do enunciado" você cola os U dados no exercício: o n-ésimo número da lista de uma estação vai para o n-ésimo cliente atendido nela.</p>
+
+  <h3>Como cada tempo é sorteado (método da transformada inversa)</h3>
+  <div class="tbl-wrap"><table class="data metrics"><thead><tr><th class="l">Distribuição</th><th class="l">Fórmula</th><th class="l">No Excel</th></tr></thead><tbody>
+    <tr><td>Exponencial (média β)</td><td class="l">x = −β · ln(1 − U)</td><td class="l">=-β*LN(1-ALEATÓRIO())</td></tr>
+    <tr><td>Uniforme (a, b)</td><td class="l">x = a + (b − a) · U</td><td class="l">=a+(b-a)*ALEATÓRIO()</td></tr>
+    <tr><td>Normal (μ, σ)</td><td class="l">x = μ + σ · Φ⁻¹(U), truncada em 0</td><td class="l">=INV.NORM.N(ALEATÓRIO();μ;σ)</td></tr>
+    <tr><td>Triangular (a, m, b)</td><td class="l">a + √(U(b−a)(m−a)) se U &lt; (m−a)/(b−a); senão b − √((1−U)(b−a)(b−m))</td><td class="l">=SE(U&lt;…;…;…)</td></tr>
+    <tr><td>Discreta (tabela)</td><td class="l">valor cuja faixa acumulada contém U</td><td class="l">=PROCV(ALEATÓRIO();tabela;2;VERDADEIRO)</td></tr>
+    <tr><td>Constante</td><td class="l">sempre o mesmo valor (não usa U)</td><td class="l">=valor</td></tr>
+  </tbody></table></div>
+
+  <h3>Medidas de desempenho</h3>
+  <ul>
+    <li><b>Wq</b>: espera média na fila. <b>W</b>: tempo médio na estação (ou no sistema) = espera + atendimento.</li>
+    <li><b>Lq</b> e <b>L</b>: número médio na fila e na estação, como média ponderada pelo tempo (área sob o gráfico dividida pela duração).</li>
+    <li><b>Utilização</b>: fração do tempo em que os servidores ficam ocupados.</li>
+    <li><b>Lei de Little</b>: L = λ·W. No resumo, a linha "λ̂ · W" deve bater com L.</li>
+    <li>Quando o modelo permite (chegadas exponenciais e M/M/c, M/M/c/K, Erlang B ou M/G/1), o resumo mostra a fórmula teórica ao lado da simulação.</li>
+  </ul>
+
+  <h3>Replicações e intervalo de confiança</h3>
+  <p>Cada replicação gera uma média. Com n replicações: <code>x̄ ± t(1−α/2; n−1) · s/√n</code>. Para atingir uma precisão h*, o número de replicações necessário é <code>n* = ⌈n · (h/h*)²⌉</code>.</p>
+
+  <h3>Como montar exercícios típicos</h3>
+  <ul>
+    <li><b>Barbearia com k barbeiros:</b> 1 estação, k servidores, fila ilimitada (ou limitada ao número de cadeiras de espera).</li>
+    <li><b>Loja com atendentes e caixas:</b> 2 estações em série, cada uma com seu número de servidores.</li>
+    <li><b>Estacionamento:</b> 1 estação, servidores = vagas, tempo de atendimento = permanência, 0 lugares na fila. Carros perdidos = clientes perdidos.</li>
+    <li><b>Pronto-socorro:</b> triagem (1 enfermeira) → consulta (k médicos).</li>
+    <li><b>Ponto de táxi:</b> servidores = táxis, atendimento = tempo da corrida de ida e volta.</li>
+    <li><b>Monte Carlo com tabela:</b> use a distribuição discreta, cole os U do enunciado em "Lista do enunciado" e compare com a resolução à mão.</li>
+  </ul>
+
+  <h3>O que este modelo não cobre</h3>
+  <p>Prioridades entre clientes, desistência por impaciência, bloqueio entre estações (fila limitada que trava a estação anterior), roteamento probabilístico e servidores com velocidades diferentes. São extensões possíveis.</p>`;
+  P.append(d);
+}
+
+/* ---------- Início ---------- */
+const TABS_API = makeTabs(TABS, LS_KEY + '-tab', renderTab);
+renderModel();
+run();
+document.addEventListener('keydown', e => {
+  if (TABS_API.active !== 'passo' || !RES) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if ((tag === 'input' && e.target.type !== 'range') || tag === 'textarea' || tag === 'select') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const sl = $('#step-range'); if (!sl) return;
+    stepIdx = Math.max(0, Math.min(RES.res.log.length - 1, stepIdx + (e.key === 'ArrowRight' ? 1 : -1)));
+    sl.value = stepIdx; drawStep($('.stepper'));
+  }
+});
+</script>
+</body>
+</html>

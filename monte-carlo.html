@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte Carlo MODEST</title>
+<meta name="description" content="Simulação de Monte Carlo genérica: variáveis aleatórias, colunas calculadas, intervalo de confiança e tamanho de amostra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Páginas">
+    <a class="brand" href="index.html">MODEST</a>
+    <a href="index.html">Início</a>
+    <a href="monte-carlo.html" aria-current="page">Monte Carlo</a>
+    <a href="filas.html">Filas e eventos discretos</a>
+  </nav>
+  <header class="top">
+    <div>
+      <div class="eyebrow">MODEST · Simulação de Monte Carlo</div>
+      <h1>Monte Carlo</h1>
+      <p class="lede">Sorteie variáveis aleatórias, combine-as em colunas calculadas como numa planilha e repita milhares de vezes. Serve para qualquer enunciado: só muda o modelo à esquerda.</p>
+    </div>
+    <div class="kendall" id="headline"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="model" id="model" aria-label="Modelo"></aside>
+    <section class="results" aria-label="Resultados">
+      <div class="flow" id="flow"></div>
+      <div class="status" id="status"></div>
+      <div id="alerts"></div>
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+      <div id="panels"></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/nucleo.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   FÓRMULAS: interpretador de expressões no estilo do Excel
+   Operadores + − * / ^, comparações (< <= > >= = <>), funções com ";" entre argumentos.
+   ===================================================================== */
+const IDENT = /^[A-Za-zÀ-ÖØ-öø-ÿ_][A-Za-zÀ-ÖØ-öø-ÿ0-9_]*$/;
+const FN = {};
+const defFn = (names, min, max, f) => names.forEach(n => { FN[n] = [min, max, f]; });
+defFn(['min', 'mín', 'mínimo', 'minimo'], 1, Infinity, (...a) => Math.min(...a));
+defFn(['max', 'máx', 'máximo', 'maximo'], 1, Infinity, (...a) => Math.max(...a));
+defFn(['abs'], 1, 1, Math.abs);
+defFn(['raiz', 'sqrt'], 1, 1, Math.sqrt);
+defFn(['ln'], 1, 1, Math.log);
+defFn(['log'], 1, 2, (x, b = 10) => Math.log(x) / Math.log(b));
+defFn(['exp'], 1, 1, Math.exp);
+defFn(['pot', 'potência', 'potencia', 'power'], 2, 2, Math.pow);
+defFn(['arred', 'arredondar', 'round'], 1, 2, (x, d = 0) => { const p = 10 ** d; return Math.round(x * p) / p; });
+defFn(['int', 'piso', 'floor'], 1, 1, Math.floor);
+defFn(['teto', 'ceil'], 1, 1, Math.ceil);
+defFn(['trunc', 'truncar'], 1, 1, Math.trunc);
+defFn(['mod', 'resto'], 2, 2, (a, b) => a - b * Math.floor(a / b));
+defFn(['e', 'and'], 1, Infinity, (...a) => (a.every(x => x !== 0 && !Number.isNaN(x)) ? 1 : 0));
+defFn(['ou', 'or'], 1, Infinity, (...a) => (a.some(x => x !== 0 && !Number.isNaN(x)) ? 1 : 0));
+defFn(['não', 'nao', 'not'], 1, 1, x => (x ? 0 : 1));
+
+function tokenize(s) {
+  const out = []; let i = 0;
+  const NUM = /^\d+(?:[.,]\d+)?(?:[eE][+-]?\d+)?/, ID = /^[A-Za-zÀ-ÖØ-öø-ÿ_][A-Za-zÀ-ÖØ-öø-ÿ0-9_]*/;
+  while (i < s.length) {
+    const ch = s[i], rest = s.slice(i); let m;
+    if (/\s/.test(ch)) { i++; continue; }
+    if ((m = NUM.exec(rest))) { out.push({ k: 'num', v: parseFloat(m[0].replace(',', '.')), s: m[0] }); i += m[0].length; continue; }
+    if ((m = ID.exec(rest))) { out.push({ k: 'id', v: m[0], s: m[0] }); i += m[0].length; continue; }
+    const two = rest.slice(0, 2);
+    if (['<=', '>=', '<>', '!=', '=='].includes(two)) { out.push({ k: 'op', v: two, s: two }); i += 2; continue; }
+    if ('+-*/^();,<>='.includes(ch)) { out.push({ k: 'op', v: ch, s: ch }); i++; continue; }
+    throw new Error(`caractere inesperado "${ch}"`);
+  }
+  return out;
+}
+// names: Map(nome em minúsculas → posição no vetor de valores)
+function compileExpr(src, names) {
+  const toks = tokenize(String(src || ''));
+  if (!toks.length) throw new Error('a fórmula está vazia');
+  let p = 0;
+  const peek = () => toks[p];
+  const isOp = v => peek() && peek().k === 'op' && peek().v === v;
+  const expect = v => { if (!isOp(v)) throw new Error(`faltou "${v}"${peek() ? ` antes de "${peek().s}"` : ' no fim'}`); p++; };
+  const CMP = ['<', '<=', '>', '>=', '=', '==', '<>', '!='];
+  function expr() {
+    const A = add(); const t = peek();
+    if (t && t.k === 'op' && CMP.includes(t.v)) {
+      p++; const B = add();
+      switch (t.v) {
+        case '<': return e => (A(e) < B(e) ? 1 : 0);
+        case '<=': return e => (A(e) <= B(e) + 1e-12 ? 1 : 0);
+        case '>': return e => (A(e) > B(e) ? 1 : 0);
+        case '>=': return e => (A(e) >= B(e) - 1e-12 ? 1 : 0);
+        case '=': case '==': return e => (Math.abs(A(e) - B(e)) < 1e-9 ? 1 : 0);
+        default: return e => (Math.abs(A(e) - B(e)) >= 1e-9 ? 1 : 0);
+      }
+    }
+    return A;
+  }
+  function add() {
+    let A = mul();
+    while (isOp('+') || isOp('-')) { const o = toks[p++].v, L = A, R = mul(); A = o === '+' ? e => L(e) + R(e) : e => L(e) - R(e); }
+    return A;
+  }
+  function mul() {
+    let A = unary();
+    while (isOp('*') || isOp('/')) { const o = toks[p++].v, L = A, R = unary(); A = o === '*' ? e => L(e) * R(e) : e => L(e) / R(e); }
+    return A;
+  }
+  function unary() {
+    if (isOp('-')) { p++; const A = unary(); return e => -A(e); }
+    if (isOp('+')) { p++; return unary(); }
+    return pow();
+  }
+  function pow() {
+    const A = primary();
+    if (isOp('^')) { p++; const B = unary(); return e => Math.pow(A(e), B(e)); }
+    return A;
+  }
+  function primary() {
+    const t = peek();
+    if (!t) throw new Error('a fórmula terminou antes do esperado');
+    if (t.k === 'num') { p++; const v = t.v; return () => v; }
+    if (t.k === 'id') {
+      p++; const low = t.v.toLowerCase();
+      if (isOp('(')) {
+        p++; const args = [];
+        if (!isOp(')')) { args.push(expr()); while (isOp(';') || isOp(',')) { p++; args.push(expr()); } }
+        expect(')');
+        if (low === 'se' || low === 'if') {
+          if (args.length !== 3) throw new Error('SE precisa de 3 partes: se(condição; valor se verdadeiro; valor se falso)');
+          const [C, A, B] = args; return e => (C(e) ? A(e) : B(e));
+        }
+        const f = FN[low];
+        if (!f) throw new Error(`função desconhecida "${t.v}"`);
+        if (args.length < f[0] || args.length > f[1]) throw new Error(`a função ${t.v} recebeu ${args.length} argumento(s)`);
+        const g = f[2];
+        if (args.length === 1) { const A = args[0]; return e => g(A(e)); }
+        if (args.length === 2) { const [A, B] = args; return e => g(A(e), B(e)); }
+        return e => g(...args.map(a => a(e)));
+      }
+      if (names.has(low)) { const ix = names.get(low); return e => e[ix]; }
+      if (low === 'pi') return () => Math.PI;
+      throw new Error(`"${t.v}" não é um parâmetro, uma variável ou uma coluna anterior`);
+    }
+    if (isOp('(')) { p++; const A = expr(); expect(')'); return A; }
+    throw new Error(`não esperava "${t.s}"`);
+  }
+  const f = expr();
+  if (p < toks.length) throw new Error(`sobrou "${toks[p].s}" no fim da fórmula`);
+  return f;
+}
+
+/* =====================================================================
+   MODELO E SIMULAÇÃO
+   ===================================================================== */
+const MAX_N = 200000;
+const CONDS = [['', 'nenhuma'], ['>', '>'], ['>=', '≥'], ['<', '<'], ['<=', '≤'], ['=', '='], ['<>', '≠']];
+const condSym = op => (CONDS.find(c => c[0] === op) || ['', ''])[1];
+function testCond(op, v, x) {
+  switch (op) {
+    case '>': return v > x; case '>=': return v >= x - 1e-12; case '<': return v < x; case '<=': return v <= x + 1e-12;
+    case '=': return Math.abs(v - x) < 1e-9; case '<>': return Math.abs(v - x) >= 1e-9;
+  }
+  return false;
+}
+function compileMC(cfg) {
+  const errs = [], names = new Map();
+  const claim = (raw, where) => {
+    const n = String(raw || '').trim();
+    if (!IDENT.test(n)) { errs.push(`${where}: o nome "${n}" não serve. Use letras, números e _, começando por letra (sem espaços).`); return null; }
+    const k = n.toLowerCase();
+    if (names.has(k)) { errs.push(`${where}: o nome "${n}" já está em uso.`); return null; }
+    if (k === 'se' || k === 'if') { errs.push(`${where}: "${n}" é reservado para a função SE.`); return null; }
+    names.set(k, names.size); return n;
+  };
+  const params = cfg.params.map((p, i) => {
+    const name = claim(p.name, `Parâmetro ${i + 1}`), value = parseNum(p.value);
+    if (!Number.isFinite(value)) errs.push(`Parâmetro ${name || i + 1}: informe um número.`);
+    return { name, value };
+  });
+  if (!cfg.vars.length) errs.push('Inclua pelo menos uma variável aleatória.');
+  const vars = cfg.vars.map((v, i) => {
+    const name = claim(v.name, `Variável ${i + 1}`);
+    return { name, dist: compileDist(v.dist, `Variável ${name || i + 1}`, errs, { neg: true }) };
+  });
+  const cols = cfg.cols.map((c, i) => {
+    let fn = () => NaN;
+    try { fn = compileExpr(c.expr, names); } catch (e) { errs.push(`Coluna ${String(c.name || '').trim() || i + 1}: ${e.message}.`); }
+    const name = claim(c.name, `Coluna ${i + 1}`);
+    return { name, expr: c.expr, fn };
+  });
+  const N = Math.round(parseNum(cfg.N));
+  if (!(N >= 1 && N <= MAX_N)) errs.push(`Iterações: use um valor entre 1 e ${MAX_N.toLocaleString('pt-BR')}.`);
+  const outKey = String(cfg.out || '').toLowerCase();
+  let outIdx = names.has(outKey) && names.get(outKey) >= params.length ? names.get(outKey) : names.size - 1;
+  if (outIdx < params.length) outIdx = -1;
+  const cond = { op: cfg.cond.op || '', x: parseNum(cfg.cond.x) };
+  if (cond.op && !Number.isFinite(cond.x)) errs.push('Pergunta: informe o valor de comparação.');
+  const conf = parseNum(cfg.conf) || 0.95, ref = parseNum(cfg.ref);
+  const rng = validateRng(cfg.rng, errs);
+  const nP = params.length, nV = vars.length;
+  const outName = outIdx < 0 ? '' : outIdx < nP + nV ? vars[outIdx - nP].name : cols[outIdx - nP - nV].name;
+  return { errs, model: { params, vars, cols, N, outIdx, outName, cond, conf, ref, rng, nP, nV } };
+}
+function makeMCStreams(cfg, model, rep = 0) {
+  const { a, c, m, seed } = model.rng;
+  return model.vars.map((v, j) => {
+    const g = new LCG(a, c, m, streamSeed(seed, rep, j, m));
+    return cfg.rng.mode === 'manual' && rep === 0 ? new ListStream(parseUList(cfg.rng.lists[j] || '').list, g) : new GenStream(g);
+  });
+}
+function runMC(model, streams) {
+  const { N, params, vars, cols, nP, nV } = model, nC = cols.length;
+  const env = new Float64Array(nP + nV + nC);
+  params.forEach((p, i) => { env[i] = p.value; });
+  const U = vars.map(v => (v.dist.needsU ? new Float64Array(N) : null));
+  const X = vars.map(() => new Float64Array(N));
+  const C = cols.map(() => new Float64Array(N));
+  let bad = 0;
+  for (let i = 0; i < N; i++) {
+    for (let v = 0; v < nV; v++) {
+      const d = vars[v].dist;
+      const u = d.needsU ? streams[v].next() : NaN;
+      if (U[v]) U[v][i] = u;
+      const x = d.f(u); X[v][i] = x; env[nP + v] = x;
+    }
+    for (let c = 0; c < nC; c++) {
+      const y = cols[c].fn(env);
+      if (!Number.isFinite(y)) bad++;
+      C[c][i] = y; env[nP + nV + c] = y;
+    }
+  }
+  const series = idx => (idx < nP + nV ? X[idx - nP] : C[idx - nP - nV]);
+  return { U, X, C, bad, streams, out: series(model.outIdx), series };
+}
+function describe(arr) {
+  let n = 0, s = 0, s2 = 0, mn = Infinity, mx = -Infinity;
+  for (const v of arr) { if (!Number.isFinite(v)) continue; n++; s += v; s2 += v * v; if (v < mn) mn = v; if (v > mx) mx = v; }
+  const mean = s / n, sd = n > 1 ? Math.sqrt(Math.max(0, (s2 - n * mean * mean) / (n - 1))) : NaN;
+  return { n, mean, sd, min: mn, max: mx };
+}
+function quantile(sorted, p) {
+  if (!sorted.length) return NaN;
+  const hh = (sorted.length - 1) * p, lo = Math.floor(hh), hi = Math.ceil(hh);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (hh - lo);
+}
+function analyze(model, res) {
+  const out = res.out, conf = model.conf, a = 1 - conf;
+  const d = describe(out);
+  const t = d.n > 1 ? tinv(1 - a / 2, d.n - 1) : NaN, z = invNorm(1 - a / 2);
+  const hw = t * d.sd / Math.sqrt(d.n);
+  const sorted = Array.from(out).filter(Number.isFinite).sort((x, y) => x - y);
+  const q = [0.01, 0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95, 0.99].map(p => [p, quantile(sorted, p)]);
+  let prop = null;
+  if (model.cond.op) {
+    let k = 0; for (const v of out) if (Number.isFinite(v) && testCond(model.cond.op, v, model.cond.x)) k++;
+    const ph = k / d.n, hp = z * Math.sqrt(ph * (1 - ph) / d.n);
+    prop = { k, p: ph, hw: hp, lo: Math.max(0, ph - hp), hi: Math.min(1, ph + hp) };
+  }
+  // média acumulada (convergência), amostrada em ~400 pontos
+  const conv = []; let s = 0, s2 = 0, n = 0;
+  const every = Math.max(1, Math.floor(model.N / 400));
+  for (let i = 0; i < out.length; i++) {
+    const v = out[i]; if (!Number.isFinite(v)) continue;
+    n++; s += v; s2 += v * v;
+    if (n <= 30 || n % every === 0 || i === out.length - 1) {
+      const m = s / n, sd = n > 1 ? Math.sqrt(Math.max(0, (s2 - n * m * m) / (n - 1))) : 0;
+      conv.push([n, m, n > 1 ? z * sd / Math.sqrt(n) : 0]);
+    }
+  }
+  return { d, t, z, hw, lo: d.mean - hw, hi: d.mean + hw, q, prop, conv, sorted };
+}
+
+/* =====================================================================
+   INTERFACE
+   ===================================================================== */
+const V = (name, dist) => ({ name, dist });
+const dice = () => D('disc', {}, { rows: [1, 2, 3, 4, 5, 6].map(v => ({ v: String(v), p: '1' })) });
+const OL = items => `<ol type="a">${items.map(x => `<li>${x}</li>`).join('')}</ol>`;
+
+/* Cada exemplo: enunciado, explicações (notas) para cada parte do modelo e a resolução (gabarito).
+   O gabarito recebe um contexto c com: media(col), prop(col, op, x), pct(col, p), ic(col, f), param(nome), dist(var), cenario(muda) */
+const MC_PRESETS = {
+  jornal: {
+    label: 'Banca de jornal: quantos jornais comprar?', titulo: 'Banca de jornal',
+    enunciado: `<p>Seu Antônio tem uma banca de jornal. Ele compra cada jornal por <b>R$ 1,20</b> e vende por <b>R$ 2,50</b>. O que sobra no fim do dia é vendido como papel para reciclagem a <b>R$ 0,10</b> o exemplar. Hoje ele compra <b>60 jornais</b> por dia.</p>
+      <p>Num levantamento de 100 dias, a procura foi:</p>
+      ${miniTable(['Jornais procurados', '40', '50', '60', '70', '80'], [['Nº de dias', '10', '20', '30', '25', '15']])}
+      ${OL(['Qual é o lucro médio por dia?', 'Qual a probabilidade de o lucro de um dia passar de R$ 60?', 'Em que fração dos dias falta jornal?', 'Quantos jornais ele deveria comprar (entre 40 e 80) para ter o maior lucro médio?'])}`,
+    notas: {
+      params: { Q: 'quantos jornais ele compra por dia. É a decisão do problema: troque o valor para testar outras quantidades (item d).', preco: 'preço de venda de cada jornal (R$ 2,50).', custo: 'quanto ele paga por jornal (R$ 1,20).', resgate: 'quanto recebe por jornal que sobra (R$ 0,10).' },
+      vars: { D: 'a procura do dia, a única coisa incerta do problema. Vem da tabela do enunciado: digitamos o número de dias de cada procura e o simulador transforma em probabilidade (10 dias em 100 → 0,10). Abra "Ver faixas de números aleatórios" para ver qual U leva a cada procura, como na resolução à mão.' },
+      cols: { vendidos: 'ele só vende o que tem: o menor valor entre a procura (D) e a compra (Q).', faltou: 'vale 1 quando a procura passou da compra e 0 quando não passou. A média dessa coluna é a fração de dias com falta (item c).', lucro: 'receita das vendas − custo da compra + o que volta com as sobras (Q − vendidos).' },
+      resultado: 'A coluna analisada é o lucro (item a). A pergunta "lucro > 60" responde o item b.',
+      simulacao: 'Cada iteração é um dia simulado. Com 500 dias a média já fica estável; aumente para ver o intervalo de confiança estreitar.',
+    },
+    gabarito: c => {
+      const pv = c.param('preco'), cu = c.param('custo'), rs = c.param('resgate'), Q = c.param('Q'), tab = c.dist('D').tab;
+      const exato = q => tab.reduce((s, r) => { const v = Math.min(r.v, q); return s + r.p * (pv * v - cu * q + rs * (q - v)); }, 0);
+      const pExato = tab.reduce((s, r) => { const v = Math.min(r.v, Q); return s + (pv * v - cu * Q + rs * (Q - v) > 60 ? r.p : 0); }, 0);
+      const falta = tab.reduce((s, r) => s + (r.v > Q ? r.p : 0), 0);
+      const qs = [40, 50, 60, 70, 80].map(q => [q, c.cenario(k => setParam(k, 'Q', q)).media('lucro'), exato(q)]);
+      const best = qs.reduce((a, b) => (b[1] > a[1] ? b : a));
+      return OL([
+        `Lucro médio ≈ <b>${brl(c.media('lucro'))}</b> por dia (IC ${c.pc}: ${c.ic('lucro', brl)}). Pela tabela, o valor exato é ${brl(exato(Q))}: some lucro × probabilidade para cada procura.`,
+        `P(lucro > R$ 60) ≈ <b>${fmtP(c.prop('lucro', '>', 60))}</b>. Exato: ${fmtP(pExato)}.`,
+        `Falta jornal em ≈ <b>${fmtP(c.media('faltou'))}</b> dos dias. Exato: ${fmtP(falta)} (dias em que a procura passa de ${fmt(Q, 0)}).`,
+        `Simulando as mesmas procuras para cada quantidade comprada:${miniTable(['Compra Q', 'Lucro médio simulado', 'Exato'], qs.map(([q, s, e]) => [q, brl(s), brl(e)]))}A melhor compra é <b>${best[0]} jornais</b>. Comprar mais aumenta as vendas nos dias bons, mas o custo das sobras cresce.`,
+      ]);
+    },
+    make: () => ({ N: '500', dec: 2,
+      params: [['Q', '60'], ['preco', '2,5'], ['custo', '1,2'], ['resgate', '0,1']],
+      vars: [V('D', D('disc', {}, { rows: [{ v: '40', p: '10' }, { v: '50', p: '20' }, { v: '60', p: '30' }, { v: '70', p: '25' }, { v: '80', p: '15' }] }))],
+      cols: [['vendidos', 'min(D; Q)'], ['faltou', 'se(D > Q; 1; 0)'], ['lucro', 'preco*vendidos - custo*Q + resgate*(Q - vendidos)']],
+      out: 'lucro', cond: { op: '>', x: '60' }, ref: '' }),
+  },
+
+  lanchonete: {
+    label: 'Lanchonete: vai dar lucro hoje?', titulo: 'Faturamento de uma lanchonete',
+    enunciado: `<p>Uma lanchonete anotou quantos clientes atendeu por dia durante 60 dias:</p>
+      ${miniTable(['Clientes no dia', '80', '100', '120', '140'], [['Nº de dias', '9', '18', '21', '12']])}
+      <p>O gasto médio por cliente muda de um dia para o outro e segue uma distribuição <b>normal com média R$ 18 e desvio-padrão R$ 2</b>. Os ingredientes custam <b>40%</b> do faturamento e as despesas fixas (aluguel, salários, energia) somam <b>R$ 900 por dia</b>.</p>
+      ${OL(['Qual é o faturamento médio por dia?', 'Qual é o lucro médio por dia?', 'Qual a probabilidade de a lanchonete ter prejuízo num dia?'])}`,
+    notas: {
+      params: { custo_ingred: 'fração do faturamento gasta com ingredientes (40% = 0,4).', fixo: 'despesas fixas do dia (R$ 900), que existem mesmo com pouco movimento.' },
+      vars: { clientes: 'número de clientes do dia, tirado da tabela de 60 dias (9 em 60 dias → probabilidade 0,15).', ticket: 'gasto médio por cliente naquele dia: normal com média 18 e desvio 2. Cada dia sorteia um valor.' },
+      cols: { faturamento: 'clientes do dia × gasto médio por cliente.', lucro: 'o que sobra do faturamento depois dos ingredientes (1 − 0,4 = 60%) menos as despesas fixas.' },
+      resultado: 'Analisamos o lucro. A pergunta "lucro < 0" mede a chance de prejuízo (item c).',
+      simulacao: 'Cada iteração é um dia de funcionamento.',
+    },
+    gabarito: c => {
+      const ec = c.dist('clientes').mean, et = c.dist('ticket').mean, fat = ec * et, luc = fat * (1 - c.param('custo_ingred')) - c.param('fixo');
+      return OL([
+        `Faturamento médio ≈ <b>${brl(c.media('faturamento'))}</b>. Como clientes e gasto são independentes, o exato é E[clientes] × E[gasto] = ${fmt(ec)} × ${brl(et)} = ${brl(fat)}.`,
+        `Lucro médio ≈ <b>${brl(c.media('lucro'))}</b> (IC ${c.pc}: ${c.ic('lucro', brl)}). Exato: ${brl(fat)} × 0,6 − R$ 900 = ${brl(luc)}.`,
+        `P(prejuízo) ≈ <b>${fmtP(c.prop('lucro', '<', 0))}</b>. Quase todo prejuízo acontece nos dias de 80 clientes com gasto abaixo da média. Esse valor é difícil de calcular à mão, e é aí que a simulação ajuda.`,
+      ]);
+    },
+    make: () => ({ N: '1000', dec: 2, params: [['custo_ingred', '0,4'], ['fixo', '900']],
+      vars: [V('clientes', D('disc', {}, { rows: [{ v: '80', p: '9' }, { v: '100', p: '18' }, { v: '120', p: '21' }, { v: '140', p: '12' }] })), V('ticket', D('norm', { mu: '18', sigma: '2' }))],
+      cols: [['faturamento', 'clientes * ticket'], ['lucro', 'faturamento*(1 - custo_ingred) - fixo']],
+      out: 'lucro', cond: { op: '<', x: '0' }, ref: '' }),
+  },
+
+  quermesse: {
+    label: 'Quermesse: vale a pena jogar os dados?', titulo: 'Jogo de dados na quermesse',
+    enunciado: `<p>Numa barraca de quermesse, o jogador paga <b>R$ 2</b> para lançar dois dados. Se a soma for <b>10 ou mais</b>, ele recebe <b>R$ 5</b>. Se não, mas os dois dados mostrarem o mesmo número (uma dupla), ele recebe <b>R$ 3</b>. Nos outros casos não recebe nada.</p>
+      ${OL(['Qual é o ganho médio do jogador por rodada? Vale a pena jogar?', 'Qual a probabilidade de o jogador sair ganhando numa rodada?', 'Se 200 pessoas jogarem numa noite, quanto a barraca espera arrecadar?'])}`,
+    notas: {
+      params: { aposta: 'quanto o jogador paga por rodada.', premio_soma: 'prêmio quando a soma é 10 ou mais.', premio_dupla: 'prêmio quando sai uma dupla (e a soma é menor que 10).' },
+      vars: { D1: 'primeiro dado: valores de 1 a 6, todos com a mesma chance (frequência 1 para cada).', D2: 'segundo dado, igual ao primeiro e sorteado de forma independente.' },
+      cols: { soma: 'soma dos dois dados.', premio: 'SE dentro de SE, como no Excel: primeiro testa a soma ≥ 10; se não for, testa se os dados são iguais.', ganho: 'prêmio recebido menos o que pagou. Negativo quer dizer que perdeu dinheiro.' },
+      resultado: 'Analisamos o ganho do jogador. A pergunta "ganho > 0" é a chance de sair ganhando (item b).',
+      simulacao: 'Cada iteração é uma rodada do jogo.',
+    },
+    gabarito: c => {
+      const ap = c.param('aposta'), ps = c.param('premio_soma'), pd = c.param('premio_dupla');
+      let eg = 0, win = 0;
+      for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) { const pr = a + b >= 10 ? ps : a === b ? pd : 0; eg += (pr - ap) / 36; if (pr - ap > 0) win += 1 / 36; }
+      const g = c.media('ganho');
+      return OL([
+        `Ganho médio ≈ <b>${brl(g)}</b> por rodada (IC ${c.pc}: ${c.ic('ganho', brl)}). Exato, contando as 36 combinações dos dados: ${brl(eg)}. ${eg < 0 ? 'Em média o jogador perde dinheiro, então não vale a pena (para a barraca, vale).' : 'Em média o jogador ganha, então a barraca está no prejuízo.'}`,
+        `P(sair ganhando) ≈ <b>${fmtP(c.prop('ganho', '>', 0))}</b>. Exato: ${fmtP(win)} (6 combinações com soma ≥ 10 e 4 duplas com soma menor).`,
+        `Com 200 jogadores, a barraca espera arrecadar cerca de 200 × ${brl(-g)} = <b>${brl(-200 * g)}</b> (exato: ${brl(-200 * eg)}).`,
+      ]);
+    },
+    make: () => ({ N: '1000', dec: 2, params: [['aposta', '2'], ['premio_soma', '5'], ['premio_dupla', '3']],
+      vars: [V('D1', dice()), V('D2', dice())],
+      cols: [['soma', 'D1 + D2'], ['premio', 'se(soma >= 10; premio_soma; se(D1 = D2; premio_dupla; 0))'], ['ganho', 'premio - aposta']],
+      out: 'ganho', cond: { op: '>', x: '0' }, ref: '' }),
+  },
+
+  reforma: {
+    label: 'Reforma de apartamento: qual prazo prometer?', titulo: 'Prazo da reforma de um apartamento',
+    enunciado: `<p>Uma reforma tem quatro etapas. Primeiro vem a <b>demolição</b>. Depois, a parte <b>elétrica</b> e a <b>hidráulica</b> são feitas ao mesmo tempo, por equipes diferentes. A <b>pintura</b> só começa quando as duas terminam. O mestre de obras estimou cada etapa, em dias:</p>
+      ${miniTable(['Etapa', 'Mínimo', 'Mais provável', 'Máximo'], [['Demolição', '2', '4', '8'], ['Elétrica', '5', '7', '12'], ['Hidráulica', '4', '8', '10'], ['Pintura', '3', '5', '7']])}
+      <p>A empresa costuma prometer <b>20 dias</b> ao cliente. Use distribuições triangulares.</p>
+      ${OL(['Qual é o prazo médio da reforma?', 'Qual a probabilidade de passar dos 20 dias prometidos?', 'Que prazo a empresa deveria prometer para cumprir em 90% das obras?'])}`,
+    notas: {
+      vars: { demolicao: 'triangular com mínimo 2, mais provável 4 e máximo 8 dias.', eletrica: 'triangular (5; 7; 12).', hidraulica: 'triangular (4; 8; 10).', pintura: 'triangular (3; 5; 7).' },
+      cols: { prazo: 'demolição + a mais demorada entre elétrica e hidráulica (elas correm juntas, então a pintura espera a que terminar por último) + pintura. Por isso aparece o max().' },
+      resultado: 'Analisamos o prazo. A pergunta "prazo > 20" mede a chance de atrasar (item b). O item c sai da tabela de percentis.',
+      simulacao: 'Cada iteração é uma obra simulada.',
+    },
+    gabarito: c => {
+      const soma = ['demolicao', 'eletrica', 'pintura'].reduce((s, n) => s + c.dist(n).mean, 0);
+      return OL([
+        `Prazo médio ≈ <b>${fmt(c.media('prazo'))} dias</b> (IC ${c.pc}: ${c.ic('prazo')}). Repare que somar só as médias pelo caminho da elétrica daria ${fmt(soma)} dias. A simulação dá mais porque, em parte das obras, a hidráulica atrasa e passa a ser a etapa que segura a pintura.`,
+        `P(prazo > 20 dias) ≈ <b>${fmtP(c.prop('prazo', '>', 20))}</b>.`,
+        `O percentil 90% do prazo é <b>${fmt(c.pct('prazo', 0.9))} dias</b>. Prometendo cerca de ${fmt(Math.ceil(c.pct('prazo', 0.9)), 0)} dias, a empresa cumpre o prazo em 90% das obras.`,
+      ]);
+    },
+    make: () => ({ N: '2000', dec: 2, params: [],
+      vars: [V('demolicao', D('tri', { a: '2', m: '4', b: '8' })), V('eletrica', D('tri', { a: '5', m: '7', b: '12' })), V('hidraulica', D('tri', { a: '4', m: '8', b: '10' })), V('pintura', D('tri', { a: '3', m: '5', b: '7' }))],
+      cols: [['prazo', 'demolicao + max(eletrica; hidraulica) + pintura']], out: 'prazo', cond: { op: '>', x: '20' }, ref: '' }),
+  },
+
+  show: {
+    label: 'Show ao ar livre: vale contratar seguro contra chuva?', titulo: 'Show ao ar livre e o risco de chuva',
+    enunciado: `<p>Um produtor vai fazer um show ao ar livre. Os custos fixos (palco, som e artistas) são de <b>R$ 40.000</b> e o ingresso custa <b>R$ 50</b>. Sem chuva, o público segue uma distribuição <b>normal com média 1.500 e desvio-padrão 300 pessoas</b>. Se chover, o público cai pela <b>metade</b>. A previsão dá <b>30%</b> de chance de chuva.</p>
+      <p>Uma seguradora oferece um seguro por <b>R$ 7.000</b> que paga <b>R$ 20.000</b> se chover.</p>
+      ${OL(['Qual é o lucro médio sem seguro?', 'Qual a probabilidade de prejuízo sem seguro?', 'Com o seguro, como ficam o lucro médio e a chance de prejuízo? Vale a pena contratar?'])}`,
+    notas: {
+      params: { ingresso: 'preço do ingresso.', fixo: 'custos fixos do show.', seguro: 'quanto custa o seguro.', indenizacao: 'quanto o seguro paga se chover.' },
+      vars: { chuva: 'vale 1 se chover e 0 se não chover, com probabilidades 0,3 e 0,7 (tabela discreta). Esse truque de usar 0 e 1 serve para qualquer evento sim/não.', publico_seco: 'público num dia sem chuva: normal (1.500; 300).' },
+      cols: { publico: 'se choveu, metade do público; se não, o público normal.', lucro: 'lucro sem seguro: bilheteria menos os custos fixos.', lucro_seguro: 'o mesmo lucro, pagando o seguro e recebendo a indenização quando chove.' },
+      resultado: 'Analisamos o lucro sem seguro. Para ver o cenário com seguro, troque a coluna analisada para lucro_seguro; a resolução já compara os dois.',
+      simulacao: 'Cada iteração é uma "versão" possível do dia do show.',
+    },
+    gabarito: c => {
+      const pc = c.dist('chuva').tab.reduce((s, r) => s + (r.v === 1 ? r.p : 0), 0), ep = c.dist('publico_seco').mean;
+      const e1 = c.param('ingresso') * ep * (1 - pc / 2) - c.param('fixo'), e2 = e1 - c.param('seguro') + pc * c.param('indenizacao');
+      const m1 = c.media('lucro'), m2 = c.media('lucro_seguro'), p1 = c.prop('lucro', '<', 0), p2 = c.prop('lucro_seguro', '<', 0);
+      return OL([
+        `Lucro médio sem seguro ≈ <b>${brl(m1)}</b> (IC ${c.pc}: ${c.ic('lucro', brl)}). Exato: ${brl(e1)}.`,
+        `P(prejuízo sem seguro) ≈ <b>${fmtP(p1)}</b>. Quase todo o risco vem dos dias de chuva.`,
+        `Com seguro: lucro médio ≈ <b>${brl(m2)}</b> (exato ${brl(e2)}) e P(prejuízo) ≈ <b>${fmtP(p2)}</b>. ${m2 < m1 ? `O seguro reduz o lucro médio em cerca de ${brl(m1 - m2)}, mas derruba a chance de prejuízo de ${fmtP(p1)} para ${fmtP(p2)}. Se o produtor não pode arriscar um prejuízo, vale a pena; se só olha a média, não.` : 'O seguro aumenta o lucro médio e ainda reduz o risco: vale a pena.'}`,
+      ]);
+    },
+    make: () => ({ N: '5000', dec: 2, params: [['ingresso', '50'], ['fixo', '40000'], ['seguro', '7000'], ['indenizacao', '20000']],
+      vars: [V('chuva', D('disc', {}, { rows: [{ v: '0', p: '0,7' }, { v: '1', p: '0,3' }] })), V('publico_seco', D('norm', { mu: '1500', sigma: '300' }))],
+      cols: [['publico', 'se(chuva = 1; publico_seco/2; publico_seco)'], ['lucro', 'ingresso*publico - fixo'], ['lucro_seguro', 'lucro - seguro + se(chuva = 1; indenizacao; 0)']],
+      out: 'lucro', cond: { op: '<', x: '0' }, ref: '' }),
+  },
+
+  garantia: {
+    label: 'Garantia de geladeira: ampliar de 2 para 3 anos?', titulo: 'Garantia de uma geladeira',
+    enunciado: `<p>O compressor de uma geladeira dura, em média, <b>8 anos</b>, com desvio-padrão de <b>2,5 anos</b> (distribuição normal). A fábrica dá <b>2 anos</b> de garantia e cada troca de compressor na garantia custa <b>R$ 600</b>. O setor comercial quer ampliar a garantia para <b>3 anos</b>.</p>
+      ${OL(['Que porcentagem das geladeiras precisa trocar o compressor dentro da garantia de 2 anos?', 'Qual é o custo médio de garantia por geladeira vendida?', 'Quanto esse custo aumenta com a garantia de 3 anos?'])}`,
+    notas: {
+      params: { garantia: 'garantia atual, em anos.', garantia_nova: 'garantia proposta, em anos.', troca: 'custo de uma troca de compressor.' },
+      vars: { vida: 'quanto tempo o compressor dura: normal com média 8 e desvio 2,5 anos.' },
+      cols: { quebra: 'vale 1 se o compressor quebra antes do fim da garantia. A média é a porcentagem de trocas (item a).', custo: 'custo de garantia dessa geladeira: R$ 600 se quebrou, 0 se não.', quebra_nova: 'o mesmo teste com a garantia de 3 anos.', custo_nova: 'custo com a garantia de 3 anos.' },
+      resultado: 'Analisamos o custo atual. A pergunta "custo > 0" é a chance de precisar trocar.',
+      simulacao: 'Quebras na garantia são raras (menos de 1%). Eventos raros pedem muitas iterações, por isso usamos 20.000. Veja na aba Resumo quantas seriam necessárias para um erro pequeno.',
+    },
+    gabarito: c => {
+      const v = c.dist('vida'), sd = Math.sqrt(v.var), p2 = normCdf((c.param('garantia') - v.mean) / sd), p3 = normCdf((c.param('garantia_nova') - v.mean) / sd), tr = c.param('troca');
+      const m1 = c.media('custo'), m2 = c.media('custo_nova');
+      return OL([
+        `Quebram na garantia ≈ <b>${fmtP(c.media('quebra'))}</b> das geladeiras. Pela tabela da normal: P(vida < 2) = Φ((2 − 8)/2,5) = Φ(−2,4) = ${fmt(100 * p2, 2)}%.`,
+        `Custo médio ≈ <b>${brl(m1)}</b> por geladeira (exato: ${fmt(100 * p2, 2)}% × R$ 600 = ${brl(p2 * tr)}).`,
+        `Com 3 anos: ≈ <b>${brl(m2)}</b> por geladeira (exato: Φ(−2) × R$ 600 = ${brl(p3 * tr)}). O aumento é de cerca de ${brl(m2 - m1)} por unidade, ou ${fmt(m1 > 0 ? m2 / m1 : NaN, 1)} vezes o custo atual: um ano a mais de garantia quase triplica o custo, porque a cauda da normal cresce rápido.`,
+      ]);
+    },
+    make: () => ({ N: '20000', dec: 2, params: [['garantia', '2'], ['garantia_nova', '3'], ['troca', '600']],
+      vars: [V('vida', D('norm', { mu: '8', sigma: '2,5' }))],
+      cols: [['quebra', 'se(vida < garantia; 1; 0)'], ['custo', 'quebra * troca'], ['quebra_nova', 'se(vida < garantia_nova; 1; 0)'], ['custo_nova', 'quebra_nova * troca']],
+      out: 'custo', cond: { op: '>', x: '0' }, ref: '' }),
+  },
+
+  lancamento: {
+    label: 'Lançamento de produto: qual o risco?', titulo: 'Lançamento de um produto',
+    enunciado: `<p>Uma empresa vai lançar um produto. O preço de venda ainda depende do mercado e é estimado como <b>normal com média R$ 50 e desvio R$ 5</b>. O custo de produção por unidade fica entre <b>R$ 20 e R$ 30</b>, sem valor mais provável (uniforme). A demanda no primeiro ano é <b>normal com média 1.000 e desvio 150 unidades</b>. O lançamento tem custo fixo de <b>R$ 15.000</b>.</p>
+      ${OL(['Qual é o lucro esperado no primeiro ano?', 'Qual a probabilidade de prejuízo?', 'Entre que valores o lucro fica com 90% de chance?'])}`,
+    notas: {
+      params: { fixo: 'custo fixo do lançamento (R$ 15.000).' },
+      vars: { preco: 'preço de venda: normal (50; 5).', custo: 'custo por unidade: uniforme entre 20 e 30.', demanda: 'unidades vendidas no ano: normal (1.000; 150).' },
+      cols: { lucro: 'margem por unidade (preço − custo) × unidades vendidas − custo fixo.' },
+      resultado: 'Analisamos o lucro. "lucro < 0" é a chance de prejuízo; os percentis 5% e 95% respondem o item c.',
+      simulacao: 'Cada iteração é um cenário possível para o primeiro ano.',
+    },
+    gabarito: c => {
+      const ex = (c.dist('preco').mean - c.dist('custo').mean) * c.dist('demanda').mean - c.param('fixo');
+      return OL([
+        `Lucro esperado ≈ <b>${brl(c.media('lucro'))}</b> (IC ${c.pc}: ${c.ic('lucro', brl)}). Exato, pelas médias: (50 − 25) × 1.000 − 15.000 = ${brl(ex)}. Aqui dá para multiplicar as médias porque as variáveis são independentes.`,
+        `P(prejuízo) ≈ <b>${fmtP(c.prop('lucro', '<', 0))}</b>. A média sozinha não mostra esse risco.`,
+        `Com 90% de chance o lucro fica entre <b>${brl(c.pct('lucro', 0.05))}</b> (percentil 5%) e <b>${brl(c.pct('lucro', 0.95))}</b> (percentil 95%).`,
+      ]);
+    },
+    make: () => ({ N: '5000', dec: 2, params: [['fixo', '15000']],
+      vars: [V('preco', D('norm', { mu: '50', sigma: '5' })), V('custo', D('unif', { a: '20', b: '30' })), V('demanda', D('norm', { mu: '1000', sigma: '150' }))],
+      cols: [['lucro', '(preco - custo)*demanda - fixo']], out: 'lucro', cond: { op: '<', x: '0' }, ref: '' }),
+  },
+
+  pi: {
+    label: 'Clássico: estimar π jogando dardos', titulo: 'Estimar π jogando dardos',
+    enunciado: `<p>Desenhe um quadrado de lado 1 e, dentro dele, um quarto de círculo de raio 1 com centro num dos cantos. Jogue dardos ao acaso no quadrado. A área do quarto de círculo é π/4, então a fração de dardos que cai dentro dele estima π/4.</p>
+      ${OL(['Estime π com 1.000 dardos.', 'Quantos dardos seriam necessários para errar no máximo 0,01 com 95% de confiança?'])}`,
+    notas: {
+      vars: { X: 'coordenada horizontal do dardo: uniforme entre 0 e 1.', Y: 'coordenada vertical: uniforme entre 0 e 1.' },
+      cols: { dentro: 'vale 1 se o dardo caiu dentro do círculo (distância até o canto ≤ 1, ou seja, X² + Y² ≤ 1).', pi_est: '4 × dentro. A média dessa coluna estima π.' },
+      resultado: 'O valor exato π foi informado para o gráfico de convergência mostrar a estimativa se aproximando dele.',
+    },
+    gabarito: c => {
+      const m = c.media('pi_est'), n01 = Math.ceil((c.an.z * c.an.d.sd / 0.01) ** 2);
+      return OL([
+        `π ≈ <b>${fmt(m, 4)}</b> (IC ${c.pc}: ${c.ic('pi_est', x => fmt(x, 4))}). Erro em relação a π = 3,1416: ${fmt(m - Math.PI, 4)}.`,
+        `Com s ≈ ${fmt(c.an.d.sd, 3)}, n = (1,96 × s / 0,01)² ≈ <b>${n01.toLocaleString('pt-BR')} dardos</b>. Para ganhar uma casa decimal de precisão, é preciso 100 vezes mais dardos.`,
+      ]);
+    },
+    make: () => ({ N: '1000', dec: 4, params: [],
+      vars: [V('X', D('unif', { a: '0', b: '1' })), V('Y', D('unif', { a: '0', b: '1' }))],
+      cols: [['dentro', 'se(X^2 + Y^2 <= 1; 1; 0)'], ['pi_est', '4*dentro']], out: 'pi_est', cond: { op: '', x: '' }, ref: '3,14159265' }),
+  },
+
+  livre: {
+    label: 'Modelo em branco (montar do zero)',
+    make: () => ({ N: '1000', dec: 2, params: [],
+      vars: [V('X', D('unif', { a: '0', b: '1' }))], cols: [['resultado', 'X']], out: 'resultado', cond: { op: '', x: '' }, ref: '' }),
+  },
+};
+const MC_TYPES = ['unif', 'disc', 'norm', 'exp', 'tri', 'const'];
+const setParam = (c, name, v) => { const p = c.params.find(p => p.name.toLowerCase() === name.toLowerCase()); if (p) p.value = String(v); };
+function newMC(key) {
+  const p = MC_PRESETS[key].make();
+  return { v: 1, preset: key, N: p.N, dec: p.dec,
+    params: p.params.map(([name, value]) => ({ name, value })), vars: p.vars, cols: p.cols.map(([name, expr]) => ({ name, expr })),
+    out: p.out, cond: p.cond, ref: p.ref, conf: '0.95', Em: '', Ep: '',
+    rng: { mode: 'lcg', a: '16807', c: '0', m: '2147483647', seed: '12345', lists: [] } };
+}
+// contexto usado pelo gabarito: estatísticas por nome de coluna e cenários alternativos
+function mcCtx(R, cfgUsed) {
+  const { model, res, an } = R, low = s => String(s).toLowerCase();
+  const serie = name => {
+    let i = model.vars.findIndex(v => low(v.name) === low(name)); if (i >= 0) return res.X[i];
+    i = model.cols.findIndex(c => low(c.name) === low(name)); if (i >= 0) return res.C[i];
+    throw new Error('coluna ausente: ' + name);
+  };
+  const finite = name => Array.from(serie(name)).filter(Number.isFinite);
+  return {
+    model, an, pc: fmt(100 * model.conf, 0) + '%',
+    param: name => { const p = model.params.find(p => low(p.name) === low(name)); if (!p) throw new Error('parâmetro ausente: ' + name); return p.value; },
+    dist: name => { const v = model.vars.find(v => low(v.name) === low(name)); if (!v) throw new Error('variável ausente: ' + name); return v.dist; },
+    media: name => describe(serie(name)).mean,
+    prop: (name, op, x) => { const s = finite(name); return s.filter(v => testCond(op, v, x)).length / s.length; },
+    pct: (name, p) => quantile(finite(name).sort((a, b) => a - b), p),
+    ic: (name, f = fmt) => { const d = describe(serie(name)), hw = an.t * d.sd / Math.sqrt(d.n); return `[${f(d.mean - hw)}; ${f(d.mean + hw)}]`; },
+    cenario: mutate => {
+      const c = JSON.parse(JSON.stringify(cfgUsed)); mutate(c);
+      const { errs, model: m } = compileMC(c); if (errs.length) throw new Error(errs[0]);
+      const r = runMC(m, makeMCStreams(c, m)); return mcCtx({ model: m, res: r, an: analyze(m, r) }, c);
+    },
+  };
+}
+const MC_KEY = 'modest-mc-v1';
+function loadMC() {
+  try { const c = JSON.parse(localStorage.getItem(MC_KEY) || 'null'); if (c && c.v === 1 && MC_PRESETS[c.preset] && Array.isArray(c.vars) && Array.isArray(c.cols) && c.rng) return c; } catch (e) { /* sem armazenamento */ }
+  return null;
+}
+let cfg = loadMC() || newMC('livre');
+DEC = cfg.dec || 2;
+let RES = null, runTimer = null;
+function saveCfg() { try { localStorage.setItem(MC_KEY, JSON.stringify(cfg)); } catch (e) { /* ignora */ } }
+function changed(rerender = false) { saveCfg(); if (rerender) renderModel(); clearTimeout(runTimer); runTimer = setTimeout(run, 250); }
+const iconBtn = (label, sym, onclick, disabled) => h('button', { class: 'btn icon small', type: 'button', title: label, 'aria-label': label, disabled, onclick }, sym);
+const moveItem = (arr, i, j) => { if (j < 0 || j >= arr.length) return; arr.splice(j, 0, arr.splice(i, 1)[0]); };
+
+/* ---------- Painel do modelo ---------- */
+function renderModel() {
+  const M = $('#model'); M.replaceChildren();
+  const PR = MC_PRESETS[cfg.preset] || {}, NT = PR.notas || {};
+  M.append(...modelHeader(MC_PRESETS, cfg.preset, key => { cfg = Object.assign(newMC(key), { conf: cfg.conf }); DEC = cfg.dec; changed(true); }, () => { renderModel(); TABS_API.invalidate(['resumo']); }).filter(Boolean));
+
+  // Parâmetros
+  const pBox = h('div', { class: 'panel' }, h('h2', null, 'Parâmetros', h('span', { class: 'pill' }, 'valores fixos')));
+  cfg.params.forEach((p, i) => pBox.append(h('div', { class: 'mc-row param' },
+    h('input', { type: 'text', id: `p${i}-name`, value: p.name, 'aria-label': 'Nome do parâmetro', class: 'num', oninput: e => { p.name = e.target.value; changed(); }, onchange: () => renderModel() }),
+    h('input', { type: 'text', id: `p${i}-val`, value: p.value, 'aria-label': `Valor de ${p.name}`, class: 'num', inputmode: 'decimal', oninput: e => { p.value = e.target.value; changed(); } }),
+    iconBtn('Remover parâmetro', '×', () => { cfg.params.splice(i, 1); changed(true); }))));
+  if (!cfg.params.length) pBox.append(h('p', { class: 'hint' }, 'Este exemplo não usa parâmetros.'));
+  pBox.append(guideList(NT.params, cfg.params.map(p => p.name)),
+    h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: () => { cfg.params.push({ name: `p${cfg.params.length + 1}`, value: '1' }); changed(true); } }, '+ parâmetro')),
+    h('p', { class: 'hint' }, 'Números que não variam, como preço, custo ou quantidade comprada. Use o nome deles nas fórmulas.'));
+  M.append(pBox);
+
+  // Variáveis aleatórias
+  const vBox = h('div', { class: 'panel' }, h('h2', null, 'Variáveis aleatórias', h('span', { class: 'pill' }, `${cfg.vars.length} de 10`)));
+  cfg.vars.forEach((v, i) => {
+    vBox.append(h('div', { class: 'mc-var', style: `--sc:${SC(i)}` },
+      h('div', { class: 'st-head' }, h('span', { class: 'st-num', style: `background:${SC(i)}` }, i + 1),
+        h('input', { type: 'text', id: `v${i}-name`, value: v.name, 'aria-label': 'Nome da variável', oninput: e => { v.name = e.target.value; changed(); }, onchange: () => renderModel() }),
+        iconBtn('Mover para cima', '↑', () => { moveItem(cfg.vars, i, i - 1); moveItem(cfg.rng.lists, i, i - 1); changed(true); }, i === 0),
+        iconBtn('Mover para baixo', '↓', () => { moveItem(cfg.vars, i, i + 1); moveItem(cfg.rng.lists, i, i + 1); changed(true); }, i === cfg.vars.length - 1),
+        iconBtn('Remover variável', '×', () => { cfg.vars.splice(i, 1); cfg.rng.lists.splice(i, 1); changed(true); }, cfg.vars.length === 1)),
+      guide(noteFor(NT.vars, v.name)),
+      distEditor(v.dist, `v${i}`, () => changed(), { types: MC_TYPES, neg: true })));
+  });
+  vBox.append(h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', disabled: cfg.vars.length >= 10, onclick: () => {
+    cfg.vars.push(V(`X${cfg.vars.length + 1}`, D('unif', { a: '0', b: '1' }))); changed(true);
+  } }, '+ variável')),
+  h('p', { class: 'hint' }, 'Cada variável é sorteada de novo em cada iteração, com seu próprio número aleatório U.'));
+  M.append(vBox);
+
+  // Colunas calculadas
+  const cBox = h('div', { class: 'panel' }, h('h2', null, 'Colunas calculadas', h('span', { class: 'pill' }, 'como no Excel')));
+  cfg.cols.forEach((c, i) => cBox.append(h('div', { style: 'display:flex;flex-direction:column;gap:4px' }, h('div', { class: 'mc-col' },
+    h('input', { type: 'text', id: `c${i}-name`, value: c.name, 'aria-label': 'Nome da coluna', class: 'num', oninput: e => { c.name = e.target.value; changed(); }, onchange: () => renderModel() }),
+    h('span', { class: 'eq' }, '='),
+    h('input', { type: 'text', id: `c${i}-expr`, value: c.expr, 'aria-label': `Fórmula de ${c.name}`, class: 'expr', spellcheck: 'false', autocomplete: 'off', oninput: e => { c.expr = e.target.value; changed(); } }),
+    h('span', { class: 'row', style: 'gap:2px;flex-wrap:nowrap' },
+      iconBtn('Mover para cima', '↑', () => { moveItem(cfg.cols, i, i - 1); changed(true); }, i === 0),
+      iconBtn('Remover coluna', '×', () => { cfg.cols.splice(i, 1); changed(true); }))),
+    guide(noteFor(NT.cols, c.name)))));
+  cBox.append(h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', disabled: cfg.cols.length >= 12, onclick: () => {
+    cfg.cols.push({ name: `col${cfg.cols.length + 1}`, expr: cfg.vars[0] ? cfg.vars[0].name : '0' }); changed(true);
+  } }, '+ coluna')),
+  h('div', { class: 'syntax', html: 'Cada coluna pode usar parâmetros, variáveis e colunas acima dela. Operadores <code>+ - * / ^</code>, comparações <code>&gt; &gt;= &lt; &lt;= = &lt;&gt;</code> (valem 1 ou 0). Funções com <code>;</code> entre argumentos: <code>se(cond; a; b)</code>, <code>min</code>, <code>max</code>, <code>abs</code>, <code>raiz</code>, <code>ln</code>, <code>log</code>, <code>exp</code>, <code>arred(x; casas)</code>, <code>int</code>, <code>teto</code>, <code>mod</code>, <code>e(…)</code>, <code>ou(…)</code>, <code>não(…)</code>, <code>pi</code>.' }));
+  M.append(cBox);
+
+  // Saída e pergunta
+  const outNames = [...cfg.vars.map(v => v.name), ...cfg.cols.map(c => c.name)].filter(n => String(n).trim());
+  const outSel = h('select', { id: 'out', 'aria-label': 'Resultado analisado', onchange: e => { cfg.out = e.target.value; changed(); } },
+    outNames.map(n => h('option', { value: n, selected: String(cfg.out).toLowerCase() === String(n).toLowerCase() }, n)));
+  if (!outNames.some(n => String(n).toLowerCase() === String(cfg.out).toLowerCase()) && outNames.length) { cfg.out = outNames[outNames.length - 1]; outSel.value = cfg.out; }
+  const opSel = h('select', { id: 'cond-op', 'aria-label': 'Comparação', onchange: e => { cfg.cond.op = e.target.value; changed(true); } },
+    CONDS.map(([v, l]) => h('option', { value: v, selected: cfg.cond.op === v }, l)));
+  M.append(h('div', { class: 'panel' }, h('h2', null, 'Resultado e pergunta'),
+    h('label', { class: 'field', for: 'out' }, h('span', null, 'Coluna analisada'), outSel),
+    h('div', { class: 'field' }, h('span', null, 'Probabilidade de o resultado ser…'),
+      h('div', { class: 'grid2' }, opSel, cfg.cond.op ? h('input', { type: 'text', id: 'cond-x', class: 'num', inputmode: 'decimal', value: cfg.cond.x, 'aria-label': 'Valor de comparação', oninput: e => { cfg.cond.x = e.target.value; changed(); } }) : h('span'))),
+    txt('ref', 'Valor exato, se conhecido (opcional)', cfg.ref, v => { cfg.ref = v; changed(); }, { num: true, ph: 'ex.: 3,14159' }),
+    h('p', { class: 'hint' }, 'O valor exato aparece no gráfico de convergência para comparar com a estimativa.'),
+    guide(NT.resultado)));
+
+  // Simulação
+  M.append(h('div', { class: 'panel' }, h('h2', null, 'Simulação'),
+    h('div', { class: 'grid3' },
+      txt('N', 'Iterações (n)', cfg.N, v => { cfg.N = v; changed(); }, { num: true }),
+      h('label', { class: 'field', for: 'conf' }, h('span', null, 'Confiança'), h('select', { id: 'conf', onchange: e => { cfg.conf = e.target.value; changed(); } },
+        [['0.90', '90%'], ['0.95', '95%'], ['0.99', '99%']].map(([v, l]) => h('option', { value: v, selected: cfg.conf === v }, l)))),
+      h('label', { class: 'field', for: 'dec' }, h('span', null, 'Casas decimais'),
+        h('select', { id: 'dec', onchange: e => { cfg.dec = +e.target.value; DEC = cfg.dec; changed(true); } }, [0, 1, 2, 3, 4, 5].map(d => h('option', { value: d, selected: cfg.dec === d }, d))))),
+    guide(NT.simulacao)));
+
+  M.append(rngPanel(cfg.rng, cfg.vars.map(v => `U de ${v.name}`), () => changed(), () => changed(true),
+    'Cada variável usa seu próprio fluxo de números aleatórios. A primeira usa exatamente a semente X₀, então dá para conferir à mão.'));
+}
+
+/* ---------- Execução ---------- */
+function run() {
+  clearTimeout(runTimer);
+  const { errs, model } = compileMC(cfg);
+  const st = $('#status');
+  if (errs.length) {
+    $('#alerts').replaceChildren(h('div', { class: 'alert err' }, h('b', null, 'Corrija o modelo para simular:'), h('ul', null, errs.map(e => h('li', null, e)))));
+    st.classList.add('stale'); st.replaceChildren(h('span', null, h('i', { class: 'dot' }), 'Resultados abaixo são da última simulação válida.'));
+    return;
+  }
+  const t0 = performance.now();
+  const res = runMC(model, makeMCStreams(cfg, model, 0));
+  const an = analyze(model, res);
+  RES = { model, res, an, ms: performance.now() - t0 };
+  renderFlow(); renderStatus(); renderWarnings();
+  TABS_API.invalidate(['resumo', 'iteracoes', 'distribuicao']);
+}
+function renderStatus() {
+  const { model, ms } = RES, st = $('#status'); st.classList.remove('stale');
+  st.replaceChildren(h('span', null, h('i', { class: 'dot' }), 'Simulação atualizada'),
+    h('span', null, `${model.N.toLocaleString('pt-BR')} iterações`), h('span', null, `${fmt(ms, 0)} ms`),
+    h('button', { class: 'btn small', type: 'button', onclick: () => { cfg.rng.seed = randomSeed(cfg.rng); saveCfg(); renderModel(); run(); } }, 'Rodar de novo com outra semente'));
+}
+function renderWarnings() {
+  const { res, model } = RES, w = [];
+  if (cfg.rng.mode === 'manual') {
+    res.streams.forEach((s, j) => { if (s.fallback) w.push(`${model.vars[j].name}: a lista tinha ${s.listLen} número(s), mas foram necessários ${s.count}. Os ${s.fallback} últimos vieram do gerador.`); });
+    const bad = model.vars.flatMap((_, j) => parseUList(cfg.rng.lists[j]).bad);
+    if (bad.length) w.push(`Valores ignorados na lista (precisam ficar entre 0 e 1): ${bad.slice(0, 8).join(', ')}${bad.length > 8 ? '…' : ''}`);
+  }
+  if (res.bad) w.push(`${res.bad.toLocaleString('pt-BR')} cálculo(s) deram resultado inválido (divisão por zero, raiz de negativo…). Esses valores ficam de fora das estatísticas.`);
+  $('#alerts').replaceChildren(...(w.length ? [h('div', { class: 'alert warn' }, h('b', null, 'Atenção'), h('ul', null, w.map(x => h('li', null, x))))] : []));
+}
+function renderFlow() {
+  const { model, an } = RES, F = $('#flow'); F.replaceChildren();
+  model.vars.forEach((v, i) => F.append(h('div', { class: 'fnode st', style: `--sc:${SC(i)}` }, h('span', { class: 't' }, v.name), h('span', { class: 'd' }, v.dist.short))));
+  F.append(h('span', { class: 'farrow', 'aria-hidden': 'true' }, '→'));
+  model.cols.forEach(c => F.append(h('div', { class: 'fnode' + (c.name === model.outName ? ' st' : ''), style: '--sc:var(--accent)' }, h('span', { class: 't' }, c.name), h('span', { class: 'd' }, '= ' + c.expr))));
+  $('#headline').replaceChildren(h('span', null, `Média de ${model.outName}`), h('b', null, `${fmt(an.d.mean)} ± ${fmt(an.hw)}`));
+}
+
+/* ---------- Gráficos ---------- */
+function niceStep(range, n = 5) { const raw = range / n, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function niceTicks(lo, hi, n = 5) {
+  if (!(hi > lo)) { const d = Math.abs(lo) * 0.1 || 1; lo -= d; hi += d; }
+  const st = niceStep(hi - lo, n), a = Math.floor(lo / st + 1e-9) * st, b = Math.ceil(hi / st - 1e-9) * st, ticks = [];
+  for (let v = a; v <= b + st * 1e-6; v += st) ticks.push(+v.toFixed(12));
+  return { ticks, lo: a, hi: b, dec: Math.max(0, Math.min(4, -Math.floor(Math.log10(st) + 1e-9))) };
+}
+function frame(W, H, m, X, Y, xlab, ylab) {
+  const xs = v => m.l + (v - X.lo) / (X.hi - X.lo) * (W - m.l - m.r);
+  const ys = v => m.t + (1 - (v - Y.lo) / (Y.hi - Y.lo)) * (H - m.t - m.b);
+  let g = '<g class="axis">';
+  for (const v of Y.ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${ys(v).toFixed(1)}" y2="${ys(v).toFixed(1)}"/><text x="${m.l - 6}" y="${(ys(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v, Y.dec)}</text>`;
+  for (const v of X.ticks) g += `<text x="${xs(v).toFixed(1)}" y="${H - m.b + 16}" text-anchor="middle">${fmt(v, X.dec)}</text>`;
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">${esc(xlab)}</text>`;
+  const cy = m.t + (H - m.t - m.b) / 2;
+  g += `<text x="12" y="${cy}" text-anchor="middle" transform="rotate(-90 12 ${cy})">${esc(ylab)}</text></g>`;
+  return { g, xs, ys };
+}
+function convChart(an, ref, name) {
+  const W = 760, H = 260, m = { l: 62, r: 14, t: 10, b: 40 }, pts = an.conv;
+  if (pts.length < 2) return '<p class="note">Poucas iterações para desenhar.</p>';
+  const skip = Math.min(pts.length - 1, Math.max(5, Math.floor(pts.length * 0.03)));
+  let lo = Infinity, hi = -Infinity;
+  for (let i = skip; i < pts.length; i++) { const [, mm, hw] = pts[i]; lo = Math.min(lo, mm - hw); hi = Math.max(hi, mm + hw); }
+  if (Number.isFinite(ref)) { lo = Math.min(lo, ref); hi = Math.max(hi, ref); }
+  const pad = (hi - lo) * 0.15 || 1; lo -= pad; hi += pad;
+  const X = niceTicks(0, pts[pts.length - 1][0], 6), Y = niceTicks(lo, hi, 5);
+  const f = frame(W, H, m, X, Y, 'iterações', `média de ${name}`);
+  const cl = v => Math.max(Y.lo, Math.min(Y.hi, v));
+  const upper = pts.map(([n, mm, hw]) => `${f.xs(n).toFixed(1)},${f.ys(cl(mm + hw)).toFixed(1)}`);
+  const lower = pts.slice().reverse().map(([n, mm, hw]) => `${f.xs(n).toFixed(1)},${f.ys(cl(mm - hw)).toFixed(1)}`);
+  const line = pts.map(([n, mm]) => `${f.xs(n).toFixed(1)},${f.ys(cl(mm)).toFixed(1)}`).join(' ');
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Convergência da média">${f.g}`;
+  svg += `<polygon class="band" points="${upper.join(' ')} ${lower.join(' ')}" style="fill:var(--accent)"/>`;
+  if (Number.isFinite(ref)) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${f.ys(ref).toFixed(1)}" y2="${f.ys(ref).toFixed(1)}" style="stroke:var(--c2);stroke-width:1.5;stroke-dasharray:6 4"/>`;
+  svg += `<polyline points="${line}" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round"/></svg>`;
+  return svg;
+}
+// agrupamento: um valor por barra quando há poucos valores inteiros; senão classes (regra de Sturges)
+function binning(sorted) {
+  const n = sorted.length; if (!n) return { discrete: true, bins: [] };
+  const distinct = []; for (const v of sorted) if (!distinct.length || Math.abs(v - distinct[distinct.length - 1]) > 1e-9) distinct.push(v);
+  if (distinct.length <= 30 && distinct.every(v => Math.abs(v - Math.round(v)) < 1e-9)) {
+    const bins = distinct.map(v => ({ lo: v, hi: v, label: fmt(v, 0), count: 0 }));
+    let j = 0; for (const v of sorted) { while (Math.abs(v - bins[j].lo) > 1e-9) j++; bins[j].count++; }
+    return { discrete: true, bins };
+  }
+  const k = Math.min(30, Math.max(5, Math.ceil(Math.log2(n) + 1)));
+  const lo = sorted[0], hi = sorted[n - 1], w = (hi - lo) / k || 1;
+  const bins = Array.from({ length: k }, (_, i) => ({ lo: lo + i * w, hi: lo + (i + 1) * w, count: 0 }));
+  for (const v of sorted) bins[Math.min(k - 1, Math.floor((v - lo) / w))].count++;
+  bins.forEach((b, i) => { b.label = `${fmt(b.lo)} ${i === k - 1 ? '⊢⊣' : '⊢'} ${fmt(b.hi)}`; });
+  return { discrete: false, bins };
+}
+function histogram(B, name, op, x) {
+  const W = 760, H = 250, m = { l: 52, r: 14, t: 10, b: 40 }, bins = B.bins;
+  if (!bins.length) return '<p class="note">Sem dados.</p>';
+  const ymax = Math.max(...bins.map(b => b.count));
+  const Y = niceTicks(0, ymax, 4); Y.dec = 0;
+  let X, gap = 1;
+  if (B.discrete) {
+    gap = Infinity; for (let i = 1; i < bins.length; i++) gap = Math.min(gap, bins[i].lo - bins[i - 1].lo);
+    if (!Number.isFinite(gap)) gap = 1;
+    const lo = bins[0].lo - gap / 2, hi = bins[bins.length - 1].hi + gap / 2;
+    X = niceTicks(lo, hi, Math.min(10, bins.length)); X.lo = lo; X.hi = hi;
+    X.ticks = bins.length <= 15 ? bins.map(b => b.lo) : X.ticks.filter(t => t >= lo && t <= hi); X.dec = 0;
+  } else { X = niceTicks(bins[0].lo, bins[bins.length - 1].hi, 6); }
+  const f = frame(W, H, m, X, Y, name, 'frequência');
+  let bars = '';
+  for (const b of bins) {
+    const x0 = B.discrete ? f.xs(b.lo - 0.4 * gap) : f.xs(b.lo) + 1, x1 = B.discrete ? f.xs(b.lo + 0.4 * gap) : f.xs(b.hi) - 1;
+    const hit = op && (B.discrete ? testCond(op, b.lo, x) : testCond(op, (b.lo + b.hi) / 2, x));
+    const y = f.ys(b.count);
+    bars += `<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, x1 - x0).toFixed(1)}" height="${(f.ys(0) - y).toFixed(1)}" rx="2" style="fill:${hit ? 'var(--c2)' : 'var(--accent)'}"><title>${esc(b.label)}: ${b.count}</title></rect>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histograma de ${esc(name)}">${f.g}${bars}</svg>`;
+}
+
+/* ---------- Resumo ---------- */
+function renderSummary(P) {
+  const { model, an, res } = RES, d = an.d, pc = fmt(100 * model.conf, 0), name = model.outName;
+  const kpi = (k, v, s, cls) => h('div', { class: 'kpi ' + (cls || '') }, h('span', { class: 'k' }, k), h('span', { class: 'v' }, v), s ? h('span', { class: 's' }, s) : null);
+  const kp = [
+    kpi(`Média de ${name} (x̄)`, fmt(d.mean), `${d.n.toLocaleString('pt-BR')} iterações`),
+    kpi('Desvio-padrão (s)', fmt(d.sd), `mín. ${fmt(d.min)} · máx. ${fmt(d.max)}`),
+    kpi(`IC de ${pc}% para a média`, `[${fmt(an.lo)}; ${fmt(an.hi)}]`, `x̄ ± ${fmt(an.hw)}`),
+  ];
+  if (an.prop) kp.push(kpi(`P(${name} ${condSym(model.cond.op)} ${fmt(model.cond.x)})`, fmtP(an.prop.p), `${an.prop.k.toLocaleString('pt-BR')} de ${d.n.toLocaleString('pt-BR')} · IC [${fmtP(an.prop.lo)}; ${fmtP(an.prop.hi)}]`));
+  if (Number.isFinite(model.ref)) {
+    const inside = model.ref >= an.lo && model.ref <= an.hi;
+    kp.push(kpi('Valor exato', fmt(model.ref), `erro da estimativa ${fmt(d.mean - model.ref)} · ${inside ? 'dentro do IC' : 'fora do IC'}`, inside ? '' : 'bad'));
+  }
+  // dimensionamento de amostra
+  const Em = parseNum(cfg.Em) > 0 ? parseNum(cfg.Em) : Math.abs(d.mean) * 0.01 || 1;
+  const nMean = Math.ceil((an.z * d.sd / Em) ** 2);
+  const Ep = parseNum(cfg.Ep) > 0 ? parseNum(cfg.Ep) : 0.02;
+  const nProp = an.prop ? Math.ceil(an.z ** 2 * an.prop.p * (1 - an.prop.p) / Ep ** 2) : NaN;
+  const sizeCard = h('div', { class: 'card' }, h('h4', null, 'Quantas iterações são necessárias?'),
+    h('div', { class: 'grid2' },
+      txt('Em', `Erro máximo para a média (±)`, cfg.Em, v => { cfg.Em = v; saveCfg(); }, { num: true, ph: `1% da média: ${fmt(Em)}`, onchange: () => TABS_API.invalidate(['resumo']) }),
+      an.prop ? txt('Ep', 'Erro máximo para a probabilidade (±)', cfg.Ep, v => { cfg.Ep = v; saveCfg(); }, { num: true, ph: '0,02', onchange: () => TABS_API.invalidate(['resumo']) }) : h('span')),
+    h('div', { class: 'formula' },
+      h('div', null, `Média: n = ⌈(z · s / E)²⌉ = ⌈(${fmt(an.z, 3)} · ${fmt(d.sd)} / ${fmt(Em)})²⌉ = ${Number.isFinite(nMean) ? nMean.toLocaleString('pt-BR') : '—'}`),
+      an.prop ? h('div', null, `Proporção: n = ⌈z² · p̂(1 − p̂) / E²⌉ = ⌈${fmt(an.z, 3)}² · ${fmt(an.prop.p, 4)} · ${fmt(1 - an.prop.p, 4)} / ${fmt(Ep, 4)}²⌉ = ${Number.isFinite(nProp) ? nProp.toLocaleString('pt-BR') : '—'}`) : null),
+    h('p', { class: 'note' }, `Com ${d.n.toLocaleString('pt-BR')} iterações a semiamplitude atual é ±${fmt(an.hw)}${an.prop ? ` para a média e ±${fmtP(an.prop.hw)} para a probabilidade` : ''}. O desvio s é estimado pela própria simulação; o valor de z vem do nível de confiança.`));
+
+  const conv = h('div', { class: 'chart' }, h('h4', null, 'Convergência da média'),
+    h('div', { class: 'legend' }, h('span', { style: '--sc:var(--accent)' }, h('i'), 'média acumulada e faixa do IC'), Number.isFinite(model.ref) ? h('span', { style: '--sc:var(--c2)' }, h('i'), 'valor exato') : null));
+  conv.insertAdjacentHTML('beforeend', convChart(an, model.ref, name));
+  const hist = h('div', { class: 'chart' }, h('h4', null, `Distribuição de ${name}`),
+    an.prop ? h('div', { class: 'legend' }, h('span', { style: '--sc:var(--c2)' }, h('i'), `${name} ${condSym(model.cond.op)} ${fmt(model.cond.x)}`)) : null);
+  hist.insertAdjacentHTML('beforeend', histogram(binning(an.sorted), name, model.cond.op, model.cond.x));
+
+  // todas as colunas
+  const { nP, nV } = model;
+  const rows = [
+    ...model.vars.map((v, i) => [v.name, v.dist.short, describe(res.X[i]), v.dist.mean]),
+    ...model.cols.map((c, i) => [c.name, '= ' + c.expr, describe(res.C[i]), NaN]),
+  ];
+  const allTbl = h('div', { class: 'tbl-wrap' }, h('table', { class: 'data metrics' },
+    h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Coluna'), h('th', { class: 'l' }, 'Definição'), h('th', null, 'Média'), h('th', null, 'Média teórica'), h('th', null, 'Desvio'), h('th', null, 'Mín.'), h('th', null, 'Máx.'))),
+    h('tbody', null, rows.map(([n, def, s, th]) => h('tr', null, h('td', null, n), h('td', { class: 'l sub' }, def), h('td', { class: n === name ? 'out' : '' }, fmt(s.mean)), h('td', null, Number.isFinite(th) ? fmt(th) : '—'), h('td', null, fmt(s.sd)), h('td', null, fmt(s.min)), h('td', null, fmt(s.max)))))));
+  const qTbl = h('div', { class: 'tbl-wrap' }, h('table', { class: 'data' },
+    h('thead', null, h('tr', null, h('th', { class: 'l' }, 'Percentil'), an.q.map(([p]) => h('th', null, `${fmt(100 * p, 0)}%`)))),
+    h('tbody', null, h('tr', null, h('td', { class: 'l' }, name), an.q.map(([, v]) => h('td', null, fmt(v)))))));
+
+  P.replaceChildren(gabaritoCard(MC_PRESETS[cfg.preset], () => mcCtx(RES, cfg)) || '', h('div', { class: 'kpis' }, kp), h('div', { class: 'cards' }, conv, hist), sizeCard,
+    h('h3', null, `Percentis de ${name}`), qTbl,
+    h('p', { class: 'note' }, `O percentil 5% indica o valor abaixo do qual ficaram 5% das iterações. Útil para perguntas como "qual prazo garante 95% de chance de terminar?" (resposta: o percentil 95%).`),
+    h('h3', null, 'Todas as colunas'), allTbl,
+    h('p', { class: 'note' }, 'Para as variáveis sorteadas, compare a média simulada com a média teórica da distribuição: com mais iterações elas se aproximam (lei dos grandes números).'));
+}
+
+/* ---------- Tabela de iterações ---------- */
+const ROW_LIMIT = 1000, EXPORT_LIMIT = 50000;
+function iterData() {
+  const { model, res } = RES, head = ['Iteração'];
+  model.vars.forEach((v, i) => { if (res.U[i]) head.push(`U ${v.name}`); head.push(v.name); });
+  model.cols.forEach(c => head.push(c.name));
+  if (model.cond.op) head.push(`${model.outName} ${condSym(model.cond.op)} ${fmt(model.cond.x)}`);
+  const n = Math.min(model.N, EXPORT_LIMIT), rows = [];
+  for (let i = 0; i < n; i++) {
+    const r = [i + 1];
+    model.vars.forEach((_, j) => { if (res.U[j]) r.push(res.U[j][i]); r.push(res.X[j][i]); });
+    model.cols.forEach((_, j) => r.push(res.C[j][i]));
+    if (model.cond.op) r.push(testCond(model.cond.op, res.out[i], model.cond.x) ? 1 : 0);
+    rows.push(r);
+  }
+  return { head, rows };
+}
+function renderIter(P) {
+  const { model, res } = RES, n = Math.min(model.N, ROW_LIMIT);
+  let th1 = '<tr><th class="l"></th>', th2 = '<tr><th class="l">Iteração</th>';
+  model.vars.forEach((v, i) => { const span = res.U[i] ? 2 : 1; th1 += `<th colspan="${span}" class="grp sep" style="--sc:${SC(i)}">${esc(v.name)}</th>`; th2 += `${res.U[i] ? '<th class="sep">U</th>' : ''}<th${res.U[i] ? '' : ' class="sep"'}>valor</th>`; });
+  if (model.cols.length) th1 += `<th colspan="${model.cols.length}" class="grp sep" style="--sc:var(--line)">Colunas calculadas</th>`;
+  model.cols.forEach((c, j) => { th2 += `<th class="${j === 0 ? 'sep ' : ''}${c.name === model.outName ? 'out' : ''}">${esc(c.name)}</th>`; });
+  if (model.cond.op) { th1 += '<th class="grp sep" style="--sc:var(--c2)">Pergunta</th>'; th2 += `<th class="sep">${esc(model.outName)} ${condSym(model.cond.op)} ${fmt(model.cond.x)}</th>`; }
+  th1 += '</tr>'; th2 += '</tr>';
+  let body = '';
+  for (let i = 0; i < n; i++) {
+    let tr = `<tr><td class="l">${i + 1}</td>`;
+    model.vars.forEach((v, j) => {
+      if (res.U[j]) tr += `<td class="u sep">${fmtU(res.U[j][i])}</td>`;
+      tr += `<td${res.U[j] ? '' : ' class="sep"'}${v.name === model.outName ? ' class="out"' : ''}>${fmt(res.X[j][i])}</td>`;
+    });
+    model.cols.forEach((c, j) => { tr += `<td class="${j === 0 ? 'sep ' : ''}${c.name === model.outName ? 'out' : ''}">${fmt(res.C[j][i])}</td>`; });
+    if (model.cond.op) { const ok = testCond(model.cond.op, res.out[i], model.cond.x); tr += `<td class="sep ${ok ? 'yes' : 'u'}">${ok ? 'sim' : 'não'}</td>`; }
+    body += tr + '</tr>';
+  }
+  P.innerHTML = '';
+  P.append(h('div', { class: 'toolbar' },
+    h('p', null, 'Uma linha por iteração, como na planilha: o número aleatório U de cada variável, o valor sorteado e as colunas calculadas. A coluna analisada aparece em destaque.'),
+    exportBar(iterData, 'monte-carlo.xlsx')));
+  const wrap = h('div', { class: 'tbl-wrap tall' }); wrap.innerHTML = `<table class="data"><thead>${th1}${th2}</thead><tbody>${body}</tbody></table>`;
+  P.append(wrap);
+  if (model.N > n) P.append(h('p', { class: 'note' }, `Mostrando as ${n} primeiras de ${model.N.toLocaleString('pt-BR')} iterações. "Exportar para o Excel" leva até ${EXPORT_LIMIT.toLocaleString('pt-BR')} linhas.`));
+}
+
+/* ---------- Distribuição de frequências ---------- */
+function renderDist(P) {
+  const { model, an } = RES, name = model.outName, B = binning(an.sorted), n = an.sorted.length;
+  let cum = 0;
+  const rows = B.bins.map(b => { cum += b.count; return [b.label, b.count, b.count / n, cum / n]; });
+  const getData = () => ({ head: [B.discrete ? name : `Classe de ${name}`, 'Frequência', 'Freq. relativa', 'Freq. acumulada'], rows });
+  const hist = h('div', { class: 'chart' }, h('h4', null, `Histograma de ${name}`)); hist.insertAdjacentHTML('beforeend', histogram(B, name, model.cond.op, model.cond.x));
+  P.replaceChildren(
+    h('div', { class: 'toolbar' }, h('p', null, B.discrete ? `${name} assumiu poucos valores inteiros, então cada valor tem sua própria linha.` : `Os valores foram agrupados em ${B.bins.length} classes de mesma largura (regra de Sturges: k ≈ 1 + log₂ n). Cada classe inclui o limite inferior e exclui o superior.`),
+      exportBar(getData, 'frequencias.xlsx')),
+    hist,
+    h('div', { class: 'tbl-wrap' }, h('table', { class: 'data' },
+      h('thead', null, h('tr', null, h('th', { class: 'l' }, B.discrete ? name : 'Classe'), h('th', null, 'Frequência'), h('th', null, 'Freq. relativa'), h('th', null, 'Acumulada'))),
+      h('tbody', null, rows.map(r => h('tr', null, h('td', { class: 'l' }, r[0]), h('td', null, r[1].toLocaleString('pt-BR')), h('td', null, fmtP(r[2])), h('td', null, fmtP(r[3]))))),
+      h('tfoot', null, h('tr', null, h('td', { class: 'l' }, 'Total'), h('td', null, n.toLocaleString('pt-BR')), h('td', null, '100,0%'), h('td', null, ''))))),
+    h('p', { class: 'note' }, 'Esta tabela é o ponto de partida para um teste qui-quadrado de aderência: compare as frequências observadas com as esperadas por uma distribuição teórica.'));
+}
+
+/* ---------- Como funciona ---------- */
+function renderHelp(P) {
+  const d = h('div', { class: 'doc' });
+  d.innerHTML = `
+  <h3>O método de Monte Carlo</h3>
+  <ol>
+    <li>Identifique o que é <b>incerto</b> no problema (demanda, tempo de uma tarefa, preço…) e escolha uma distribuição para cada um: são as <b>variáveis aleatórias</b>.</li>
+    <li>Escreva como o <b>resultado</b> depende dessas variáveis: são as <b>colunas calculadas</b>, exatamente como fórmulas numa planilha.</li>
+    <li>Em cada <b>iteração</b>, sorteie um número aleatório U para cada variável, transforme U num valor e calcule as colunas.</li>
+    <li>Repita n vezes. A média das iterações estima o valor esperado; a fração de iterações em que algo acontece estima a probabilidade.</li>
+  </ol>
+
+  <h3>Do número aleatório ao valor sorteado</h3>
+  <p>O gerador congruencial produz <code>U</code> entre 0 e 1. Cada distribuição transforma U pelo método da transformada inversa:</p>
+  <div class="tbl-wrap"><table class="data metrics"><thead><tr><th class="l">Distribuição</th><th class="l">Fórmula</th><th class="l">No Excel</th></tr></thead><tbody>
+    <tr><td>Uniforme (a, b)</td><td class="l">x = a + (b − a) · U</td><td class="l">=a+(b-a)*ALEATÓRIO()</td></tr>
+    <tr><td>Discreta (tabela)</td><td class="l">valor cuja faixa acumulada contém U</td><td class="l">=PROCV(ALEATÓRIO();tabela;2;VERDADEIRO)</td></tr>
+    <tr><td>Normal (μ, σ)</td><td class="l">x = μ + σ · Φ⁻¹(U)</td><td class="l">=INV.NORM.N(ALEATÓRIO();μ;σ)</td></tr>
+    <tr><td>Exponencial (média β)</td><td class="l">x = −β · ln(1 − U)</td><td class="l">=-β*LN(1-ALEATÓRIO())</td></tr>
+    <tr><td>Triangular (a, m, b)</td><td class="l">a + √(U(b−a)(m−a)) se U &lt; (m−a)/(b−a); senão b − √((1−U)(b−a)(b−m))</td><td class="l">=SE(U&lt;…;…;…)</td></tr>
+  </tbody></table></div>
+  <p>Na distribuição discreta, abra "Ver faixas de números aleatórios" para ver a tabela de faixas usada na resolução à mão (por exemplo, U entre 0,00 e 0,10 → 40 jornais).</p>
+
+  <h3>Fórmulas das colunas</h3>
+  <ul>
+    <li>Use os nomes dos parâmetros, das variáveis e das colunas <b>acima</b>. Maiúsculas e minúsculas tanto faz.</li>
+    <li>Operadores: <code>+ - * / ^</code>. Comparações <code>&gt; &gt;= &lt; &lt;= = &lt;&gt;</code> valem 1 (verdadeiro) ou 0 (falso), então <code>D &gt; Q</code> já serve como indicador.</li>
+    <li>Separe os argumentos com <code>;</code>, como no Excel em português: <code>se(D &gt; Q; 1; 0)</code>, <code>min(D; Q)</code>. Decimais podem usar vírgula: <code>2,5</code>.</li>
+    <li>Funções: <code>se</code>, <code>min</code>, <code>max</code>, <code>abs</code>, <code>raiz</code>, <code>ln</code>, <code>log(x; base)</code>, <code>exp</code>, <code>pot</code>, <code>arred(x; casas)</code>, <code>int</code>, <code>teto</code>, <code>trunc</code>, <code>mod</code>, <code>e(…)</code>, <code>ou(…)</code>, <code>não(…)</code> e a constante <code>pi</code>.</li>
+  </ul>
+
+  <h3>Intervalo de confiança e tamanho de amostra</h3>
+  <ul>
+    <li>Média: <code>x̄ ± t(1−α/2; n−1) · s/√n</code>. Com muitas iterações, t fica praticamente igual a z.</li>
+    <li>Probabilidade (proporção): <code>p̂ ± z · √(p̂(1 − p̂)/n)</code>.</li>
+    <li>Iterações necessárias para um erro máximo E: <code>n = ⌈(z·s/E)²⌉</code> para a média e <code>n = ⌈z²·p̂(1−p̂)/E²⌉</code> para a proporção.</li>
+    <li>O erro cai com <code>1/√n</code>: para reduzir o erro pela metade, são necessárias 4 vezes mais iterações. O gráfico de convergência mostra isso.</li>
+  </ul>
+
+  <h3>Como montar exercícios típicos</h3>
+  <ul>
+    <li><b>Banca de jornal / estoque:</b> parâmetro com a quantidade comprada, demanda discreta, colunas para vendidos e lucro. Mude Q e compare os lucros médios.</li>
+    <li><b>Estimar π ou uma integral:</b> variáveis uniformes e uma coluna com a função; informe o valor exato para ver a convergência.</li>
+    <li><b>Prazo de projeto:</b> uma variável por tarefa (triangular), o prazo como soma do caminho, e a pergunta "prazo &gt; meta".</li>
+    <li><b>Jogos de dados ou moedas:</b> variáveis discretas com frequências iguais.</li>
+    <li><b>Conferir uma resolução à mão:</b> escolha "Lista do enunciado" e cole os números aleatórios dados.</li>
+  </ul>`;
+  P.replaceChildren(d);
+}
+
+/* ---------- Início ---------- */
+const TABS = [['resumo', 'Resumo'], ['iteracoes', 'Tabela de iterações'], ['distribuicao', 'Distribuição de frequências'], ['ajuda', 'Como funciona']];
+const TABS_API = makeTabs(TABS, MC_KEY + '-tab', (id, P) => {
+  if (id === 'ajuda') { renderHelp(P); return; }
+  if (!RES) return false;
+  ({ resumo: renderSummary, iteracoes: renderIter, distribuicao: renderDist })[id](P);
+});
+renderModel();
+run();
+</script>
+</body>
+</html>
