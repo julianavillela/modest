@@ -76,16 +76,36 @@ try {
 }
 await registrar('inicio');
 
-// Percorre as telas iniciais escolhendo opções neutras (particular, presencial,
-// primeira opção) até chegar aos horários. Para no primeiro passo que pedir dados pessoais.
-const tentativas = [/particular/i, /presencial/i, /continuar|avançar|próximo|prosseguir/i, /ver horários|horários disponíveis|ver agenda/i];
-for (let rodada = 0; rodada < 6; rodada++) {
-  let clicou = false;
-  for (const r of tentativas) {
-    if (await clicarTexto(r)) { clicou = true; await registrar(`rodada${rodada}`); break; }
+// Passo a passo: escolhe a especialidade no menu do modal, continua, e depois
+// tenta avançar pelas telas seguintes registrando cada uma. Não preenche dados pessoais.
+async function clicar(localizador, nome) {
+  if (await localizador.first().isVisible().catch(() => false)) {
+    await localizador.first().click().catch(() => {});
+    await registrar(nome);
+    return true;
   }
-  if (!clicou) break;
+  return false;
 }
+await clicar(pagina.getByText(/Selecione a especialidade/i), 'abriu-menu');
+await clicar(pagina.getByText(/Ortopedia de Ombro/i), 'escolheu-especialidade');
+await clicar(pagina.getByText(/CONTINUE O AGENDAMENTO/i), 'continuou');
+// Fecha avisos de login ("Agora não", "X") se aparecerem.
+await clicar(pagina.getByText(/^Agora não$/i), 'fechou-aviso');
+for (let rodada = 0; rodada < 6; rodada++) {
+  const opcoes = [
+    pagina.getByText(/^PRESENCIAL$/),
+    pagina.getByText(/sem login|continuar sem|não tenho cadastro|seguir sem/i),
+    pagina.getByText(/^particular$/i),
+    pagina.getByText(/ver horários|horários disponíveis|ver agenda/i),
+    pagina.getByRole('button', { name: /continuar|avançar|próximo|prosseguir|continue/i }),
+  ];
+  let avancou = false;
+  for (const op of opcoes) {
+    if (await clicar(op, `rodada${rodada}`)) { avancou = true; break; }
+  }
+  if (!avancou) break;
+}
+await registrar('final');
 
 await writeFile(`${PASTA}/chamadas.json`, JSON.stringify(chamadas, null, 2));
 await writeFile(`${PASTA}/websocket.json`, JSON.stringify(mensagensWs, null, 2));
