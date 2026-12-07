@@ -1,19 +1,35 @@
 [
   {
     "evento": "abriu",
-    "url": "wss://chat-gw-de-na1.niceincontact.com/?appVariant=standalone&uiVersion=legacy&v=26.3.67&sdkPlatform=web&sdkVersion=3.5.0-rc.7&brandId=1404&channelId=chat_55b84d47-322d-4999-86e4-a744f60b1a56&customerId=08cd9aa4-8aba-43c6-96f0-4929f4776465&visitorId=75f89097-e6e4-419d-a076-3674e4f76ce5"
+    "url": "wss://chat-gw-de-na1.niceincontact.com/?appVariant=standalone&uiVersion=legacy&v=26.3.67&sdkPlatform=web&sdkVersion=3.5.0-rc.7&brandId=1404&channelId=chat_55b84d47-322d-4999-86e4-a744f60b1a56&customerId=cd1b3760-7161-42fa-b419-47025bdf4470&visitorId=705ccd32-a7a2-465e-a59e-0fe6a868f75c"
   },
   {
     "evento": "enviou",
-    "dado": "{\"action\":\"register\",\"eventId\":\"69af5550-d0c5-4312-95a6-cbf442a7a48a\",\"payload\":{\"eventType\":\"AuthorizeCustomer\",\"brand\":{\"id\":1404},\"channel\":{\"id\":\"chat_55b84d47-322d-4999-86e4-a744f60b1a56\"},\"consumerIdentity\":{\"idOnExternalPlatform\":\"08cd9aa4-8aba-43c6-96f0-4929f4776465\"},\"data\":{\"authorization\":{\"authorizationCode\":null},\"browserFingerprint\":{\"browser\":\"Chrome\",\"browserVersion\":\"131.0\",\"country\":null,\"ip\":null,\"language\":\"pt-BR\",\"location\":null,\"os\":\"Windows\",\"osVersion\":\"10\",\"deviceType\":\"desktop\",\"applicationType\":\"browser\"},\"disableChannelInfo\":true,\"sdkVersion\":\"3.5.0-rc.7\",\"sdkPlatform\":\"web\"},\"destination\":{\"id\":\"9164e3d7-7c94-48f3-8403-771d49b6db90\"},\"visitor\":{\"id\":\"75f89097-e6e4-419d-a076-3674e4f76ce5\"},\"visit\":{\"id\":\"139bcc77-fe0f-4fa6-87b1-e025c820101d\"}}}"
+    "dado": "{\"action\":\"register\",\"eventId\":\"e6c15f7e-4d0f-41ee-949c-eaa355b28759\",\"payload\":{\"eventType\":\"AuthorizeCustomer\",\"brand\":{\"id\":1404},\"channel\":{\"id\":\"chat_55b84d47-322d-4999-86e4-a744f60b1a56\"},\"consumerIdentity\":{\"idOnExternalPlatform\":\"cd1b3760-7161-42fa-b419-47025bdf4470\"},\"data\":{\"authorization\":{\"authorizationCode\":null},\"browserFingerprint\":{\"browser\":\"Chrome\",\"browserVersion\":\"131.0\",\"country\":null,\"ip\":null,\"language\":\"pt-BR\",\"location\":null,\"os\":\"Windows\",\"osVersion\":\"10\",\"deviceType\":\"desktop\",\"applicationType\":\"browser\"},\"disableChannelInfo\":true,\"sdkVersion\":\"3.5.0-rc.7\",\"sdkPlatform\":\"web\"},\"destination\":{\"id\":\"0359e82f-ab5e-4159-96b0-787a528cb30f\"},\"visitor\":{\"id\":\"705ccd32-a7a2-465e-a59e-0fe6a868f75c\"},\"visit\":{\"id\":\"59edccbf-27d3-4d3f-99b5-73189ad55aac\"}}}"
   },
   {
     "evento": "recebeu",
-    "dado": "{\"eventId\":\"69af5550-d0c5-4312-95a6-cbf442a7a48a\",\"status\":\"success\",\"postback\":{\"eventType\":\"ConsumerAuthorized\",\"data\":{\"consumerIdentity\":{\"idOnExternalPlatform\":\"08cd9aa4-8aba-43c6-96f0-4929f4776465\",\"firstName\":\"\",\"lastName\":\"\"}}}}"
+    "dado": "{\"eventId\":\"e6c15f7e-4d0f-41ee-949c-eaa355b28759\",\"status\":\"success\",\"postback\":{\"eventType\":\"ConsumerAuthorized\",\"data\":{\"consumerIdentity\":{\"idOnExternalPlatform\":\"cd1b3760-7161-42fa-b419-47025bdf4470\",\"firstName\":\"\",\"lastName\":\"\"}}}}"
   },
   {
     "evento": "recebeu",
     "dado": "{\"authorizationStatus\":\"authorized\"}"
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
   },
   {
     "evento": "enviou",
