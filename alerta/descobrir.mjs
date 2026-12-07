@@ -1,14 +1,13 @@
-// Investigação (temporária): abre a página do hospital num navegador e registra
-// todas as chamadas de rede, para descobrir de onde vêm médicos e horários.
+// Investigação (temporária): abre o fluxo de marcação de consulta num navegador
+// e registra as chamadas à API e ao WebSocket de horários.
 // Roda no GitHub Actions e grava o relatório em alerta/descoberta/.
 import { chromium } from 'playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, rm } from 'node:fs/promises';
 
 const PASTA = 'alerta/descoberta';
-const URLS = [
-  'https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo',
-];
+const URL_MARCAR = 'https://www.rededorsaoluiz.com.br/paciente/marcar-consulta/?medicom=104971';
 
+await rm(PASTA, { recursive: true, force: true });
 await mkdir(PASTA, { recursive: true });
 const navegador = await chromium.launch();
 const contexto = await navegador.newContext({
@@ -19,59 +18,79 @@ const contexto = await navegador.newContext({
 });
 const pagina = await contexto.newPage();
 
+const interessa = (url) => /rededor|rededorlabs|algolia/.test(url) && !/\.(js|css|png|jpg|svg|webp|woff2?)(\?|$)/.test(url);
 const chamadas = [];
 pagina.on('response', async (resposta) => {
   const pedido = resposta.request();
-  const tipo = resposta.headers()['content-type'] || '';
+  if (!interessa(pedido.url())) return;
   const item = {
     metodo: pedido.method(),
     url: pedido.url(),
     status: resposta.status(),
-    tipo,
-    recurso: pedido.resourceType(),
-    corpoPedido: pedido.postData()?.slice(0, 2000) || null,
+    corpoPedido: pedido.postData()?.slice(0, 3000) || null,
     cabecalhosPedido: Object.fromEntries(
-      Object.entries(pedido.headers()).filter(([k]) => !['cookie'].includes(k))
+      Object.entries(pedido.headers()).filter(([k]) => !/cookie|^sec-|user-agent/.test(k))
     ),
   };
-  if (/json|text\/plain|graphql/.test(tipo) || pedido.resourceType() === 'fetch' || pedido.resourceType() === 'xhr') {
-    try {
-      item.amostra = (await resposta.text()).slice(0, 6000);
-    } catch {}
-  }
+  try { item.amostra = (await resposta.text()).slice(0, 20000); } catch {}
   chamadas.push(item);
 });
 
-for (const [i, url] of URLS.entries()) {
-  try {
-    await pagina.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
-  } catch (erro) {
-    chamadas.push({ erro: String(erro), url });
-  }
-  await pagina.waitForTimeout(4000);
-  // Rola a página para disparar carregamentos preguiçosos.
-  for (let y = 0; y < 6; y++) {
-    await pagina.mouse.wheel(0, 1200);
-    await pagina.waitForTimeout(800);
-  }
-  await writeFile(`${PASTA}/pagina-${i}.html`, await pagina.content());
-  await writeFile(`${PASTA}/texto-${i}.txt`, await pagina.innerText('body').catch(() => ''));
-  await pagina.screenshot({ path: `${PASTA}/tela-${i}.png`, fullPage: true }).catch(() => {});
+const mensagensWs = [];
+pagina.on('websocket', (ws) => {
+  mensagensWs.push({ evento: 'abriu', url: ws.url() });
+  ws.on('framesent', (f) => mensagensWs.push({ evento: 'enviou', dado: String(f.payload).slice(0, 5000) }));
+  ws.on('framereceived', (f) => mensagensWs.push({ evento: 'recebeu', dado: String(f.payload).slice(0, 20000) }));
+  ws.on('close', () => mensagensWs.push({ evento: 'fechou' }));
+});
 
-  // Links e botões que parecem levar ao agendamento.
-  const links = await pagina.$$eval('a, button', (els) =>
-    els
-      .map((e) => ({ tag: e.tagName, texto: (e.innerText || '').trim().slice(0, 80), href: e.getAttribute('href') }))
-      .filter((l) => l.texto || l.href)
-  );
-  await writeFile(`${PASTA}/links-${i}.json`, JSON.stringify(links, null, 2));
+let passo = 0;
+async function registrar(nome) {
+  passo++;
+  await pagina.waitForTimeout(3000);
+  await pagina.screenshot({ path: `${PASTA}/${passo}-${nome}.png`, fullPage: true }).catch(() => {});
+  const texto = await pagina.innerText('body').catch(() => '');
+  await writeFile(`${PASTA}/${passo}-${nome}.txt`, `URL: ${pagina.url()}\n\n${texto}`);
+  const clicaveis = await pagina
+    .$$eval('a, button, [role=button], input, select, label', (els) =>
+      els.map((e) => `${e.tagName} | ${(e.innerText || e.getAttribute('placeholder') || e.getAttribute('aria-label') || '').trim().slice(0, 60)} | ${e.getAttribute('href') || e.getAttribute('name') || ''}`)
+    )
+    .catch(() => []);
+  await writeFile(`${PASTA}/${passo}-${nome}-clicaveis.txt`, clicaveis.join('\n'));
+}
+
+// Tenta clicar num elemento pelo texto; devolve true se conseguiu.
+async function clicarTexto(regex) {
+  const alvo = pagina.getByText(regex).first();
+  if (await alvo.isVisible().catch(() => false)) {
+    await alvo.click().catch(() => {});
+    return true;
+  }
+  return false;
+}
+
+try {
+  await pagina.goto(URL_MARCAR, { waitUntil: 'networkidle', timeout: 60000 });
+} catch (erro) {
+  chamadas.push({ erro: String(erro) });
+}
+await registrar('inicio');
+
+// Percorre as telas iniciais escolhendo opções neutras (particular, presencial,
+// primeira opção) até chegar aos horários. Para no primeiro passo que pedir dados pessoais.
+const tentativas = [/particular/i, /presencial/i, /continuar|avançar|próximo|prosseguir/i, /ver horários|horários disponíveis|ver agenda/i];
+for (let rodada = 0; rodada < 6; rodada++) {
+  let clicou = false;
+  for (const r of tentativas) {
+    if (await clicarTexto(r)) { clicou = true; await registrar(`rodada${rodada}`); break; }
+  }
+  if (!clicou) break;
 }
 
 await writeFile(`${PASTA}/chamadas.json`, JSON.stringify(chamadas, null, 2));
-const resumo = chamadas
-  .filter((c) => c.recurso === 'fetch' || c.recurso === 'xhr' || c.recurso === 'document' || c.erro)
-  .map((c) => c.erro ? `ERRO ${c.url} ${c.erro}` : `${c.status} ${c.metodo} ${c.url}`)
-  .join('\n');
-await writeFile(`${PASTA}/resumo.txt`, resumo + '\n');
-console.log(resumo);
+await writeFile(`${PASTA}/websocket.json`, JSON.stringify(mensagensWs, null, 2));
+const resumo = chamadas.map((c) => (c.erro ? `ERRO ${c.erro}` : `${c.status} ${c.metodo} ${c.url}`));
+resumo.push(...mensagensWs.filter((m) => m.evento === 'abriu').map((m) => `WS ${m.url}`));
+await writeFile(`${PASTA}/resumo.txt`, resumo.join('\n') + '\n');
+console.log(`${chamadas.length} chamadas, ${mensagensWs.length} eventos de WebSocket, ${passo} telas`);
 await navegador.close();
