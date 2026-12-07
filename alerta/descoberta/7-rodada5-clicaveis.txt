@@ -1,0 +1,64 @@
+BUTTON | Plugin de acessibilidade perto digital. Clique para abrir ou | 
+DIV | Opções para ocultar o plugin de acessibilidade Perto Digital | 
+BUTTON | Libras | 
+BUTTON | Navegação por face | 
+BUTTON | Agora não | 
+BUTTON | EU QUERO | 
+A |  | /
+A | MARCAR CONSULTA | /paciente/marcar-consulta
+A | HISTÓRICO DE CONSULTAS | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/marcar-consulta/historico
+A | MARCAR EXAME | /paciente/marcar-exame/exame
+A | RESULTADO DE EXAMES | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/resultados
+A | HISTÓRICO DE AGENDAMENTOS | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/marcar-exame/historico
+A | CONVÊNIOS E PLANOS | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/minha-saude/convenios-e-planos
+A | FICHA MÉDICA | https://rededorsaoluiz.com.br/portal-digital/paciente/entrar?intendedUrl=https://rededorsaoluiz.com.br/paciente/minha-saude
+A | MEUS MÉDICOS | https://rededorsaoluiz.com.br/portal-digital/paciente/entrar?intendedUrl=https://rededorsaoluiz.com.br/paciente/minha-saude/meus-medicos
+A | MINHAS PENDÊNCIAS | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/minha-saude/minhas-pendencias
+A | SOLICITAÇÃO PRONTUÁRIO | https://rededorsaoluiz.com.br/portal-digital/paciente/entrar?intendedUrl=https://rededorsaoluiz.com.br/paciente/minha-saude/prontuario
+A | ENCONTRE UMA UNIDADE | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/rede-atendimento/encontre/unidades
+A | ENCONTRE UM MÉDICO | /portal-digital/paciente/entrar?intendedUrl=https://www.rededorsaoluiz.com.br/paciente/rede-atendimento/encontre/medicos
+A |  | 
+BUTTON | ENTRE | 
+BUTTON | Alterar especialidade/médico | 
+BUTTON | Fechar tooltip | 
+BUTTON | Especialidade/Médico
+
+Alexandre Dreifus Zaluski | 
+BUTTON | Alterar informações do paciente | 
+BUTTON | Fechar tooltip | 
+BUTTON | Paciente | 
+BUTTON | Alterar forma de pagamento | 
+BUTTON | Fechar tooltip | 
+BUTTON | Pagamento | 
+BUTTON | Alterar dia e horário | 
+BUTTON | Fechar tooltip | 
+BUTTON | Agenda | 
+BUTTON |  | 
+BUTTON |  | 
+CURA-BUTTON-SELECT | PRESENCIAL | 
+BUTTON |  | 
+CURA-BUTTON-SELECT | TELECONSULTA | 
+BUTTON |  | 
+INPUT | Digite a especialidade ou médico | 
+CURA-BUTTON |  | 
+BUTTON |  | 
+CURA-BUTTON-TRANSPARENT |  | 
+BUTTON |  | 
+CURA-BUTTON-TRANSPARENT | Fechar | 
+BUTTON |  | 
+CURA-BUTTON-TRANSPARENT |  | 
+BUTTON |  | 
+INPUT | Selecione a especialidade | 
+BUTTON |  | 
+CURA-BUTTON | CONTINUE O AGENDAMENTO | 
+BUTTON |  | 
+CURA-BUTTON-TRANSPARENT | ESCOLHA OUTRA ESPECIALIDADE OU PROFISSIONAL | 
+BUTTON |  | 
+CURA-BUTTON | ENTRE | 
+BUTTON |  | 
+CURA-BUTTON-OUTLINE |  | 
+BUTTON |  | 
+CURA-BUTTON |  | 
+BUTTON |  | 
+CURA-BUTTON |  | 
+BUTTON |  | 

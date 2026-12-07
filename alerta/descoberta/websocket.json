@@ -1,0 +1,130 @@
+[
+  {
+    "evento": "abriu",
+    "url": "wss://chat-gw-de-na1.niceincontact.com/?appVariant=standalone&uiVersion=legacy&v=26.3.67&sdkPlatform=web&sdkVersion=3.5.0-rc.7&brandId=1404&channelId=chat_55b84d47-322d-4999-86e4-a744f60b1a56&customerId=08cd9aa4-8aba-43c6-96f0-4929f4776465&visitorId=75f89097-e6e4-419d-a076-3674e4f76ce5"
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"register\",\"eventId\":\"69af5550-d0c5-4312-95a6-cbf442a7a48a\",\"payload\":{\"eventType\":\"AuthorizeCustomer\",\"brand\":{\"id\":1404},\"channel\":{\"id\":\"chat_55b84d47-322d-4999-86e4-a744f60b1a56\"},\"consumerIdentity\":{\"idOnExternalPlatform\":\"08cd9aa4-8aba-43c6-96f0-4929f4776465\"},\"data\":{\"authorization\":{\"authorizationCode\":null},\"browserFingerprint\":{\"browser\":\"Chrome\",\"browserVersion\":\"131.0\",\"country\":null,\"ip\":null,\"language\":\"pt-BR\",\"location\":null,\"os\":\"Windows\",\"osVersion\":\"10\",\"deviceType\":\"desktop\",\"applicationType\":\"browser\"},\"disableChannelInfo\":true,\"sdkVersion\":\"3.5.0-rc.7\",\"sdkPlatform\":\"web\"},\"destination\":{\"id\":\"9164e3d7-7c94-48f3-8403-771d49b6db90\"},\"visitor\":{\"id\":\"75f89097-e6e4-419d-a076-3674e4f76ce5\"},\"visit\":{\"id\":\"139bcc77-fe0f-4fa6-87b1-e025c820101d\"}}}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "{\"eventId\":\"69af5550-d0c5-4312-95a6-cbf442a7a48a\",\"status\":\"success\",\"postback\":{\"eventType\":\"ConsumerAuthorized\",\"data\":{\"consumerIdentity\":{\"idOnExternalPlatform\":\"08cd9aa4-8aba-43c6-96f0-4929f4776465\",\"firstName\":\"\",\"lastName\":\"\"}}}}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "{\"authorizationStatus\":\"authorized\"}"
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  },
+  {
+    "evento": "enviou",
+    "dado": "{\"action\":\"heartbeat\"}"
+  },
+  {
+    "evento": "recebeu",
+    "dado": "\"pong\""
+  }
+]
