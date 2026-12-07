@@ -1,0 +1,2045 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+    "status": 200,
+    "tipo": "text/html; charset=utf-8",
+    "recurso": "document",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "accept-language": "pt-BR",
+      "upgrade-insecure-requests": "1",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"Windows\""
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/cookie-consent-extend.min.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/x-Ring-vpon-my-slable-powere-holy-said-our-seeme",
+    "status": 200,
+    "tipo": "text/javascript",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/assets/fonts/Gotham-Book.woff",
+    "status": 200,
+    "tipo": "font/woff",
+    "recurso": "font",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/assets/fonts/Gotham-Medium.woff",
+    "status": 200,
+    "tipo": "font/woff",
+    "recurso": "font",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://wp.rededorsaoluiz.com.br/wp-content/uploads/2022/01/RedeDor-SaoLuiz-2.svg",
+    "status": 200,
+    "tipo": "image/svg+xml",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-HPFORAEO.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-YJHPU73K.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/assets/icons/iconset-default.svg",
+    "status": 200,
+    "tipo": "image/svg+xml",
+    "recurso": "other",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-LJ6STNKD.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/styles-ZS6TLHM6.css",
+    "status": 200,
+    "tipo": "text/css; charset=utf-8",
+    "recurso": "stylesheet",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-XQ6I3OVB.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-EN6AAMZZ.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-VWG25OXH.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/assets/fonts/Gotham-Bold.woff",
+    "status": 200,
+    "tipo": "font/woff",
+    "recurso": "font",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-G7BOK7BB.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-LYZXGVLX.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-YEHVX2R3.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/6747.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-WVLNM3AV.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/3784.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/33829.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/13894.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/main-6ZIV4PL5.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/2885.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/14458.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-ZW5X7VFP.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-53E5MKUC.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-VNM4XCGP.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-JAAU6UNN.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-ASYZ6OYJ.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-Y2ODW7BG.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=1888036235",
+    "status": 200,
+    "tipo": "application/javascript",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/_Incapsula_Resource?SWKMTFSR=1&e=0.0709739129296707",
+    "status": 200,
+    "tipo": "text/plain",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "1"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-7IYXN36K.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-74ILZRPB.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-QULXTRD7.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/11621.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/8934.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/30136.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-DAQOROHW.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/main-6ZIV4PL5.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-KT766LL&gtm_auth=uuvqnQoHlKT8tB27S1PHnA&gtm_preview=env-2&gtm_cookies_win=x",
+    "status": 200,
+    "tipo": "application/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-I6FF3XZ7.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-NNRR2QRL.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-ZUYYZQG7.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-5BEWYRBU.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-VY5DSJUL.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.privacytools.com.br/public_api/banner/style/jllr615131.css?t=1",
+    "status": 200,
+    "tipo": "text/css; charset=UTF-8",
+    "recurso": "stylesheet",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://connect.facebook.net/en_US/fbevents.js",
+    "status": 200,
+    "tipo": "application/x-javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.privacytools.com.br/public_api/banner/script/bottom/jllr615131.js?t=1",
+    "status": 200,
+    "tipo": "text/javascript;charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/gtm.js?id=GTM-KT766LL&gtm_auth=uuvqnQoHlKT8tB27S1PHnA&gtm_preview=env-2&gtm_cookies_win=x&is_td=1&v=3&t=t&pid=1860640730&gtm=45He6c41v810631348za200zd810631348xf1&seq=1&exp=115616985~115938465~115938469~120385423~121049589~124324574~124324582~124689245&dl=www.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&tdp=GTM-KT766LL;10631348;0;0;0&frm=0&rtg=10631348&slo=25&hlo=4&lst=2&bt=0&ct=3&mde=AW-826952744;0_1~G-5PZXNRGXLY;0_1&z=0",
+    "status": 204,
+    "tipo": "text/plain",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-5PZXNRGXLY&cx=c&gtm=4e6c41",
+    "status": 200,
+    "tipo": "application/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/gtag/js?id=AW-966265417&cx=c&gtm=4e6c41",
+    "status": 200,
+    "tipo": "application/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/gtag/js?id=AW-826952744&cx=c&gtm=4e6c41",
+    "status": 200,
+    "tipo": "application/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/td?id=GTM-KT766LL&v=3&t=t&pid=1860640730&gtm=45He6c41v810631348za200zd810631348xf1&seq=1&exp=115616985~115938465~115938469~120385423~121049589~124324574~124324582~124689245&dl=www.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&tdp=GTM-KT766LL;10631348;0;0;0&frm=0&rtg=10631348&slo=25&hlo=4&lst=2&bt=0&ct=3&mde=AW-826952744;0_1~G-5PZXNRGXLY;0_1&z=0",
+    "status": 204,
+    "tipo": "text/plain",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-I5KYZ7GY.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-IQC5NKFD.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&ae=g&auid=1365307604.1796682905&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&en=page_view&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&scrsrc=www.googletagmanager.com&rnd=2072807100.1796682905&navt=n&npa=0&ep.ads_data_redaction=0&gtm=45He6c41v810631348za200zd810631348xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938465~115938469~120385423~121049589~123322201~124324574~124324582~124689245&tft=1796682905258&tfd=2790&fmt=8",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "POST",
+    "url": "https://ad.doubleclick.net/ccm/s/collect?auid=1365307604.1796682905&gtm=45He6c41v810631348za200zd810631348xeaxf1&fmt=8",
+    "status": 204,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-DHTTSFQ3.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-QULXTRD7.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-RT3HERQL.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://connect.facebook.net/signals/config/446131780437120?v=2.9.444&r=stable&domain=www.rededorsaoluiz.com.br&hme=520755091a26c01ca1286305fa9b29af6c497bb0eb26570c772d7916674b2633&ex_mb=________________________________4AAAgAAAOQAAGAIAAHAAAAAAAAeAAoABBIA",
+    "status": 200,
+    "tipo": "application/x-javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://script.crazyegg.com/pages/scripts/0118/9273.js",
+    "status": 200,
+    "tipo": "text/javascript",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.privacytools.com.br/public_api/banner/pop/jllr615131.html?t=1&m=0&c=1,782,999,658,380",
+    "status": 200,
+    "tipo": "text/plain;charset=UTF-8",
+    "recurso": "xhr",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "<style type=\"text/css\">\n    #ov_z349840300 {\n        display:none;\n        position: fixed;\n        left: 0px;\n        top: 0px;\n        width: 100%;\n        height: 100%;\n        text-align: center;\n        z-index: 99999999;\n        background-color:#000A;\n    }\n    #dp-preferences {\n        position: fixed;\n        margin-left: calc(50vw - 400px);\n        margin-top: calc(50vh - 310px);\n        min-width: 500px;\n        max-width: 800px;\n        max-height: 600px;\n        color: #26264A;\n        font-family: Arial, Helvetica, sans-serif;\n        font-size: 14px;\n        background-color: #FFFFFF;\n        box-sizing: initial !important;\n        -webkit-box-sizing: border-box;box-sizing: border-box;-webkit-font-smoothing: antialiased;\n    }\n\n    #dp-preferences::after,\n    #dp-preferences::before,\n    #dp-preferences *,\n    #dp-preferences *::after,\n    #dp-preferences *::before {\n        box-sizing: initial !important;\n    }\n\n    .dp-preferences-topbar {\n        width: 100%;\n        height: 100px;\n        text-align: left;\n        display: flex;\n        border-bottom: 2px solid #26264A;\n        line-height: initial !important;\n    }\n\n    .dp-topbar-logo {\n        display:flex;\n        margin: 20px 20px 0px 20px;\n        min-width: 138px;\n        max-width: 250px;\n        max-height:85px;\n    }\n@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {\n .dp-topbar-logo {\n        display:block;\n        margin-top:43px;\n    }\n}\n\n    .dp-topbar-logo img {\n        max-width: 100%;\n        max-height: 100%;\n        object-fit: contain;\n    }\n\n    .dp-topbar-tabs {\n        width: 100%;\n        text-align: center;\n    }\n\n    .dp-topbar-title-container {\n        display: flex;\n        width: 100%;\n        height: 76px;\n    }\n\n    .dp-topbar-close-container {\n        padding: 8px;\n    }\n\n    .dp-topbar-title {\n        font-size: 1.5em;\n        font-weight: bold;\n        text-align: center;\n        width: 100%;\n        margin-top: 20px;\n    }\n\n    .dp-tabs {\n        width: 100%;\n        height: 24px;\n        display: flex;\n    }\n\n    .dp-tab-item {\n        border-radius: 8px 8px 0px 0px;\n        background-color: #E0E0E0;\n        margin-right: 2px;\n        width: 100%;\n        padding-top: 5px;\n    }\n\n    .dp-selected-tab {\n        background-color: #FFF;\n        border: 1px solid #26264A;\n        height: 18px;\n    }\n\n    .dp-tab-item div {\n        text-align: center;\n        font-size: 0.8em;\n        font-weight: bolder;\n    }\n\n    #dp-preferences-body {\n        display: flex;\n        min-width: 800px;\n    }\n\n    .dp-menu {\n        min-width: 200px;\n        min-height: 350px;\n        padding-top: 5px;\n        padding-left: 20px;\n    }\n\n    .dp-menu-item {\n        margin: 3px 0px;\n        vertical-align: middle;\n        background-color: #E0E0E0;\n        font-weight: bold;\n        display: block;\n        padding-left: 5px;\n    }\n\n    .dp-menu-item div {\n        padding: 10px 5px;\n    }\n\n    .dp-selected-menu div {\n        background-color: #fff;\n    }\n\n    .dp-content {\n        width: 100%;\n        min-height: 200px;\n        padding: 25px 10px 10px 40px;\n        text-align: left;\n        font-size: 0.8em;\n        overflow:auto;\n    }\n\n    .dp-cookie-group-description {\n        margin-bottom: 15px;\n        padding-right: 25px;\n    }\n\n    .dp-tab-content {\n        overflow: auto;\n        max-height: 290px;\n    }\n\n    .dp-cookie-content {\n        border-bottom: 1px solid #E8E7E7;\n        overflow: auto;\n        max-height: 230px;\n        padding-right: 25px;\n        margin-bottom: 30px;\n    }\n\n    .dp-group-cookie-action {\n        display: flex;\n        height: 30px;\n        margin-bottom: 15px;\n    }\n\n    .dp-group-cookie-action .action-title {\n        font-weight: bold;\n        width: 100%;\n        padding-top: 12px;\n        font-size: 1.1em;\n    }\n\n    .dp-cookie-list {\n        font-size: 1em;\n    }\n\n    .dp-cookie-list .cookie-description {\n        font-size: 0.8em;\n    }\n\n    .dp-cookie-action {\n        display: flex;\n        height: 22px;\n        margin-bottom: 10px;\n        border-top: 1px solid #E8E7E7;\n        padding-top: 15px;\n    }\n\n    .dp-cookie-action .cookie-name {\n        display: flex;\n        flex: 1;\n    }\n\n    .dp-cookie-action .dp-switch {\n        width: 62px;\n    }\n\n    #dp-preferences-footer {\n        /* height: 60px; */\n        background-color: #E8E7E7;\n        display: flex;\n        vertical-align: middle;\n        font-size: 0.8em;\n    }\n\n    #dp-preferences-footer .developed-by {\n        width: 100%;\n        text-align: left;\n        padding: 18px;\n    }\n\n    #dp-preferences a {\n        text-decoration: none;\n        color: #26264A\n    }\n\n    #dp-preferences-footer .developed-by a {\n        font-weight: bold;\n    }\n\n    #dp-preferences-footer .policies {\n        text-align: left;\n        padding: 12px;\n        font-size: 1.2em;\n        font-family: \"Courier new\", sans-serif;\n        width:100%;\n    }\n\n    #dp-preferences-footer .policies a {\n        font-size: 0.8em;\n        font-family: Arial, Helvetica, sans-serif;\n    }\n\n    #dp-preferences-footer .save.accept-all button {\n        margin-right: 8px;\n    }\n\n    #dp-preferences-footer .save button {\n        border: none;\n        background-color: #2F98E9;\n        color: #fff;\n        padding: 8px 25px;\n        border-radius: 10px;\n        margin-top: 8px;\n        margin-right: 45px;\n        cursor: pointer;\n        font-size: 1rem !important;\n        word-break: normal;\n        min-width: max-content;\n    }\n\n    .dp-close-button {\n        width: 100%;\n    }\n\n    .dp-group-cookie-action .dp-switch {\n        width: 65px;\n        height: 25px;\n    }\n\n    .dp-group-cookie-action .dp-slider {\n        height: 30px;\n        max-width: 64px;\n        min-width: 64px;\n    }\n\n    .dp-group-cookie-action .dp-slider.round {\n        border-radius: 12px !important;\n    }\n\n    .dp-group-cookie-action .dp-slider.round:before {\n        height: 20px;\n        width: 20px;\n        margin-top: 3px;\n    }\n\n    .dp-switch {\n    "
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/measurement/conversion?random=1796682905407&cv=11&tid=G-5PZXNRGXLY&fst=1796682905407&fmt=8&en=session_start&gtm=45je6c41v873232312z8810631348za20gzb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385422~123322201~123785234~124324574~124324582~124334915~124689245&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&gacid=1529518730.1796682905&hn=www.googleadservices.com&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&rcb=16",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-SK3Y7PLQ.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-WLAXUZMR.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-QACCU4EC.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-CIUXNCSU.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-HGW4G6J2.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-5PZXNRGXLY&gtm=45je6c41v873232312z8810631348za20gzb810631348zd810631348xf1&_p=1796682904958&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAAAGAC&_prs=ok&cid=1529518730.1796682905&frm=0&ir=1&pscdl=noapi&rcb=16&sr=1366x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=pt-br&gaf=2&_s=1&tag_exp=115938465~115938468~120213116~120385422~123322201~123785234~124324574~124324582~124334915~124689245&sid=1796682905&sct=1&seg=0&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&en=page_view&_fv=1&_nsi=1&_ss=2&tfd=2954",
+    "status": 204,
+    "tipo": "text/plain",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "POST",
+    "url": "https://stats.g.doubleclick.net/g/collect?v=2&tid=G-5PZXNRGXLY&cid=1529518730.1796682905&gtm=45je6c41v873232312z8810631348za20gzb810631348zd810631348xf1&rcb=16&aip=1&dma=0&gcd=13l3l3l3l1l1&npa=0&frm=0&tag_exp=115938465~115938468~120213116~120385422~123322201~123785234~124324574~124324582~124334915~124689245",
+    "status": 204,
+    "tipo": "text/plain",
+    "recurso": "ping",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/966265417/?random=1796682905536&cv=11&fst=1796682905536&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c41v897242739za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~123785234~124324574~124324582~124334915&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=0&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+    "status": 200,
+    "tipo": "text/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=0&auid=1365307604.1796682905&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&tid=AW-966265417&en=page_view&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&scrsrc=www.googletagmanager.com&rnd=2072807100.1796682905&navt=n&npa=0&gtm=45be6c41v897242739za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~123785234~124324574~124324582~124334915&tft=1796682905558&tfd=3090&tids=AW-966265417&fmt=8",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/rmkt/collect/966265417/?random=1796682905536&cv=11&fst=1796682905536&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c41v897242739za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~123785234~124324574~124324582~124334915&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=0&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-52T3W6GN.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/826952744/?random=1796682905606&cv=11&fst=1796682905606&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c41v9240769793za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120213116~120385422~123322201~123785232~124324574~124324582~124706729~124706737&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=1&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+    "status": 200,
+    "tipo": "text/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.googletagmanager.com/gtag/destination?id=AW-475753264&cx=c&gtm=4e6c41",
+    "status": 200,
+    "tipo": "application/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/rmkt/collect/826952744/?random=1796682905606&cv=11&fst=1796682905606&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c41v9240769793za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120213116~120385422~123322201~123785232~124324574~124324582~124706729~124706737&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=1&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&data=event%3Dgtag.config&ept=68&gcp=5",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.google.com/pagead/1p-user-list/966265417/?random=1796682905536&cv=11&fst=1796680800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c41v897242739za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~123785234~124324574~124324582~124334915&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=0&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS1AEAogo4daxeEtGT_XWLDa8dLPYOVInXUYcFTBIvXh433XwKvU_llABtSZRdLjdfD1TnhL6BvIuE-QskIOOOrAAS-0Dq3PuzwnzNytDa6e_AQhwouu7SKoDiR257Wl7UIP3nG5Sk45hlswoxuqcbXsmHnIJMEd1cIKGIAKzuqZDeCSwfcX_DrvZpvCeZJ5ddV_ruwehSdSLqf7hQ2mLTK5WOEFCEmOehTY2BJLYlLJ8hUSUmyi7UkjrDwm0QJkPxYjSGqe8InEAQLOAwcvwWtfj9CL6YPQ&random=3061312078&rmt_tld=0&ipr=y",
+    "status": 200,
+    "tipo": "image/gif",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.google.com/pagead/1p-user-list/826952744/?random=1796682905606&cv=11&fst=1796680800000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c41v9240769793za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120213116~120385422~123322201~123785232~124324574~124324582~124706729~124706737&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=1&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS4gEAogo4dQ0hvI1xn993I_O82CvbCFFjh4aNGev9antYwPZk75sLaaEWQOBWjtgb3bjm1UK-CNpRnqynvdAnNK_QT-3pyDaCTch9bsaf5RJM_tuVmgi-uZBxYRmnSdI1CzytP2z9_fZz7Qf9aCadYu7qsL5LGIuvENASxzXIALMF6UjkmhtKB6-Y8PxrwZnFBR9_wGl104dKemG5SYiFRrboew0ZmLGixZyhSmMCsBVrukTPFi4R1Y_q9px0VoTa_AnOwARvngCoAJfX4qiIj4KRICT8ayyNVteBkS-1n8j9wqPb&random=575053978&rmt_tld=0&ipr=y",
+    "status": 200,
+    "tipo": "image/gif",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-O7NUP3UK.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-YF2FNN7O.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-C2ZFP3S7.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-A5I42C4C.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://script.crazyegg.com/pages/data-scripts/0118/9273/site/www.rededorsaoluiz.com.br.json?t=1",
+    "status": 200,
+    "tipo": "application/json",
+    "recurso": "xhr",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "{\"uid\":1189273,\"dkey\":\"0d6645417147648144f79baaa64373b8\",\"updated_at\":1796681243,\"version\":\"11.5.576\",\"site_data_url_template\":\"https://script.crazyegg.com/pages/data-scripts/0118/9273/site/SITENAME.json\",\"site_sampling_url_template\":\"https://script.crazyegg.com/pages/data-scripts/0118/9273/sampling/SITENAME.json\",\"status_data_url\":\"https://script.crazyegg.com/pages/data-scripts/0118/9273/status.json\",\"hud\":{\"host\":\"https://hud.crazyegg.com\",\"script_url\":\"https://script.crazyegg.com/scripts/hud\",\"core_api_auth_key\":\"82fee0e6a35b13b9d79b572d9e87b5e25377e772ebe8bb0c644a80007e8ab2e6\",\"launch_origins\":[\"https://core.crazyegg.com\",\"https://api.crazyegg.com\"]},\"survey_preview_dest\":\"https://api.crazyegg.com/surveys/preview\",\"survey_launch_origins\":[\"https://app.crazyegg.com\",\"https://core.crazyegg.com\"],\"addon_preview_dest\":\"https://api.crazyegg.com/surveys/preview\",\"addon_launch_origins\":[\"https://app.crazyegg.com\",\"https://core.crazyegg.com\"],\"ce_app_url\":\"https://app.crazyegg.com\",\"ports_api_url\":\"https://api.crazyegg.com\",\"flow_preview_url\":\"https://api.crazyegg.com/abtests/preview\",\"clock_url\":\"https://tracking.crazyegg.com/clock\",\"common_script_url\":\"https://script.crazyegg.com/pages/versioned/common-scripts/fa28f09c95d78edf3907ccf807f31c79.js\",\"port_script_url\":\"https://script.crazyegg.com/pages/versioned/port-scripts/7dc6c8b1a8d50a9cecda4b0b8c2d7527.js\",\"status\":\"ok\",\"counters_dest\":\"https://tracking.crazyegg.com/metrics\",\"data_url\":\"https://script.crazyegg.com/pages/data-scripts/0118/9273/site/www.rededorsaoluiz.com.br.json\",\"sampling_data_url\":\"https://script.crazyegg.com/pages/data-scripts/0118/9273/sampling/www.rededorsaoluiz.com.br.json\",\"tracking_script_url\":\"https://script.crazyegg.com/pages/versioned/tracking-scripts/ba476b7f67823d413f3b514a5d8344a8.js\",\"trackingpagestate_script_url\":\"https://script.crazyegg.com/pages/versioned/trackingpagestate-scripts/a412465bb03a756d3e285204512ab089.js\",\"thirdparty_script_url\":\"https://script.crazyegg.com/pages/versioned/thirdparty-scripts/6fe5101ffa32e66e4debad675c8eea66.js\",\"remote_script_url\":\"https://script.crazyegg.com/pages/versioned/remote-scripts/81d1701dbc9e7f7bf421387273c9c389.js\",\"remote_host_url\":\"https://script.crazyegg.com/pages/remote-host.html?common=https%3A%2F%2Fscript.crazyegg.com%2Fpages%2Fversioned%2Fcommon-scripts%2Ffa28f09c95d78edf3907ccf807f31c79.js&thirdparty=https%3A%2F%2Fscript.crazyegg.com%2Fpages%2Fversioned%2Fthirdparty-scripts%2F6fe5101ffa32e66e4debad675c8eea66.js&remote=https%3A%2F%2Fscript.crazyegg.com%2Fpages%2Fversioned%2Fremote-scripts%2F81d1701dbc9e7f7bf421387273c9c389.js\",\"sites\":\"%8&4!}%|%]!}$<$5$3$6$7$2$2$,!}&%%?&$%^!}$<!}&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*!}$,!}%[&&&&%~%|%^${&&&$%?%|&%!}$<!}&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*!}$,!}&+%^&+&+%|&&&%%.%^%[&&&*%]%|&%%`!}$<&,&*&-%^$,!}&0%^%@$^&%%?&!&2&,%|%[&+!}$<&,&*&-%^$,!}&+%^&,&,%|&%%`&+!}$<&4!}%|%`&%&&&*%^${&%&,!}$<%_%?&!&+%^$,!}%?&-&,&&%$%]%^&%&,%|%_&2!}$<&,&*&-%^$,!}&-&+%^%0%^%[&-&*%^$`&&&&%~%|%^&+!}$<%_%?&!&+%^$,!}%@&!&&%[%~%$&(%(%|&+&,!}$<&%&-&!&!$,!}%]%^%_%?&-&!&,$`&-&*&*%^&%%[&2!}$<&%&-&!&!$,!}%^&1&(&!%|%[%|&,$^%`%^&%&,!}$<%_%?&!&+%^&6$,!}&*%^%[&&&*%]%|&%%`%0%^&,&,%|&%%`&+!}$<&4!}&(%?%`%^%1%?&*%`%^&,%|&%%`$|&%%?%@&!%^%]!}$<&,&*&-%^$,!}&(%?%`%^%1%?&*%`%^&,%|&%%`%2&*&!&+!}$<%8!}%{&,&,&(&+$<$0$0&0&0&0$.&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*$0&(%?%[%|%^&%&,%^$0%[%{%^%[%~%|&%$-%]%|%`%|&,%?&!$0$*!}$,!}%{&,&,&(&+$<$0$0&0&0&0$.&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*$0&(%?%[%|%^&%&,%^$0&(&*%^%[%{%^%[%~%|&%$-%]%|%`%|&,%?&!$0$*!}$,!}%{&,&,&(&+$<$0$0&0&0&0$.&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*$0&(%?%[%|%^&%&,%^$0&(&*%^$-%[%{%^%[%~%|&%$-%]%|%`%|&,%?&!$0$*!}%;$,!}&*&-&!%^&+!}$<%8&4!}&&!}$<!}$*!}$,!}&-!}$<!}%{&,&,&(&+$<$0$0&0&0&0$.&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*$0&(%?%[%|%^&%&,%^$0%[%{%^%[%~%|&%$-%]%|%`%|&,%?&!$0$*!}&6$,&4!}&-!}$<!}%{&,&,&(&+$<$0$0&0&0&0$.&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*$0&(%?%[%|%^&%&,%^$0&(&*%^%[%{%^%[%~%|&%$-%]%|%`%|&,%?&!$0$*!}$,!}&&!}$<!}$*!}&6$,&4!}&-!}$<!}%{&,&,&(&+$<$0$0&0&0&0$.&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*$0&(%?%[%|%^&%&,%^$0&(&*%^$-%[%{%^%[%~%|&%$-%]%|%`%|&,%?&!$0$*!}$,!}&&!}$<!}$*!}&6%;$,!}&$%?&+%~$|&!%^&$%^&%&,&+!}$<!}%8%;!}$,!}&+%?&$&(&!%|&%%`%0&,&*%?&,%^%`&2!}$<!}&-&%%|%_&&&*&$!}$,!}&+%?&$&(&!%|&%%`%*&-&$%.%^%[&&&*%]%|&%%`&+!}$<&%&-&!&!$,!}&+%?&$&(&!%|&%%`%0&,%?&*&,${%?&,%^!}$<&%&-&!&!$,!}&+%?&$&(&!%|&%%`%0&,%?&*&,${%?&,%^%2&%%|&1!}$<&%&-&!&!$,!}&+%?&$&(&!%|&%%`$|&%%]${%?&,%^!}$<&%&-&!&!$,!}&+%?&$&(&!%|&%%`$|&%%]${%?&,%^%2&%%|&1!}$<&%&-&!&!$,!}&+%?&$&(&!%|&%%`%2&(%]%?&,%^%]$^&,!}$<&%&-&!&!$,!}%^&%%]%0%^&+&+%|&&&%%+&%$_&!&&%[%~%^%]%2&*&!!}$<%_%?&!&+%^$,!}%@&!&&%[%~%^%]%2&*&!&+!}$<%8%;$,!}%@&!&&%[%~%^%]%.&-&!%^&+!}$<%8%;$,!}&(&*%^$`%?%[%{%^%$&$%?%`%^&+!}$<%_%?&!&+%^$,!}&*%^%[&&&*%]%$%_&*%?&$%^&+!}$<%_%?&!&+%^$,!}%{%|%]%^%$%_&*%?&$%^&+!}$<%_%?&!&+%^$,!}&+%?&$&(&!%|&%%`$`&&&$&(&!%^&,%^%]$^&,!}$<$2$8$5$6$;$8$5$6$7$1&6$,!}&0%^%@%=%?&%%?&!&2&,%|%[&+%=&*%?&,%|&&!}$<$2$8$4$,!}&*%^%[&&&*%]%|&%%`%=&*%?&,%|&&!}$<$1$,!}%]&2&%%?&$%|%[$~&&%?&!&+!}$<&,&*&-%^$,!}&(&-%@&!%|%[%1&*%?%[%~%|&%%`$^&(%|!}$<&,&*&-%^&6%;\",\"segments\":[{\"id\":\"0357f392-94fd-4dc0-9565-e287c0e2290b\",\"definition\":{\"version\":1,\"operator\":\"and\",\"conditions\":[{\"value\":[\"phone\",\"tablet\"],\"criteria\":\"device\",\"comparison\":\"any\"}]},\"resources\":[{\"resource_id\":\"bbaaab0b-55d8-4a52-9bf7-6acd639a79de\",\"resource_type\":\"survey\"}]},{\"id\":\"04950e1e-e18e-45d6-9500-1ec61fd27eb8\",\"definition\":{\"version\":1,\"operator\":\"and\",\"conditions\":[{\"value\":[\"desktop\",\"phone\"],\"criteria\":\"device\",\"comparison\":\"any\"}]},\"resources\":[{\"resource_id\":\"60604b9c-601b-4e6b-812f-d9a060dbb58a\",\"resource_type\":\"survey\"}]},{\"id\":\"059f464f-8187-48aa-b256-56fe26db8c88\",\"definition\":{\"version\":1,\"operator\":\"and\",\"conditions\":[{\"value\":[\"phone\",\"tablet\"],\"criteria\":\"device\",\"comparison\":\"any\"}]},\"resources\":[{\"resource_id\":\"3fec1bca-2373-432b-867e-a6a83718d1ab\",\"resource_type\":\"survey\"}]},{\"id\":\"1aba4387-dc65-42de-9c25-2f928a0ee833\",\"definition\":{\"version\":1,\"operato"
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/ccm/collect?rcb=1&frm=0&apvc=0&auid=1365307604.1796682905&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&tid=AW-826952744&en=page_view&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&scrsrc=www.googletagmanager.com&rnd=2072807100.1796682905&navt=n&npa=0&gtm=45be6c41v9240769793za20ozb810631348zd810631348xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938468~120213116~120385422~123322201~123785232~124324574~124324582~124706729~124706737&tft=1796682905627&tfd=3159&tids=AW-826952744&fmt=8",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=0&ae=g&auid=1365307604.1796682905&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&tid=AW-475753264&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&scrsrc=www.googletagmanager.com&rnd=2072807100.1796682905&navt=n&npa=0&_tu=CA&gtm=45be6c41v9192475033z8810631348za20gzb810631348zd810631348xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~124324574~124324582~124334914&tft=1796682905741&tfd=3273&tids=AW-475753264&fmt=8",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.google.com/rmkt/collect/475753264/?random=1796682905730&cv=11&fst=1796682905730&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6c41v9192475033z8810631348za20gzb810631348zd810631348xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~124324574~124324582~124334914&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=14&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&_tu=CA&ept=68&gcp=5",
+    "status": 200,
+    "tipo": "",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/475753264/?random=1796682905730&cv=11&fst=1796682905730&bg=ffffff&guid=ON&async=1&gtm=45be6c41v9192475033z8810631348za20gzb810631348zd810631348xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~124324574~124324582~124334914&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=14&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&_tu=CA&ept=9&rfmt=3&fmt=4",
+    "status": 200,
+    "tipo": "text/javascript; charset=UTF-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://script.crazyegg.com/pages/versioned/common-scripts/fa28f09c95d78edf3907ccf807f31c79.js",
+    "status": 200,
+    "tipo": "text/javascript",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.facebook.com/tr/?id=446131780437120&ev=PageView&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br&rl=&if=false&ts=1796682905646&iw=false&sw=1366&sh=900&v=2.9.444&r=stable&ec=0&o=77852&aems=0%3B0&fbp=fb.2.1796682905642.353847377844913175&pm=1&hrl=497533&ler=empty&plt=2504.0999999999767&ups[pv]=%7B%7D&ups[rpv]=%7B%7D&it=1796682905307&coo=false&cs_cc=1&cas=28661966950157462%2C7564286386968839%2C5726565874121921%2C5303349103120214%2C5682410391809717&dlc=1&expv2[0]=pl1&expv2[1]=el2&expv2[2]=bc1&expv2[3]=ra0&expv2[4]=rp0&expv2[5]=ct3&expv2[6]=hf0&expv2[7]=mt0&expv2[8]=ot1&expv2[9]=hv1&expv2[10]=rh0&expv2[11]=ah0&expv2[12]=nv1&expv2[13]=oq0&rqm=GET",
+    "status": 200,
+    "tipo": "text/plain",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.google.com/pagead/1p-user-list/475753264/?random=1796682905730&cv=11&fst=1796680800000&bg=ffffff&guid=ON&async=1&gtm=45be6c41v9192475033z8810631348za20gzb810631348zd810631348xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~120213116~120385423~123322201~124324574~124324582~124334914&u_w=1366&u_h=900&url=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&rcb=14&frm=0&tiba=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=1365307604.1796682905&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uamb=0&uam=&uap=Windows&uapv=10.0&uaw=0&_tu=CA&ept=9&rfmt=3&fmt=3&is_vtc=1&cid=CAQS4gEAogo4dXDbxgdLld14UGjOl72aVRkBJEhOe4uqwQn0q66qe8yAUVm-t_8p-g7mvPxfpc6em0V_ZF_GhQFZRfrl4BeINyYvezfuxhk0msk44xXE_Usf5K_6s8uvHQqTo2yiO1KRLdocYjJvQXsay2MNreJz4vMOgut_gqno5ftQb9c7FTrzCAErgf8XcEaMApfCGi80_aduOO-dvXTdRYfgbnkVv1E8nEhgb51ubeADKRRv0Ej3OKKvhR0cEWJv7g0X8uBYt4ZGqqTgnN2TJKE9ET0-8bHGaJ1BCPcDCFkhAdX1&random=1188381536&rmt_tld=0&ipr=y",
+    "status": 200,
+    "tipo": "image/gif",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://connect.facebook.net/signals/config/794486174450209?v=2.9.444&r=stable&domain=www.rededorsaoluiz.com.br&hme=520755091a26c01ca1286305fa9b29af6c497bb0eb26570c772d7916674b2633&ex_mb=________________________________4AAMgH_9-YAAGCILSHEAAAAAAAeD-4ABBP__IA",
+    "status": 200,
+    "tipo": "application/x-javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://script.crazyegg.com/pages/data-scripts/0118/9273/sampling/www.rededorsaoluiz.com.br.json?t=1",
+    "status": 200,
+    "tipo": "application/json",
+    "recurso": "xhr",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "{\"version\":\"11.5.576\",\"sites_sampling\":\"%8&4!}%|%]!}$<$5$3$6$7$2$2$,!}&%%?&$%^!}$<!}&*%^%]%^%]&&&*&+%?&&&!&-%|&3$.%[&&&$$.%@&*!}$,!}&0%^%@%=%?&%%?&!&2&,%|%[&+%=&*%?&,%|&&!}$<$2$8$4$,!}&*%^%[&&&*%]%|&%%`%=&*%?&,%|&&!}$<$1&6%;\"}"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-BGS5ZFFR.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-Q6UPNFRW.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-SWC2YZYL.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-4IPGARXG.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-YS7RWYMK.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.facebook.com/tr/?id=794486174450209&ev=PageView&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br&rl=&if=false&ts=1796682905840&iw=false&sw=1366&sh=900&v=2.9.444&r=stable&ec=0&o=77852&aems=0%3B0&fbp=fb.2.1796682905642.353847377844913175&pm=1&hrl=70edce&ler=empty&plt=2504.0999999999767&ups[pv]=%7B%7D&ups[rpv]=%7B%7D&it=1796682905307&coo=false&cs_cc=1&cas=28661966950157462%2C8315395541897127%2C8562344197167107%2C7886078128127904%2C7564286386968839&dlc=1&expv2[0]=pl1&expv2[1]=el2&expv2[2]=bc1&expv2[3]=ra0&expv2[4]=rp0&expv2[5]=ct3&expv2[6]=hf0&expv2[7]=ot1&expv2[8]=hv1&expv2[9]=rh0&expv2[10]=ah0&expv2[11]=nv1&expv2[12]=oq0&rqm=GET",
+    "status": 200,
+    "tipo": "text/plain",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.privacytools.com.br/public_api/banner/pop/jllr615131.html?t=1&m=0&c=1,782,999,658,380",
+    "status": 200,
+    "tipo": "text/plain;charset=UTF-8",
+    "recurso": "xhr",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "<style type=\"text/css\">\n    #ov_z349840300 {\n        display:none;\n        position: fixed;\n        left: 0px;\n        top: 0px;\n        width: 100%;\n        height: 100%;\n        text-align: center;\n        z-index: 99999999;\n        background-color:#000A;\n    }\n    #dp-preferences {\n        position: fixed;\n        margin-left: calc(50vw - 400px);\n        margin-top: calc(50vh - 310px);\n        min-width: 500px;\n        max-width: 800px;\n        max-height: 600px;\n        color: #26264A;\n        font-family: Arial, Helvetica, sans-serif;\n        font-size: 14px;\n        background-color: #FFFFFF;\n        box-sizing: initial !important;\n        -webkit-box-sizing: border-box;box-sizing: border-box;-webkit-font-smoothing: antialiased;\n    }\n\n    #dp-preferences::after,\n    #dp-preferences::before,\n    #dp-preferences *,\n    #dp-preferences *::after,\n    #dp-preferences *::before {\n        box-sizing: initial !important;\n    }\n\n    .dp-preferences-topbar {\n        width: 100%;\n        height: 100px;\n        text-align: left;\n        display: flex;\n        border-bottom: 2px solid #26264A;\n        line-height: initial !important;\n    }\n\n    .dp-topbar-logo {\n        display:flex;\n        margin: 20px 20px 0px 20px;\n        min-width: 138px;\n        max-width: 250px;\n        max-height:85px;\n    }\n@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {\n .dp-topbar-logo {\n        display:block;\n        margin-top:43px;\n    }\n}\n\n    .dp-topbar-logo img {\n        max-width: 100%;\n        max-height: 100%;\n        object-fit: contain;\n    }\n\n    .dp-topbar-tabs {\n        width: 100%;\n        text-align: center;\n    }\n\n    .dp-topbar-title-container {\n        display: flex;\n        width: 100%;\n        height: 76px;\n    }\n\n    .dp-topbar-close-container {\n        padding: 8px;\n    }\n\n    .dp-topbar-title {\n        font-size: 1.5em;\n        font-weight: bold;\n        text-align: center;\n        width: 100%;\n        margin-top: 20px;\n    }\n\n    .dp-tabs {\n        width: 100%;\n        height: 24px;\n        display: flex;\n    }\n\n    .dp-tab-item {\n        border-radius: 8px 8px 0px 0px;\n        background-color: #E0E0E0;\n        margin-right: 2px;\n        width: 100%;\n        padding-top: 5px;\n    }\n\n    .dp-selected-tab {\n        background-color: #FFF;\n        border: 1px solid #26264A;\n        height: 18px;\n    }\n\n    .dp-tab-item div {\n        text-align: center;\n        font-size: 0.8em;\n        font-weight: bolder;\n    }\n\n    #dp-preferences-body {\n        display: flex;\n        min-width: 800px;\n    }\n\n    .dp-menu {\n        min-width: 200px;\n        min-height: 350px;\n        padding-top: 5px;\n        padding-left: 20px;\n    }\n\n    .dp-menu-item {\n        margin: 3px 0px;\n        vertical-align: middle;\n        background-color: #E0E0E0;\n        font-weight: bold;\n        display: block;\n        padding-left: 5px;\n    }\n\n    .dp-menu-item div {\n        padding: 10px 5px;\n    }\n\n    .dp-selected-menu div {\n        background-color: #fff;\n    }\n\n    .dp-content {\n        width: 100%;\n        min-height: 200px;\n        padding: 25px 10px 10px 40px;\n        text-align: left;\n        font-size: 0.8em;\n        overflow:auto;\n    }\n\n    .dp-cookie-group-description {\n        margin-bottom: 15px;\n        padding-right: 25px;\n    }\n\n    .dp-tab-content {\n        overflow: auto;\n        max-height: 290px;\n    }\n\n    .dp-cookie-content {\n        border-bottom: 1px solid #E8E7E7;\n        overflow: auto;\n        max-height: 230px;\n        padding-right: 25px;\n        margin-bottom: 30px;\n    }\n\n    .dp-group-cookie-action {\n        display: flex;\n        height: 30px;\n        margin-bottom: 15px;\n    }\n\n    .dp-group-cookie-action .action-title {\n        font-weight: bold;\n        width: 100%;\n        padding-top: 12px;\n        font-size: 1.1em;\n    }\n\n    .dp-cookie-list {\n        font-size: 1em;\n    }\n\n    .dp-cookie-list .cookie-description {\n        font-size: 0.8em;\n    }\n\n    .dp-cookie-action {\n        display: flex;\n        height: 22px;\n        margin-bottom: 10px;\n        border-top: 1px solid #E8E7E7;\n        padding-top: 15px;\n    }\n\n    .dp-cookie-action .cookie-name {\n        display: flex;\n        flex: 1;\n    }\n\n    .dp-cookie-action .dp-switch {\n        width: 62px;\n    }\n\n    #dp-preferences-footer {\n        /* height: 60px; */\n        background-color: #E8E7E7;\n        display: flex;\n        vertical-align: middle;\n        font-size: 0.8em;\n    }\n\n    #dp-preferences-footer .developed-by {\n        width: 100%;\n        text-align: left;\n        padding: 18px;\n    }\n\n    #dp-preferences a {\n        text-decoration: none;\n        color: #26264A\n    }\n\n    #dp-preferences-footer .developed-by a {\n        font-weight: bold;\n    }\n\n    #dp-preferences-footer .policies {\n        text-align: left;\n        padding: 12px;\n        font-size: 1.2em;\n        font-family: \"Courier new\", sans-serif;\n        width:100%;\n    }\n\n    #dp-preferences-footer .policies a {\n        font-size: 0.8em;\n        font-family: Arial, Helvetica, sans-serif;\n    }\n\n    #dp-preferences-footer .save.accept-all button {\n        margin-right: 8px;\n    }\n\n    #dp-preferences-footer .save button {\n        border: none;\n        background-color: #2F98E9;\n        color: #fff;\n        padding: 8px 25px;\n        border-radius: 10px;\n        margin-top: 8px;\n        margin-right: 45px;\n        cursor: pointer;\n        font-size: 1rem !important;\n        word-break: normal;\n        min-width: max-content;\n    }\n\n    .dp-close-button {\n        width: 100%;\n    }\n\n    .dp-group-cookie-action .dp-switch {\n        width: 65px;\n        height: 25px;\n    }\n\n    .dp-group-cookie-action .dp-slider {\n        height: 30px;\n        max-width: 64px;\n        min-width: 64px;\n    }\n\n    .dp-group-cookie-action .dp-slider.round {\n        border-radius: 12px !important;\n    }\n\n    .dp-group-cookie-action .dp-slider.round:before {\n        height: 20px;\n        width: 20px;\n        margin-top: 3px;\n    }\n\n    .dp-switch {\n    "
+  },
+  {
+    "metodo": "POST",
+    "url": "https://www.rededorsaoluiz.com.br/x-Ring-vpon-my-slable-powere-holy-said-our-seeme?d=www.rededorsaoluiz.com.br",
+    "status": 200,
+    "tipo": "application/json",
+    "recurso": "fetch",
+    "corpoPedido": "{\"solution\":{\"interrogation\":{\"p\":\"YmluMRDfAFAATgCbZhZudWJiYEVqTGAKcPpmv2BQbAtLcwAFAFgA2gx0AKkAxwBOjuUAbQBCANZov2ItbKJyFHLqYt9oUGROcJtgFkt1AGIARQBMDAoA+gC/AFCOCwBzAAUAWCOy6U3/1EdyxeEV4T+W2YLRw9kmPEpwLv/wI/icZJdgoU1lITAO86bC1p9ypTiES8cXYwG91/ftPy+mziOtcjeOjV+L5LIxzUyFZXKvpENNvF1m/C1D3gjuhgHfNyMlb1O5ICQq94gcC9Gt5BlcfsSJCo5lhq5u280WUlGhcCHR0ghX6DCZMhz9PBgo2s8kE1snJ+houpVMerQxTy0wKCDj8VM5ACMyw+rpLbDYISSrvrBrbscnm54whNxBZJyf6FXx5tkApAAAYSLQT5wYlzI5uKmgN5cisKC7JrWbsjGsqjoZtCgyoz22NaM9KbIslScnMxistJ67P4GNekVwA3lD9A5OGfeLYzaVy8AHhrJoPaCmqNU+oYJ7ZTPRlQ2ACkWM9oFYIEnzj+/HuX3/d9WdlMrXtc06qoYs8uCVkoOhDIyktAtdPFjHr9tRxCq88p38goXiINRFI9jDgUJ7kFG7dpuKI4+/i0hcsuqTq27VNo8xG88DsekUpKCk8GDZ6glx8iFuJ7TkuT8lag8bNi1uTfI6rHaVjznTU/HDfIYbxec0+hbSSgRLJXcedhLCWbNneIathmEX6CCaBcxEKK/WkesXPjg9DOCq1jTV8gaCjjr/QcNF8+DtHfcx46mOGCxoAtum9gzg8i6v63mdZaNv7dmVFbLjWiCwCIsOnL1F4jzI1yee3wWok0lwCtYvT9LF5jLFJegG4oKMJOExKNNfJm4KYCZHAOUCB9j9bkNFVaD2aXiIard8X7zEiW5qqlPCArQCaqPBWyNIOVwyeD64G51Beb6u7D4Cz37JWp9tW4SDWRAwLy0mE/9fBXJr9b+hgTFdpRHuXkFShscVfMBxyjjHjr7BOQpS5ICweMRdBzRYMfs3GMr3G28AzAeYOArPAbQQN7UKbI+TyemdCRfmlANvxNGdu5XirZ+zue+SKOgQYZykf8sLyb2TfgufxIHD/KLt9lf1ucme+sTPRQW07slsmNT/WQrN3EzgcawxvbMU5/6AIbvvydlODDilMb2uCBP3tVa5+xmpZBCOepeODFKIFk2NKBpj/Fdx7/FdOYksCqYqwPUb1lvZPFpAeHr5zkqXUyALoIZzXsg+9RrcCvHO442rLTEk32x9hkuBWxMghvJlTJJEwmflyVE6Ujx3kfhoJK60Ao4Nxd3Jd2nO3wScrNSt2QwdWkqAyV3W/S9+6hfVVB4SiI6yBFan2un+wVAIiCqhmD7QnitF0njMEh8EhRApbyvNSbSX2lXvQtx/B9oNiFk3+R76TADc5U56OnOGU8472eoa807dgh6zpBQfPOChI4gpJbSZG9hFpR/vQFVd/W230mmP6I1HGV48cGOdnPtnaYkM4XHgSRSRm0Hf9s3vWwuir4+E4lZji61lfIAhvSPeTBrXAYjtMrP1Yn/2Y7hNJF0jmxKF1T6OX9oqGsVvlai2Hz08lglqj2bzBBpLublbVPZbkYAcKRtQXSkdaapZJYbCZq0GkepR+rED96/+jILFBzBmKsghcx6nlH2sLP8jh5y4dPfqp9jG7/uJrbLsG2MbZDYhW/bEfIgVy6DlTDif4yb1nc64p2TJzrjdVA/D6Q5zhk70wJXoIQrM6GacpI3b4jBjkBGUPhqekiYFtDawkYOOfvVWFcPhdSxHSZfZ3FLRp6sqbvxulVOfkqXpaSvozn98IdCKWsadhulr2y2U1QpD62dGj4fsJx/lo/2dHyWs3AM/lFGBmWLulxERn0CcFlQDcq6AEAXg/P+pYuWjHM4FJtpbF/B9ukPSDAoXzX4lsey7z6LAzfiZjLTH2h2ExRIu7VxM3pLLUTPfkcnu9ffzy",
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo",
+      "accept-language": "pt-BR",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "accept": "application/json; charset=utf-8",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "amostra": "{\"token\":\"3:KW6+jJ5eq7CONIs5fM4XTg==:5nbL4L8sJ//wA+8oZZk8XgEMsiwsozVctwA3AyydOSd1Hc1WW1481ESmnylgrGyex6sp9rzD2TNUr/NvPJz3oulgCrzw/F1p6V6vrnSqyIK7ZCkQHGE3W+7nYrXigfORs1BiFasCC0ckaIZhjC0USt+snDC/snbY5/owpZbjngE=:BC9PJS5yKnQ3GtZnhhT2gz0LCpzKoHwjh5mnsLXHWmw=:sKnoF6XyW+buR0qgWkwcoOEdABHL3FkQgHoZw6lSTAu3iB67oFU36bEBBTaH8q1Ukks1Se1n87fMuXj73mafDcQW2rlRzet2FHk8mCHnAIq7zRga6oMQfgkUSaL2nzwSFBE7ALbE4KNj2bgIrGsW9JQUOGJH4GFW3IRM5y5gcZrwV0CyKEMXpz4RjIX2AnlCFc/YwatQPEpnDgVLGjCYKxNsyjxWsx3Ngghk/dyQvt8Dq1iOnfdEmkDgvE2U4BUJVFE7ojJTLF+MZbGkjsaqH/s1ApZuHTG8bYthj6wx7Oh0VJpiTdZyWjfuYYjKfBk/rt+1QdCb+KaUi5zk+uoLZkrnff0k078ZjRFopeeSCotgDUsW:\",\"renewInSec\":802,\"cookieDomain\":\".rededorsaoluiz.com.br\"}\n"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-VAYFTOMQ.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-44G3OSX5.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://www.rededorsaoluiz.com.br/v2/chunk-PKDNWKXU.js",
+    "status": 200,
+    "tipo": "text/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/v2/chunk-OJMVPFMR.js",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://api.rededor.com.br/algolia-search/search",
+    "status": 200,
+    "tipo": "application/json;charset=utf-8",
+    "recurso": "fetch",
+    "corpoPedido": "{\"type\":\"AlgoliaSingle\",\"options\":{\"indexName\":\"doctors-site-dataholic-prd\",\"query\":\"\",\"params\":{\"filters\":\"(councils.type: \\\"CRM\\\" OR councils.type: \\\"CRO\\\" OR councils.type: \\\"CRN\\\" OR councils.type: \\\"CRF\\\" OR councils.type: \\\"CREFITO\\\" OR councils.type: \\\"CRP\\\" OR councils.type: \\\"CRFA\\\") AND units.activeForSchedule: true AND (units.idBusinessProfile: 1 OR units.idBusinessProfile: 3 OR units.idBusinessProfile: 8 OR units.idBusinessProfile: 9 OR units.idBusinessProfile: 10) AND specialties.activeForSchedule: true AND (units.name: \\\"Salus Flamengo\\\") OR (units.idMotion: 2213)\",\"page\":0,\"hitsPerPage\":10,\"getRankingInfo\":true}}}",
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "accept-language": "pt-BR",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "client_id": "ab021c19-c95f-383d-8861-4eb09cc2e8b9",
+      "x-origin-application": "site-front-end",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "accept": "application/json, text/plain, */*",
+      "content-type": "application/json",
+      "x-origin-channel": "Search Microservice Javascript SDK"
+    },
+    "amostra": "{\"origin\":\"cache\",\"hits\":[{\"id\":2885,\"idMotion\":104971,\"name\":\"Alexandre Dreifus Zaluski\",\"gender\":\"M\",\"photo\":\"https://design-system.rededorlabs.com/fotos-medicos/2885.jpg\",\"councils\":[{\"number\":\"919900\",\"type\":\"CRM\",\"region\":\"RJ\",\"category\":\"MEDICINA\"}],\"rqes\":[{\"number\":32884,\"type\":\"Especialidade\",\"description\":\"Ortopedia e traumatologia\"}],\"units\":[{\"id\":57,\"idMotion\":2213,\"idBusinessProfile\":8,\"coverageType\":\"MOTION\",\"name\":\"Salus Flamengo\",\"cnpj\":\"72408214000102\",\"phone\":\"(21) 3850-5700\",\"address\":{\"city\":\"Rio de Janeiro\",\"complement\":\"11º Andar\",\"neighborhood\":\"Flamengo\",\"state\":\"RJ\",\"street\":\"Rua Dois de Dezembro, 38\",\"zipCode\":\"22220-040\"},\"sectors\":[{\"id\":13476,\"idMotion\":2269,\"name\":\"Centro Médico Copa D'Or- Unidade Salus Flamengo\",\"address\":{\"street\":\"Rua Dois de Dezembro\",\"complement\":\"11º Andar\",\"number\":\"38\",\"neighborhood\":\"Flamengo\",\"city\":\"Rio de Janeiro\",\"state\":\"RJ\",\"country\":\"BRASIL\",\"zipCode\":\"22220040\"},\"idUnit\":57,\"_geoloc\":{\"lat\":-22.92969902382091,\"lng\":-43.17587753630936}}],\"activeForSchedule\":true,\"healthCarriers\":[],\"_geoloc\":{\"lat\":-22.929847,\"lng\":-43.17587}}],\"specialties\":[{\"id\":94,\"idMotion\":522,\"name\":\"Ortopedia de Cotovelo\",\"group\":\"Ortopedia\",\"activeForSchedule\":true,\"specialist\":{\"description\":\"Ortopedista\",\"complement\":\"Ortopedista de Cotovelo\"},\"slug\":\"ortopedia/ortopedia-de-cotovelo\"},{\"id\":97,\"idMotion\":524,\"name\":\"Ortopedia de Ombro\",\"group\":\"Ortopedia\",\"activeForSchedule\":true,\"specialist\":{\"description\":\"Ortopedista\",\"complement\":\"Ortopedista de Ombro\"},\"slug\":\"ortopedia/ortopedia-de-ombro\"}],\"curriculum\":{\"affiliation\":[\"Sociedade Brasileira de Cirurgia de Ombro e Cotovelo (SBCOC)\",\"Sociedade Brasileira de Ortopedia e Traumatologia (SBOT)\"],\"professionalExperience\":[\"Chefe do Grupo de Cirurgia do Ombro e Cotovelo do Hospital Naval Marcílio Dias (HNMD) (2012-Atual)\",\"Médico Assistente da Equipe de Ortopedia e Traumatologia no Hospital Copa D'Or (2016-Atual)\",\"Médico do Contingente Brasileiro na UNIFIL (Missão de Paz da ONU) (2018)\",\"Publicações científicas: Superior Capsular Reconstruction using the Long Head of the Biceps Tendon: The Biceps Loop Technique (Arthroscopy Techniques, 2021)\",\"Arthroscopic Internal Fixation of Symptomatic Os Acromiale (Techniques in Shoulder & Elbow Surgery, 2020)\",\"Risk Factors for Coracoid Graft Osteolysis after the Open Latarjet Procedure (Revista Brasileira de Ortopedia, 2019)\",\"Fatores que influenciam o resultado da osteossíntese na fratura do colo do fêmur em paciente adulto jovem (Revista Brasileira de Ortopedia, 2018)\",\"Comparative evaluation of patellar height methods in the Brazilian population (Revista Brasileira de Ortopedia, 2016)\",\"Prêmios e reconhecimentos: Medalha Prêmio da UNIFIL, ONU (2018)\",\"Medalha Prêmio Almirante Wandencolck, Marinha do Brasil (2012)\"],\"academicEducation\":[\"Graduação em Medicina pela Universidade Federal do Rio de Janeiro (UFRJ) (2011)\",\"Residência Médica em Ortopedia e Traumatologia no Instituto Nacional de Traumatologia e Ortopedia (INTO/MS) (2013-2016)\",\"Especialização em Cirurgia do Ombro e Cotovelo no INTO/MS (2016-2017)\",\"Mestrado em Medicina (Endocrinologia) pela UFRJ (2023-2025)\"],\"titles\":[\"Mestrado em Medicina (Endocrinologia)\"]},\"active\":true,\"profileScore\":9,\"_geoloc\":[{\"lat\":-22.929847,\"lng\":-43.17587},{\"lat\":-22.92969902382091,\"lng\":-43.17587753630936}],\"objectID\":\"2885\",\"_highlightResult\":{\"id\":{\"value\":\"2885\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"idMotion\":{\"value\":\"104971\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"name\":{\"value\":\"Alexandre Dreifus Zaluski\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"gender\":{\"value\":\"M\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"photo\":{\"value\":\"https://design-system.rededorlabs.com/fotos-medicos/2885.jpg\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"councils\":[{\"number\":{\"value\":\"919900\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"type\":{\"value\":\"CRM\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"region\":{\"value\":\"RJ\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"category\":{\"value\":\"MEDICINA\",\"matchLevel\":\"none\",\"matchedWords\":[]}}],\"rqes\":[{\"number\":{\"value\":\"32884\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"type\":{\"value\":\"Especialidade\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"description\":{\"value\":\"Ortopedia e traumatologia\",\"matchLevel\":\"none\",\"matchedWords\":[]}}],\"units\":[{\"id\":{\"value\":\"57\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"idMotion\":{\"value\":\"2213\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"idBusinessProfile\":{\"value\":\"8\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"coverageType\":{\"value\":\"MOTION\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"name\":{\"value\":\"Salus Flamengo\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"cnpj\":{\"value\":\"72408214000102\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"phone\":{\"value\":\"(21) 3850-5700\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"address\":{\"city\":{\"value\":\"Rio de Janeiro\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"complement\":{\"value\":\"11º Andar\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"neighborhood\":{\"value\":\"Flamengo\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"state\":{\"value\":\"RJ\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"street\":{\"value\":\"Rua Dois de Dezembro, 38\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"zipCode\":{\"value\":\"22220-040\",\"matchLevel\":\"none\",\"matchedWords\":[]}},\"sectors\":[{\"id\":{\"value\":\"13476\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"idMotion\":{\"value\":\"2269\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"name\":{\"value\":\"Centro Médico Copa D'Or- Unidade Salus Flamengo\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"address\":{\"street\":{\"value\":\"Rua Dois de Dezembro\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"complement\":{\"value\":\"11º Andar\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"number\":{\"value\":\"38\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"neighborhood\":{\"value\":\"Flamengo\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"city\":{\"value\":\"Rio de Janeiro\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"state\":{\"value\":\"RJ\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"country\":{\"value\":\"BRASIL\",\"matchLevel\":\"none\",\"matchedWords\":[]},\"zipCode\":{\"value\":\"22220040\",\"match"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.pertoplugin.link/plugin/perto.js.gz",
+    "status": 200,
+    "tipo": "application/javascript",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://us-central1-pertodigital-fe5e0.cloudfunctions.net/getClientData",
+    "status": 200,
+    "tipo": "text/html; charset=utf-8",
+    "recurso": "xhr",
+    "corpoPedido": "{\"urlClient\":\"https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo\",\"uidClient\":\"www_rededorsaoluiz_com_br\"}",
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "accept-language": "pt-BR",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "accept": "*/*",
+      "content-type": "application/json"
+    },
+    "amostra": "{\"aboutSite\":\"\",\"blindAltText\":false,\"blindAutoContextualization\":false,\"customCss\":\"domainsCustomCodes/rededorsaoluiz_com_br/customcss.css\",\"customJs\":\"domainsCustomCodes/rededorsaoluiz_com_br/customjs.js\",\"enableCloseButton\":true,\"language\":\"pt\",\"librasActive\":true,\"librasData\":{\"avatarId\":0,\"customColors\":{\"background\":\"#ffffff\",\"font\":\"#ffffff\",\"librasCardBackground\":\"#ffffff\",\"librasShirt\":\"#003da5\",\"main\":\"#0b5a6a\"},\"defaultOpacity\":\"50\",\"shirtLogoUrl\":\"users/FzUvhHsfhuezkGjUua16ghjLzi23/domains/rededorsaoluiz_com_br/libras/shirtLogo.png\"},\"logoPath\":\"FzUvhHsfhuezkGjUua16ghjLzi23/domains/rededorsaoluiz_com_br/plugin/logo.svg+xml\",\"pluginExpandedByDefault\":false,\"setProfilesByAi\":false,\"stylingData\":{\"buttonPosition\":{\"x\":0,\"y\":0.42},\"customColors\":{\"background\":\"#ffffff\",\"font\":\"#000000\",\"main\":\"#002855\"},\"icon\":{\"imagePath\":\"common/plugin_default_icons/icon2.svg\",\"key\":\"common2\"},\"mobileButtonPosition\":{\"x\":0.86,\"y\":0.47}},\"trialDays\":0,\"userCreatedAt\":20241114135906,\"version\":\"1.3.5\",\"mainPath\":\"https://cdn.pertoplugin.link/plugin/version/\",\"backupPath\":\"https://cdn.pertoplugin.link/plugin/version/\",\"iconOrigin\":\"https://cdnfiles.pertoplugin.link/\",\"filesOrigin\":\"https://cdnfiles.pertoplugin.link/\"}"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.pertoplugin.link/plugin/version/1.3.5/js/main.js.gz",
+    "status": 200,
+    "tipo": "application/javascript; charset=utf-8",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.pertoplugin.link/plugin/version/1.3.5/css/main.css.gz",
+    "status": 200,
+    "tipo": "text/css; charset=utf-8",
+    "recurso": "stylesheet",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://us-central1-pertodigital-fe5e0.cloudfunctions.net/updatePluginPageviews",
+    "status": 200,
+    "tipo": "text/html; charset=utf-8",
+    "recurso": "xhr",
+    "corpoPedido": "{\"urlClient\":\"https://www.rededorsaoluiz.com.br/encontre-um-medico/hospital/salus-flamengo\"}",
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "content-type": "application/json",
+      "sec-ch-ua-mobile": "?0",
+      "accept-language": "pt-BR"
+    },
+    "amostra": "Sucesso ao salvar dados."
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdnfiles.pertoplugin.link/domainsCustomCodes/rededorsaoluiz_com_br/customcss.css",
+    "status": 200,
+    "tipo": "text/css",
+    "recurso": "stylesheet",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdnfiles.pertoplugin.link/domainsCustomCodes/rededorsaoluiz_com_br/customjs.js",
+    "status": 200,
+    "tipo": "text/javascript",
+    "recurso": "script",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdnfiles.pertoplugin.link/common/plugin_default_icons/icon2.svg",
+    "status": 200,
+    "tipo": "image/svg+xml",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.pertoplugin.link/plugin/version/1.3.5/assets/functions/content/libras.svg.gz",
+    "status": 200,
+    "tipo": "image/svg+xml; charset=utf-8",
+    "recurso": "xhr",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "<svg width=\"56\" height=\"56\" viewBox=\"0 0 56 56\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M17.5889 5C19.1142 5.00002 20.4888 5.93 21.0156 7.30273C21.3606 7.19851 21.7253 7.14355 22.0986 7.14355C24.049 7.14372 25.7529 8.66367 25.7529 10.6865V17.4004H22.9531V10.6865C22.9531 10.3426 22.6385 9.94351 22.0986 9.94336C21.5589 9.94336 21.2432 10.3422 21.2432 10.6865V19.2578L21.2363 19.4004C21.1648 20.1064 20.5686 20.6571 19.8438 20.6572C19.0706 20.6572 18.4435 20.0309 18.4434 19.2578V8.54297C18.4432 8.19907 18.1288 7.80081 17.5889 7.80078C17.0493 7.80078 16.7344 8.19947 16.7344 8.54395V19.2578L16.7266 19.4004C16.655 20.1065 16.0589 20.6572 15.334 20.6572C14.5609 20.6572 13.9337 20.0309 13.9336 19.2578V10.6865L13.9199 10.5557C13.8524 10.2488 13.5518 9.94336 13.0791 9.94336C12.5392 9.94347 12.2246 10.3426 12.2246 10.6865V19.2578L12.2178 19.4004C12.1462 20.1065 11.5492 20.6572 10.8242 20.6572C10.0513 20.657 9.42496 20.0308 9.4248 19.2578V12.7881L9.41113 12.666C9.34756 12.3777 9.06433 12.0859 8.6123 12.0859C8.09608 12.086 7.80098 12.4666 7.80078 12.7881V25.46C7.80091 30.6627 12.2596 34.9999 17.9121 35C19.3063 35 20.6594 34.7274 21.9004 34.2246V37.1953C20.6259 37.5911 19.2817 37.8008 17.9121 37.8008C10.8492 37.8007 5.00013 32.3416 5 25.46V12.7881C5.00019 10.7877 6.68558 9.28622 8.6123 9.28613C8.97168 9.28613 9.32305 9.33758 9.65625 9.43555C10.1859 8.06835 11.5576 7.14364 13.0791 7.14355C13.4521 7.14355 13.8163 7.19868 14.1611 7.30273C14.688 5.93013 16.0633 5 17.5889 5Z\" fill=\"currentColor\"/>\n<path d=\"M23.6402 39.2606L30.6933 25.4182C30.732 25.3422 30.6462 25.2581 30.5674 25.2948L23.4487 28.6116C22.2045 29.1913 20.6676 28.7454 19.8879 27.582C18.9852 26.2349 19.5602 24.3619 20.9919 23.6743L30.6878 19.0689C33.9096 17.5215 37.7674 17.599 41.0612 19.2772C46.7342 22.1678 49.1093 28.8754 46.3661 34.2592L40.6135 45.5494C40.0864 46.584 38.7753 46.9723 37.6852 46.4169C36.5951 45.8615 36.1388 44.5726 36.6659 43.538L39.6028 37.774L35.7114 45.4112C35.1742 46.4657 33.8379 46.8616 32.7267 46.2954C31.6156 45.7293 31.1504 44.4155 31.6877 43.361L35.579 35.7238L30.7151 45.2698C30.1779 46.3242 28.8413 46.7207 27.7302 46.1545C26.619 45.5884 26.1538 44.2746 26.6911 43.2201L31.5553 33.6736L27.6641 41.3105C27.1268 42.365 25.7904 42.7612 24.6792 42.195C23.5681 41.6289 23.1029 40.3151 23.6402 39.2606ZM23.6402 39.2606L27.5316 31.6234\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\" fill=\"none\"/>\n<path d=\"M2.4432 39.3699L2.49585 39.4455C4.89382 42.8863 8.77199 44.9971 12.9634 45.1427V45.1427\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n<path d=\"M6.60189 35.9486L6.62475 35.9985C7.85179 38.6776 10.6999 40.2252 13.6154 39.7971V39.7971\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n<path d=\"M52.3395 16.4871L52.294 16.4071C50.2206 12.7615 46.5516 10.305 42.3911 9.7768V9.7768\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n<path d=\"M47.8854 19.514L47.8672 19.4622C46.8902 16.6821 44.1955 14.8806 41.2531 15.0404V15.0404\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n</svg>\n"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdn.pertoplugin.link/plugin/version/1.3.5/assets/functions/navigation/face_navigation.svg.gz",
+    "status": 200,
+    "tipo": "image/svg+xml; charset=utf-8",
+    "recurso": "xhr",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": "<svg width=\"56\" height=\"56\" viewBox=\"0 0 56 56\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<mask id=\"mask0_129_3350\" style=\"mask-type:alpha\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"56\" height=\"56\">\n<rect width=\"56\" height=\"56\" fill=\"#D9D9D9\"/>\n</mask>\n<g>\n<path d=\"M17.0859 23.6582C17.0854 22.9216 17.1546 21.9496 17.4316 20.8516L17.5635 20.374C17.9364 19.1298 18.5567 17.9721 19.3652 16.9453L19.7227 16.5137C22.2373 13.6258 26.1597 12.0379 29.7695 12.6201L30.1182 12.6836C35.138 13.6949 38.9141 18.3707 38.9141 23.6592C38.9142 24.9566 39.8267 25.7624 40.542 26.1592L40.834 26.3047C41.2147 26.4734 41.5 26.8734 41.5 27.3594V30.0381C41.5 30.907 41.1016 31.7106 40.4473 32.2197L40.3125 32.3174C38.8249 33.3307 37.692 34.7799 37.0654 36.4609L36.9463 36.8008L36.4766 38.2402C35.2517 41.9959 31.8264 44.5 28 44.5C24.293 44.5 20.9616 42.1502 19.6436 38.5889L19.5225 38.2402L19.0527 36.7998C18.4946 35.089 17.4196 33.5969 15.9805 32.5264L15.6875 32.3174C14.9535 31.8175 14.5 30.9656 14.5 30.0381V27.3594C14.5 26.934 14.7184 26.5741 15.0283 26.3779L15.166 26.3047C15.893 25.9829 17.0858 25.1422 17.0859 23.6592V23.6582Z\" stroke=\"currentColor\" stroke-width=\"3\"/>\n<path d=\"M4 20V8C4 5.79086 5.79086 4 8 4H20\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M4 36V48C4 50.2091 5.79086 52 8 52H20\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M52 20V8C52 5.79086 50.2091 4 48 4H36\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M52 36V48C52 50.2091 50.2091 52 48 52H36\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n<path d=\"M11 36H45\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</g>\n</svg>\n"
+  },
+  {
+    "metodo": "GET",
+    "url": "https://cdnfiles.pertoplugin.link/assets/fonts/latin.woff2",
+    "status": 200,
+    "tipo": "font/woff2",
+    "recurso": "font",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "origin": "https://www.rededorsaoluiz.com.br",
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://cdn.pertoplugin.link/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-5PZXNRGXLY&gtm=45je6c41v873232312z8810631348za20gzb810631348zd810631348xf1&_p=1796682904958&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAAAGQC&cid=1529518730.1796682905&frm=0&ir=1&pscdl=noapi&rcb=16&sr=1366x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=pt-br&gaf=2&_s=2&tag_exp=115938465~115938468~120213116~120385422~123322201~123785234~124324574~124324582~124334915~124689245&sid=1796682905&sct=1&seg=1&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&en=page_view&_et=616&tfd=8574",
+    "status": 204,
+    "tipo": "text/plain",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  },
+  {
+    "metodo": "GET",
+    "url": "https://design-system.rededorlabs.com/fotos-medicos/2992.jpg",
+    "status": 200,
+    "tipo": "image/jpeg",
+    "recurso": "image",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://analytics.google.com/g/collect?v=2&tid=G-5PZXNRGXLY&gtm=45je6c41v873232312za20gzb810631348zd810631348xf1&_p=1796682904958&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EEAAAGQC&ae=a&cid=1529518730.1796682905&frm=0&ir=1&pscdl=noapi&rcb=16&sr=1366x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=10.0&uaw=0&ul=pt-br&gaf=2&_s=3&tag_exp=115938465~115938468~120213116~120385422~123322201~123785234~124324574~124324582~124334915~124689245&sid=1796682905&sct=1&seg=1&dl=https%3A%2F%2Fwww.rededorsaoluiz.com.br%2Fencontre-um-medico%2Fhospital%2Fsalus-flamengo&dt=Encontre%20um%20M%C3%A9dico%20em%20Salus%20Flamengo%20-%20Marque%20sua%20consulta%20online&en=scroll&epn.percent_scrolled=90&_et=8291&tfd=11883",
+    "status": 204,
+    "tipo": "text/plain",
+    "recurso": "fetch",
+    "corpoPedido": null,
+    "cabecalhosPedido": {
+      "sec-ch-ua-platform": "\"Windows\"",
+      "referer": "https://www.rededorsaoluiz.com.br/",
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+      "accept-language": "pt-BR",
+      "sec-ch-ua-mobile": "?0"
+    },
+    "amostra": ""
+  }
+]
